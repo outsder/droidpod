@@ -65,7 +65,7 @@ var enText = map[string]string{
 	"此请求将返回到客户端未注册的地址，因此无法批准。":                                 "This request would return to an address the client did not register, so it cannot be approved.",
 	"返回地址无效。":            "The return address is not valid.",
 	"错误次数太多，配对已暂时锁定，请在 ": "Too many incorrect codes. Pairing is locked for now; try again in ",
-	" 后重试。":              ".",
+	"后重试。":               ".",
 	"手机没有提供配对码。请确认 DroidPod 应用正在运行，然后重试。":            "The phone did not provide its pairing code. Make sure the DroidPod app is running, then try again.",
 	"配对码不匹配。请核对 DroidPod 应用里显示的 6 位配对码后重试。":          "That pairing code does not match. Check the 6-digit code shown in the DroidPod app and try again.",
 	"DroidPod 已在手机上暂停。":                              "DroidPod is paused on the device.",

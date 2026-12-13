@@ -181,7 +181,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Lang.init(this);
+        Lang.init(Prefs.language(this));
         getWindow().setBackgroundDrawable(new ColorDrawable(BG));
         // The recents thumbnail would show the pairing code to anything that
         // can capture the screen while the app switcher is open.
@@ -1144,9 +1144,9 @@ public class MainActivity extends Activity {
     private String appVersionName() {
         try {
             String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            return TextUtils.isEmpty(v) ? "0.7.1" : v;
+            return TextUtils.isEmpty(v) ? "0.7.4" : v;
         } catch (Exception e) {
-            return "0.7.1";
+            return "0.7.4";
         }
     }
 
@@ -1366,7 +1366,7 @@ public class MainActivity extends Activity {
     private void switchLanguage(String lang) {
         if (lang.equals(Prefs.language(this))) return;
         Prefs.setLanguage(this, lang);
-        Lang.init(this);
+        Lang.init(Prefs.language(this));
         // Views are built once with their labels; rebuild them in the new language.
         // The tsfunnel child picks DROIDPOD_LANG up on its next restart.
         recreate();

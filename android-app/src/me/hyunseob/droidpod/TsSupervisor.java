@@ -66,7 +66,7 @@ final class TsSupervisor {
                     env.put("LOCAL_SECRET", BridgeService.localSecret);
                     env.put("LOCAL_CONTROL_ADDR", "127.0.0.1:" + BridgeService.LOCAL_CONTROL_PORT);
                     env.put("TS_MODE", mode);
-                    Lang.init(svc);
+                    Lang.init(Prefs.language(svc));
                     env.put("DROIDPOD_LANG", Lang.code());
                     // The kill switch has to hold across every restart of the child.
                     if (Prefs.isPaused(svc)) env.put("DROIDPOD_PAUSED", "1");

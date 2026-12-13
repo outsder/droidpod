@@ -1,6 +1,5 @@
 package me.hyunseob.droidpod;
 
-import android.content.Context;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -26,12 +25,15 @@ final class Lang {
         return Locale.getDefault().getLanguage().startsWith("zh");
     }
 
-    /** Reads the saved choice (auto/zh/en) and applies it. Call before building views. */
-    static void init(Context ctx) {
-        String pref = Prefs.language(ctx);
-        if (Prefs.LANG_ZH.equals(pref)) {
+    /**
+     * Applies the saved choice ("auto"/"zh"/"en", from Prefs.language).
+     * Pure Java on purpose: this class is compiled by test.sh on a plain JVM,
+     * so it must not import android.* or Prefs. Call before building views.
+     */
+    static void init(String pref) {
+        if ("zh".equals(pref)) {
             chinese = true;
-        } else if (Prefs.LANG_EN.equals(pref)) {
+        } else if ("en".equals(pref)) {
             chinese = false;
         } else {
             chinese = systemChinese();

@@ -175,7 +175,7 @@ public class BridgeService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        Lang.init(this);
+        Lang.init(Prefs.language(this));
         createChannel();
         Notification notif = buildNotification(Lang.t("DroidPod 正在启动…"));
         if (Build.VERSION.SDK_INT >= 34) {

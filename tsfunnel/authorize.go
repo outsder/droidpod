@@ -528,7 +528,7 @@ func (a *App) approvePairing(w http.ResponseWriter, d consentData, input string)
 	case pairingLocked:
 		log.Printf("[OAuth] Pairing locked out for %s (client=%s)", wait.Round(time.Second), d.ClientID)
 		w.Header().Set("Retry-After", strconv.Itoa(int(wait/time.Second)+1))
-		d.Error = tr(d.Lang, "错误次数太多，配对已暂时锁定，请在 ") + formatWait(wait, d.Lang) + tr(d.Lang, " 后重试。")
+		d.Error = tr(d.Lang, "错误次数太多，配对已暂时锁定，请在 ") + formatWait(wait, d.Lang) + tr(d.Lang, "后重试。")
 		renderConsent(w, http.StatusTooManyRequests, d)
 		return false
 	case pairingUnavailable:

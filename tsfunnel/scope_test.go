@@ -74,6 +74,7 @@ func TestReadOnlyScopeCannotControl(t *testing.T) {
 		"phone_open_app":           {"package": "com.example"},
 		"phone_open_url":           {"url": "https://example.com"},
 		"phone_reply_notification": {"key": "k", "text": "ok"},
+		"phone_batch":              {"steps": []any{map[string]any{"action": "click", "text": "OK"}}},
 	}
 	for name, spec := range toolActions {
 		if !spec.mutating {

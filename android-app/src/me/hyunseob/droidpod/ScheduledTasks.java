@@ -152,7 +152,7 @@ final class ScheduledTasks {
     static void run(Context ctx, long taskId) {
         Context app = ctx.getApplicationContext();
         new Thread(() -> {
-            Lang.init(app);
+            Lang.init(Prefs.language(app));
             Task task = null;
             for (Task t : list(app)) {
                 if (t.id == taskId) task = t;
