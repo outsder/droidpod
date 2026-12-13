@@ -83,7 +83,7 @@ func TestDeviceFlow(t *testing.T) {
 	a, clock, s := newTestApp(t)
 	c := deviceClient(t, s, "none")
 	poll, form := deviceRequest(t, s, url.Values{"client_id": {c.ClientID}}, 200)
-	if !strings.Contains(verifyDevice(t, s, nil, false, 200), "Request code") {
+	if !strings.Contains(verifyDevice(t, s, nil, false, 200), "请求码") {
 		t.Fatal("manual entry missing")
 	}
 	page := verifyDevice(t, s, form, false, 200)
@@ -97,7 +97,7 @@ func TestDeviceFlow(t *testing.T) {
 	verifyDevice(t, s, form, true, 401)
 	form.Set("pairing_code", testCode)
 	form.Set("scope", scopeFull)
-	if !strings.Contains(verifyDevice(t, s, form, true, 200), "Request approved") {
+	if !strings.Contains(verifyDevice(t, s, form, true, 200), "请求已批准") {
 		t.Fatal("approval failed")
 	}
 	verifyDevice(t, s, form, true, 400)

@@ -43,10 +43,10 @@ final class RulesTest {
         TsEvents.Outcome o = apply(bs -> bs.authUrl = "https://login.tailscale.com/a/1", "MCP_URL= https://p.ts.net/mcp ", false);
         Check.eq("https://p.ts.net/mcp", BridgeState.get().mcpUrl, "MCP_URL keeps the trimmed link");
         Check.eq("", BridgeState.get().authUrl, "and drops the sign-in link");
-        Check.eq("Joined the tailnet. Opening Funnel…", o.status, "with the Funnel status");
+        Check.eq("已加入 tailnet，正在打开 Funnel…", o.status, "with the Funnel status");
         Check.that(!o.refreshAlert, "and no alert refresh");
         o = apply(bs -> { }, "MCP_URL=https://p.ts.net/mcp", true);
-        Check.eq("Joined the tailnet. Starting the Tailnet-only listener…", o.status, "MCP_URL in Tailnet Only mode");
+        Check.eq("已加入 tailnet，正在启动仅 Tailnet 监听…", o.status, "MCP_URL in Tailnet Only mode");
 
         o = apply(bs -> { }, "CERT_PROVISIONING=p.ts.net", false);
         Check.that(BridgeState.get().certProvisioning, "CERT_PROVISIONING marks the certificate as on its way");
@@ -56,20 +56,20 @@ final class RulesTest {
 
         o = apply(bs -> bs.funnelReady = true, "TS_OFFLINE=status_error", false);
         Check.that(BridgeState.get().funnelReady && !BridgeState.get().tsOnline, "a passing outage keeps the listener ready");
-        Check.eq("Tailscale connection interrupted. Reconnecting…", o.status, "and says it is reconnecting");
+        Check.eq("Tailscale 连接中断，正在重连…", o.status, "and says it is reconnecting");
         o = apply(bs -> { }, "TS_OFFLINE=status_error", false);
         Check.eq(null, o.status, "an outage before the listener is up leaves the status");
         Check.that(o.refreshAlert, "but still refreshes the alert");
         o = apply(bs -> bs.funnelReady = true, "TS_OFFLINE=key_expired", false);
         Check.that(BridgeState.get().tsKeyExpired && !BridgeState.get().funnelReady, "an expired key takes the listener down");
-        Check.eq("Tailscale key expired. Sign in again to reconnect.", o.status, "and says so");
+        Check.eq("Tailscale 密钥已过期. Sign in again to reconnect.", o.status, "and says so");
 
         o = apply(bs -> bs.tsOnline = false, "TS_ONLINE", false);
         Check.that(BridgeState.get().tsOnline && !BridgeState.get().funnelReady, "TS_ONLINE without a link is not ready yet");
         Check.eq(null, o.status, "and leaves the status");
         o = apply(bs -> bs.mcpUrl = "https://p.ts.net/mcp", "TS_ONLINE", true);
         Check.that(BridgeState.get().funnelReady, "TS_ONLINE with a link is ready");
-        Check.eq("Serving MCP on your Tailnet only.", o.status, "with the mode's status");
+        Check.eq("正在仅通过你的 Tailnet 提供 MCP 服务。", o.status, "with the mode's status");
 
         o = apply(bs -> { }, "TS_LOGIN_URL=https://evil.example.com/a/1", false);
         Check.eq("", BridgeState.get().authUrl, "a sign-in link outside Tailscale is dropped");
@@ -116,8 +116,8 @@ final class RulesTest {
             bs.recentBackgroundKillNotice = "stopped";
         }, true, true);
         Check.eq("key_expiring:2", soon.key, "a key about to expire outranks the stop notice");
-        Check.eq("Expires in 2 days. Disable key expiry in the Tailscale admin console.", soon.body, "and counts the days");
-        Check.eq("Expires within 24 hours. Disable key expiry in the Tailscale admin console.", pick(bs -> {
+        Check.eq("还有 2 天过期。 请在 Tailscale 管理后台关闭密钥过期。", soon.body, "and counts the days");
+        Check.eq("24 小时内过期。 请在 Tailscale 管理后台关闭密钥过期。", pick(bs -> {
             bs.tsKeyExpiringSoon = true;
             bs.tsKeyExpiryAt = NOW + 3600L;
         }, true, true).body, "the last day reads as hours");
@@ -153,7 +153,7 @@ final class RulesTest {
         Check.eq("tailscale_key_expired,background_kill_detected,tailscale_setup_incomplete", codes(got),
                 "an expired key is not also reported as expiring");
         Check.eq("stopped", got.get(1).userAction, "the stop notice is passed on as written");
-        Check.eq("Finish Tailscale setup in the DroidPod app: funnel off", got.get(2).userAction, "the setup error is quoted");
+        Check.eq("在 DroidPod 应用里完成 Tailscale 设置： funnel off", got.get(2).userAction, "the setup error is quoted");
         BridgeState soon = BridgeState.update(bs -> {
             reset(bs);
             bs.tsKeyExpiringSoon = true;
@@ -161,7 +161,7 @@ final class RulesTest {
         });
         got = StatusIssues.collect(soon, true, true, true, true, NOW);
         Check.eq("tailscale_key_expiring_soon", codes(got), "a key about to expire");
-        Check.eq("Tailscale node key expires in 3 day(s). Disable key expiry for this device in the Tailscale admin console.",
+        Check.eq("Tailscale 节点密钥还有 3 天过期。请在 Tailscale 管理后台给这台设备关闭密钥过期。",
                 got.get(0).userAction, "with the days left");
     }
 }

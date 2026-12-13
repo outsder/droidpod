@@ -112,7 +112,7 @@ final class Webhooks {
             ok = res.optBoolean("ok", false);
             line = describeDelivery("test", ok, res.optInt("status", 0), res.optString("error", ""), 0);
         } catch (Exception e) {
-            line = "Last test failed: the server is starting. Try again in a moment.";
+            line = "上次测试失败：服务正在启动，稍后再试。";
         }
         boolean accepted = ok;
         String result = line;
@@ -125,8 +125,8 @@ final class Webhooks {
 
     static String describeDelivery(String event, boolean ok, int status, String error, long atSeconds) {
         String what = "test".equals(event) ? "test" : "notification";
-        String line = ok ? "Last " + what + ": " + status + " OK"
-                : "Last " + what + " failed: " + (error.isEmpty() ? "no answer" : error);
+        String line = ok ? "上次" + what + ": " + status + " OK"
+                : "上次" + what + "失败：" + (error.isEmpty() ? "无响应" : error);
         if (atSeconds > 0) {
             line += " · " + new SimpleDateFormat("HH:mm", Locale.US).format(new Date(atSeconds * 1000));
         }

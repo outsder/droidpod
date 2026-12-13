@@ -2,24 +2,24 @@
 > tsfunnel says: MODE=tailnet
 > tsfunnel says: MCP_URL=https://pixel.tail1234.ts.net/mcp
   state mcpUrl: "" -> "https://pixel.tail1234.ts.net/mcp"
-  state lastStatus: "Starting…" -> "Joined the tailnet. Starting the Tailnet-only listener…"
-  status notification: "Joined the tailnet. Starting the Tailnet-only listener…"
+  state lastStatus: "Starting…" -> "已加入 tailnet，正在启动仅 Tailnet 监听…"
+  status notification: "已加入 tailnet，正在启动仅 Tailnet 监听…"
 > tsfunnel says: TAILNET_ERROR=MagicDNS is off
-  state lastStatus: "Joined the tailnet. Starting the Tailnet-only listener…" -> "MagicDNS and HTTPS certificates are not enabled for this tailnet yet."
+  state lastStatus: "已加入 tailnet，正在启动仅 Tailnet 监听…" -> "这个 tailnet 还没开启 MagicDNS 和 HTTPS 证书。"
   state setupError: "" -> "MagicDNS is off"
-  status notification: "MagicDNS and HTTPS certificates are not enabled for this tailnet yet."
+  status notification: "这个 tailnet 还没开启 MagicDNS 和 HTTPS 证书。"
 > tsfunnel says: TAILNET_LISTENING
   state setupError: "MagicDNS is off" -> ""
 > tsfunnel says: READY Tailnet-only listening on https://pixel.tail1234.ts.net/mcp
   state funnelReady: false -> true
-  state lastStatus: "MagicDNS and HTTPS certificates are not enabled for this tailnet yet." -> "Serving MCP on your Tailnet only."
-  status notification: "Serving MCP on your Tailnet only."
+  state lastStatus: "这个 tailnet 还没开启 MagicDNS 和 HTTPS 证书。" -> "正在仅通过你的 Tailnet 提供 MCP 服务。"
+  status notification: "正在仅通过你的 Tailnet 提供 MCP 服务。"
 > tsfunnel says: TS_OFFLINE=status_error
-  state lastStatus: "Serving MCP on your Tailnet only." -> "Tailscale connection interrupted. Reconnecting…"
+  state lastStatus: "正在仅通过你的 Tailnet 提供 MCP 服务。" -> "Tailscale 连接中断，正在重连…"
   state tsOnline: true -> false
-  status notification: "Tailscale connection interrupted. Reconnecting…"
+  status notification: "Tailscale 连接中断，正在重连…"
 > tsfunnel says: TS_ONLINE
-  state lastStatus: "Tailscale connection interrupted. Reconnecting…" -> "Serving MCP on your Tailnet only."
+  state lastStatus: "Tailscale 连接中断，正在重连…" -> "正在仅通过你的 Tailnet 提供 MCP 服务。"
   state tsOnline: false -> true
-  status notification: "Serving MCP on your Tailnet only."
+  status notification: "正在仅通过你的 Tailnet 提供 MCP 服务。"
 > tsfunnel says: FUNNEL_DISABLED

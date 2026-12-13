@@ -44,7 +44,7 @@ func scopeAllowsControl(stored string) bool {
 // consent page.
 func scopeSummary(scope string) string {
 	if scopeAllowsControl(scope) {
-		return "it can read and control the screen, and read and reply to notifications"
+		return "它可以读取并控制屏幕，还能读取和回复通知"
 	}
-	return "it can read the screen and notifications, but cannot tap, type, open apps or reply"
+	return "它只能读取屏幕和通知，不能点按、输入、打开应用或回复通知"
 }

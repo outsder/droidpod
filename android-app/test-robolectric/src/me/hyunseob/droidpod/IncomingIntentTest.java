@@ -32,7 +32,7 @@ public class IncomingIntentTest {
         Screen s = Screen.launch(log, open(" Pixel 7_Pro ", "  " + KEY + " "));
         log.text("  extras left on the intent: " + Transcript.describe(s.activity.getIntent()));
         s.confirmDialog();
-        s.tap("Settings").showAll("the hostname field shows what was applied");
+        s.tap("设置").showAll("the hostname field shows what was applied");
 
         log.title("the same settings, ignored");
         TestApp.reset();

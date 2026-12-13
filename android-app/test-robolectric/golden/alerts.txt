@@ -5,34 +5,34 @@
 > Android stopped the app, setup not finished
   state authUrl: "https://login.tailscale.com/a/1a2b3c4d5e" -> ""
   state recentBackgroundKillNotice: "" -> "Android stopped DroidPod in the background 2 hours ago."
-  alert notification: "DroidPod was stopped by Android" / "Android stopped DroidPod in the background 2 hours ago."
+  alert notification: "DroidPod 被系统停掉了" / "Android stopped DroidPod in the background 2 hours ago."
 > the same again
 > the notice is dismissed
   state recentBackgroundKillNotice: "Android stopped DroidPod in the background 2 hours ago." -> ""
   alert notification: null
 > setup finished, battery optimization still on
   pref setup_completed_once: null -> true
-  alert notification: "Battery optimization is on" / "Set DroidPod battery usage to Unrestricted so Android does not stop it."
+  alert notification: "电池优化还开着" / "把 DroidPod 的电池用量设为「不限制」，免得被系统停掉。"
 > a sign-in link while not live
   state authUrl: "" -> "https://login.tailscale.com/a/1a2b3c4d5e"
-  alert notification: "Tailscale sign-in required" / "Open DroidPod to reconnect this phone to your tailnet."
+  alert notification: "需要登录 Tailscale" / "打开 DroidPod，把这台手机重新连回你的 tailnet。"
 > another sign-in link
   state authUrl: "https://login.tailscale.com/a/1a2b3c4d5e" -> "https://login.tailscale.com/a/1a2b3c4d5ex"
 > live, the link still stored
   state funnelReady: false -> true
-  alert notification: "Battery optimization is on" / "Set DroidPod battery usage to Unrestricted so Android does not stop it."
+  alert notification: "电池优化还开着" / "把 DroidPod 的电池用量设为「不限制」，免得被系统停掉。"
 > battery optimization off
   alert notification: null
 > the key expires in under three days
   state tsKeyExpiryAt: 0 -> now+4260min
   state tsKeyExpiringSoon: false -> true
-  alert notification: "Tailscale key expires soon" / "Expires in 3 days. Disable key expiry in the Tailscale admin console."
+  alert notification: "Tailscale 密钥快过期了" / "还有 3 天过期。 请在 Tailscale 管理后台关闭密钥过期。"
 > the key expires in under two days
   state tsKeyExpiryAt: now+4260min -> now+2820min
-  alert notification: "Tailscale key expires soon" / "Expires in 2 days. Disable key expiry in the Tailscale admin console."
+  alert notification: "Tailscale 密钥快过期了" / "还有 2 天过期。 请在 Tailscale 管理后台关闭密钥过期。"
 > the key expires in an hour
   state tsKeyExpiryAt: now+2820min -> now+60min
-  alert notification: "Tailscale key expires soon" / "Expires within 24 hours. Disable key expiry in the Tailscale admin console."
+  alert notification: "Tailscale 密钥快过期了" / "24 小时内过期。 请在 Tailscale 管理后台关闭密钥过期。"
 > the key expired a minute ago, not yet reported as expired
   state tsKeyExpiryAt: now+60min -> now-1min
 > expiring soon without a date
@@ -40,19 +40,19 @@
   alert notification: null
 > Android stopped the app
   state recentBackgroundKillNotice: "" -> "Android stopped DroidPod in the background 2 hours ago."
-  alert notification: "DroidPod was stopped by Android" / "Android stopped DroidPod in the background 2 hours ago."
+  alert notification: "DroidPod 被系统停掉了" / "Android stopped DroidPod in the background 2 hours ago."
 > the key expired; everything else still true
   state funnelReady: true -> false
   state tsKeyExpired: false -> true
   state tsKeyExpiryAt: 0 -> now-1min
-  alert notification: "Tailscale key expired" / "Sign in again and disable key expiry in the Tailscale admin console."
+  alert notification: "Tailscale 密钥已过期" / "请重新登录，并在 Tailscale 管理后台关闭密钥过期。"
 > the key is fine again
   state funnelReady: false -> true
   state authUrl: "https://login.tailscale.com/a/1a2b3c4d5ex" -> ""
   state tsKeyExpired: true -> false
   state tsKeyExpiryAt: now-1min -> 0
   state tsKeyExpiringSoon: true -> false
-  alert notification: "DroidPod was stopped by Android" / "Android stopped DroidPod in the background 2 hours ago."
+  alert notification: "DroidPod 被系统停掉了" / "Android stopped DroidPod in the background 2 hours ago."
 > the notice is dismissed
   state recentBackgroundKillNotice: "Android stopped DroidPod in the background 2 hours ago." -> ""
   alert notification: null

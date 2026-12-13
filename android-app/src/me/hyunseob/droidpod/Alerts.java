@@ -30,25 +30,25 @@ final class Alerts {
      */
     static Alert pick(BridgeState st, boolean setupDone, boolean batteryOk, long nowSeconds) {
         if (st.tsKeyExpired) {
-            return new Alert("key_expired", "Tailscale key expired",
-                    "Sign in again and disable key expiry in the Tailscale admin console.");
+            return new Alert("key_expired", "Tailscale 密钥已过期",
+                    "请重新登录，并在 Tailscale 管理后台关闭密钥过期。");
         }
         if (setupDone && !st.funnelReady && !st.authUrl.isEmpty()) {
-            return new Alert("needs_login:" + st.authUrl, "Tailscale sign-in required",
-                    "Open DroidPod to reconnect this phone to your tailnet.");
+            return new Alert("needs_login:" + st.authUrl, "需要登录 Tailscale",
+                    "打开 DroidPod，把这台手机重新连回你的 tailnet。");
         }
         if (setupDone && !batteryOk) {
-            return new Alert("battery_opt", "Battery optimization is on",
-                    "Set DroidPod battery usage to Unrestricted so Android does not stop it.");
+            return new Alert("battery_opt", "电池优化还开着",
+                    "把 DroidPod 的电池用量设为「不限制」，免得被系统停掉。");
         }
         if (st.tsKeyExpiringSoon && st.tsKeyExpiryAt > 0L) {
             int days = daysUntilKeyExpiry(st.tsKeyExpiryAt, nowSeconds);
-            return new Alert("key_expiring:" + days, "Tailscale key expires soon",
-                    (days <= 1 ? "Expires within 24 hours." : "Expires in " + days + " days.")
-                            + " Disable key expiry in the Tailscale admin console.");
+            return new Alert("key_expiring:" + days, "Tailscale 密钥快过期了",
+                    (days <= 1 ? "24 小时内过期。" : "还有 " + days + " 天过期。")
+                            + "请在 Tailscale 管理后台关闭密钥过期。");
         }
         if (!st.recentBackgroundKillNotice.isEmpty()) {
-            return new Alert("bg_kill:" + st.recentBackgroundKillNotice, "DroidPod was stopped by Android",
+            return new Alert("bg_kill:" + st.recentBackgroundKillNotice, "DroidPod 被系统停掉了",
                     st.recentBackgroundKillNotice);
         }
         return null;

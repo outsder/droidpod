@@ -43,12 +43,12 @@
   pref paused: true -> false
 == the last webhook delivery
 > tsfunnel reports a delivered notification
-  state webhookLast: "" -> "Last notification: 204 OK · 00:50"
+  state webhookLast: "" -> "上次notification：204 OK · 00:50"
   sent to tsfunnel: GET /control/status
 > tsfunnel reports the same delivery again, now marked failed
   sent to tsfunnel: GET /control/status
 > tsfunnel reports a later notification that failed
-  state webhookLast: "Last notification: 204 OK · 00:50" -> "Last notification failed: receiver answered 503 · 01:51"
+  state webhookLast: "上次notification：204 OK · 00:50" -> "Last notification failed: receiver answered 503 · 01:51"
   state webhookLastOk: true -> false
   sent to tsfunnel: GET /control/status
 > tsfunnel reports a later notification that failed without a reason

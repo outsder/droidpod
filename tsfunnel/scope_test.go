@@ -220,11 +220,11 @@ func TestConsentPageSaysWhatTheScopeAllows(t *testing.T) {
 		return b.String()
 	}
 	readOnly := page("phone:read")
-	if !strings.Contains(readOnly, "cannot tap") || strings.Contains(readOnly, "phone:control") {
+	if !strings.Contains(readOnly, "不能点按") || strings.Contains(readOnly, "phone:control") {
 		t.Errorf("read-only consent page does not describe a read-only grant:\n%s", readOnly)
 	}
 	full := page("phone:read phone:control <script>")
-	if !strings.Contains(full, "read and control the screen") || strings.Contains(full, "script") {
+	if !strings.Contains(full, "读取并控制屏幕") || strings.Contains(full, "script") {
 		t.Errorf("full consent page is wrong or shows an unknown scope:\n%s", full)
 	}
 }

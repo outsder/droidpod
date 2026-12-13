@@ -178,7 +178,7 @@ func TestAuthorizeInvalidPairingCode(t *testing.T) {
 			t.Fatalf("code %q: status %d, want 401", bad, resp.StatusCode)
 		}
 		// The form keeps the original request so the user can simply retry.
-		for _, want := range []string{"does not match", `value="state-xyz"`, `value="` + testRedirect + `"`, `value="` + sha256B64(testVerifier) + `"`} {
+		for _, want := range []string{"配对码不匹配", `value="state-xyz"`, `value="` + testRedirect + `"`, `value="` + sha256B64(testVerifier) + `"`} {
 			if !strings.Contains(body, want) {
 				t.Errorf("code %q: error page is missing %q", bad, want)
 			}
@@ -206,7 +206,7 @@ func TestAuthorizeRateLimit(t *testing.T) {
 	if resp.StatusCode != http.StatusTooManyRequests {
 		t.Fatalf("attempt %d: status %d, want 429", pairingFreeAttempts, resp.StatusCode)
 	}
-	if resp.Header.Get("Retry-After") == "" || !strings.Contains(body, "try again in 30 seconds") {
+	if resp.Header.Get("Retry-After") == "" || !strings.Contains(body, "请在 30 秒后重试") {
 		t.Error("lockout response should carry Retry-After and explain the wait")
 	}
 
@@ -457,7 +457,7 @@ func TestAuthorizeRequiresPKCES256(t *testing.T) {
 			t.Errorf("GET %s: status %d, want 400", name, resp.StatusCode)
 		}
 		for label, page := range map[string]string{"GET": string(raw), "POST": pbody} {
-			if !strings.Contains(page, "S256") || !strings.Contains(page, "This connection was not approved") {
+			if !strings.Contains(page, "S256") || !strings.Contains(page, "此连接未获批准") {
 				t.Errorf("%s %s: the page does not explain the PKCE requirement:\n%s", label, name, page)
 			}
 			if strings.Contains(page, `name="pairing_code"`) {
@@ -777,7 +777,7 @@ func hasHangul(s string) bool {
 }
 
 // Every page the consent endpoint can answer with is English.
-func TestConsentPagesAreEnglish(t *testing.T) {
+func TestConsentPagesAreChinese(t *testing.T) {
 	app, _, srv := newTestApp(t)
 	clientID := registerClient(t, srv, testRedirect)
 
@@ -821,24 +821,24 @@ func TestConsentPagesAreEnglish(t *testing.T) {
 	pages["paused"] = get(authorizeForm(clientID, ""))
 
 	for name, page := range pages {
-		if !strings.Contains(page, `<html lang="en">`) {
-			t.Errorf("%s page is not marked as English", name)
+		if !strings.Contains(page, `<html lang="zh-CN">`) {
+			t.Errorf("%s page is not marked as Chinese", name)
 		}
 		if hasHangul(page) {
 			t.Errorf("%s page still has Korean text:\n%s", name, page)
 		}
 	}
 	for name, want := range map[string]string{
-		"consent":       "Approve and connect",
-		"mismatch":      "does not match",
-		"unknownClient": "not registered",
-		"badRedirect":   "did not register",
-		"unavailable":   "did not provide its pairing code",
-		"locked":        "Too many incorrect codes",
-		"paused":        "DroidPod is currently paused on the phone.",
-		"noChallenge":   "did not send a PKCE code challenge",
-		"plainMethod":   "unsupported PKCE method",
-		"badChallenge":  "not a valid S256 value",
+		"consent":       "批准并连接",
+		"mismatch":      "配对码不匹配",
+		"unknownClient": "尚未在 DroidPod 注册",
+		"badRedirect":   "未注册的地址",
+		"unavailable":   "手机没有提供配对码",
+		"locked":        "错误次数太多",
+		"paused":        "DroidPod 目前已在手机上暂停。",
+		"noChallenge":   "没有发送 PKCE 代码挑战",
+		"plainMethod":   "不受支持的 PKCE 方法",
+		"badChallenge":  "不是有效的 S256 值",
 	} {
 		if !strings.Contains(pages[name], want) {
 			t.Errorf("%s page is missing %q", name, want)
@@ -848,11 +848,11 @@ func TestConsentPagesAreEnglish(t *testing.T) {
 
 func TestFormatWait(t *testing.T) {
 	for d, want := range map[time.Duration]string{
-		400 * time.Millisecond:   "1 second",
-		30 * time.Second:         "30 seconds",
-		59500 * time.Millisecond: "1 minute",
-		61 * time.Second:         "2 minutes",
-		15 * time.Minute:         "15 minutes",
+		400 * time.Millisecond:   "1 秒",
+		30 * time.Second:         "30 秒",
+		59500 * time.Millisecond: "1 分钟",
+		61 * time.Second:         "2 分钟",
+		15 * time.Minute:         "15 分钟",
 	} {
 		if got := formatWait(d); got != want {
 			t.Errorf("formatWait(%v) = %q, want %q", d, got, want)

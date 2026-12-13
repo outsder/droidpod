@@ -4,31 +4,31 @@
 > tsfunnel says: TS_LOGIN_URL=https://evil.example.com/a/1a2b3c4d5e
 > tsfunnel says: TS_LOGIN_URL=https://login.tailscale.com/a/1a2b3c4d5e
   state authUrl: "" -> "https://login.tailscale.com/a/1a2b3c4d5e"
-  state lastStatus: "Starting…" -> "Sign in to Tailscale to bring this phone online."
-  status notification: "Sign in to Tailscale to bring this phone online."
+  state lastStatus: "Starting…" -> "登录 Tailscale，让这台手机上线。"
+  status notification: "登录 Tailscale，让这台手机上线。"
 > tsfunnel says: TS_LOGIN_URL=https://login.tailscale.com/a/1a2b3c4d5e
 > tsfunnel says: TS_NEEDS_LOGIN=https://login.tailscale.com/a/1a2b3c4d5e
-  state lastStatus: "Sign in to Tailscale to bring this phone online." -> "Tailscale sign-in required. Open DroidPod to reconnect."
+  state lastStatus: "登录 Tailscale，让这台手机上线。" -> "需要登录 Tailscale. Open DroidPod to reconnect."
   state tsOnline: true -> false
-  status notification: "Tailscale sign-in required. Open DroidPod to reconnect."
+  status notification: "需要登录 Tailscale. Open DroidPod to reconnect."
 > tsfunnel says: TS_ONLINE
   state authUrl: "https://login.tailscale.com/a/1a2b3c4d5e" -> ""
   state tsOnline: false -> true
 > tsfunnel says: PUBLIC_BASE=https://pixel.tail1234.ts.net
 > tsfunnel says: MCP_URL=https://pixel.tail1234.ts.net/mcp
   state mcpUrl: "" -> "https://pixel.tail1234.ts.net/mcp"
-  state lastStatus: "Tailscale sign-in required. Open DroidPod to reconnect." -> "Joined the tailnet. Opening Funnel…"
-  status notification: "Joined the tailnet. Opening Funnel…"
+  state lastStatus: "需要登录 Tailscale. Open DroidPod to reconnect." -> "已加入 tailnet，正在打开 Funnel…"
+  status notification: "已加入 tailnet，正在打开 Funnel…"
 > tsfunnel says: CERT_PROVISIONING=pixel.tail1234.ts.net
-  state lastStatus: "Joined the tailnet. Opening Funnel…" -> "Getting a Let's Encrypt certificate… The first time can take a minute."
+  state lastStatus: "已加入 tailnet，正在打开 Funnel…" -> "正在获取 Let's Encrypt 证书…第一次可能要一分钟。"
   state certProvisioning: false -> true
   state certProvisioningSince: 0 -> now
-  status notification: "Getting a Let's Encrypt certificate… The first time can take a minute."
+  status notification: "正在获取 Let's Encrypt 证书…第一次可能要一分钟。"
 > 5 seconds pass
 > tsfunnel says: CERT_PROVISIONING=pixel.tail1234.ts.net
 > tsfunnel says: CERT_ERROR=acme: too many requests
-  state lastStatus: "Getting a Let's Encrypt certificate… The first time can take a minute." -> "Certificate request failed, retrying: acme: too many requests"
-  status notification: "Certificate request failed, retrying: acme: too many requests"
+  state lastStatus: "正在获取 Let's Encrypt 证书…第一次可能要一分钟。" -> "证书申请失败，正在重试： acme: too many requests"
+  status notification: "证书申请失败，正在重试： acme: too many requests"
 > tsfunnel says: CERT_ERROR=acme: too many requests
 > tsfunnel says: CERT_READY=pixel.tail1234.ts.net
   state certProvisioning: true -> false
@@ -36,6 +36,6 @@
 > tsfunnel says: FUNNEL_LISTENING
 > tsfunnel says: READY Funnel listening on https://pixel.tail1234.ts.net/mcp
   state funnelReady: false -> true
-  state lastStatus: "Certificate request failed, retrying: acme: too many requests" -> "Serving MCP over Tailscale Funnel."
-  status notification: "Serving MCP over Tailscale Funnel."
+  state lastStatus: "证书申请失败，正在重试： acme: too many requests" -> "正在通过 Tailscale Funnel 提供 MCP 服务。"
+  status notification: "正在通过 Tailscale Funnel 提供 MCP 服务。"
 > tsfunnel says: READY Funnel listening on https://pixel.tail1234.ts.net/mcp

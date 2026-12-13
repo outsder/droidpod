@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strings"
 	"time"
 )
 
@@ -156,13 +157,36 @@ func (a *App) handleRegister(w http.ResponseWriter, r *http.Request) {
 	pruned := a.pruneUnlinkedLocked(clientID)
 	_ = a.saveStateLocked()
 	a.mu.Unlock()
-	// The answer is the only place the secret itself appears.
-	rec.ClientSecret, rec.ClientSecretHash, rec.SecretRequired = clientSecret, "", false
 	log.Printf("[OAuth] Registered client %s (%q)", clientID, clientName)
 	if pruned > 0 {
 		log.Printf("[OAuth] Dropped %d unpaired registration(s) over the limit of %d", pruned, maxUnlinkedClients)
 	}
-	writeJSON(w, http.StatusCreated, rec)
+	// The answer is the only place the secret itself appears. It carries the
+	// full RFC 7591 client information response: some connectors (Muse's
+	// custom-connector flow among them) reject a registration answer that
+	// omits client_id_issued_at / client_secret_expires_at / scope, and then
+	// send the user to /oauth/authorize with a client_id this server never
+	// stored, which surfaces as "client is not registered".
+	scope := scopeFull
+	if requested, ok := body["scope"].(string); ok && strings.TrimSpace(requested) != "" {
+		scope = normalizeScope(requested)
+	}
+	resp := map[string]any{
+		"client_id":                  clientID,
+		"client_id_issued_at":        rec.CreatedAt,
+		"created_at":                 rec.CreatedAt,
+		"client_name":                clientName,
+		"redirect_uris":              redirects,
+		"grant_types":                grants,
+		"response_types":             responses,
+		"token_endpoint_auth_method": authMethod,
+		"scope":                      scope,
+	}
+	if clientSecret != "" {
+		resp["client_secret"] = clientSecret
+		resp["client_secret_expires_at"] = 0
+	}
+	writeJSON(w, http.StatusCreated, resp)
 }
 
 // handleMCP serves the MCP endpoint to a paired client: POST carries JSON-RPC,

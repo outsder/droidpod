@@ -60,7 +60,7 @@ final class MainUiTest {
             bs.funnelReady = true;
             bs.mcpUrl = "https://droidpod-1.green-fox.ts.net/mcp";
         });
-        Check.eq("Device   droidpod-1\nTailnet  green-fox", MainUi.of(in).connectionNames,
+        Check.eq("设备   droidpod-1\nTailnet  green-fox", MainUi.of(in).connectionNames,
                 "show the issued name including any collision suffix");
         in.paused = true;
         Check.eq(null, MainUi.of(in).connectionNames, "hide setup names while paused");
@@ -78,23 +78,23 @@ final class MainUiTest {
             bs.clientCount = 2;
         });
         MainUi ui = MainUi.of(in);
-        Check.eq("Live · Public Funnel", ui.statusTitle, "a live server says so");
-        Check.eq("2 clients · TLS active", ui.statusDetail, "with the clients counted");
+        Check.eq("运行中 · 公开 Funnel", ui.statusTitle, "a live server says so");
+        Check.eq("2 个客户端 · TLS 已启用", ui.statusDetail, "with the clients counted");
         Check.eq(MainUi.Tone.GREEN, ui.bannerTone, "in green");
-        Check.eq("Pause", ui.statusAction, "and offers to pause");
+        Check.eq("暂停", ui.statusAction, "and offers to pause");
         Check.that(!ui.statusPrimary && ui.statusRun.act == MainUi.Act.TOGGLE_PAUSE, "as a quiet button");
 
         in.paused = true;
         ui = MainUi.of(in);
-        Check.eq("Paused", ui.statusTitle, "a paused server says so even while live");
-        Check.that(ui.statusPrimary && "Resume".equals(ui.statusAction), "and puts Resume forward");
+        Check.eq("已暂停", ui.statusTitle, "a paused server says so even while live");
+        Check.that(ui.statusPrimary && "恢复".equals(ui.statusAction), "and puts Resume forward");
 
         in = inputs(bs -> {
             bs.funnelReady = true;
             bs.tsOnline = false;
         });
         ui = MainUi.of(in);
-        Check.eq("Reconnecting…", ui.statusTitle, "an outage while live reads as reconnecting");
+        Check.eq("重新连接中…", ui.statusTitle, "an outage while live reads as reconnecting");
         Check.that(ui.spinning && ui.bannerTone == MainUi.Tone.AMBER, "with a spinner on amber");
 
         in = inputs(bs -> {
@@ -103,7 +103,7 @@ final class MainUiTest {
         });
         in.paused = true;
         ui = MainUi.of(in);
-        Check.eq("Tailscale key expired", ui.statusTitle, "a needed sign-in wins over the pause");
+        Check.eq("Tailscale 密钥已过期", ui.statusTitle, "a needed sign-in wins over the pause");
         Check.eq(MainUi.Act.OPEN_TAILSCALE, ui.statusRun.act, "and its button opens the sign-in link");
         Check.eq("https://login.tailscale.com/a/1", ui.statusRun.url, "as tsfunnel gave it");
 
@@ -112,20 +112,20 @@ final class MainUiTest {
             bs.certProvisioningSince = 30_000L;
         });
         ui = MainUi.of(in);
-        Check.eq("Tailscale connected · Let's Encrypt (still working · 70s)", ui.statusDetail,
+        Check.eq("Tailscale 已连接 · Let's Encrypt（仍在处理 · 70 秒）", ui.statusDetail,
                 "a slow certificate shows how long it has taken");
-        Check.eq("Let's Encrypt (usually 20–45s)…", MainUi.certWait("Let's Encrypt", 0L, 5000L),
+        Check.eq("Let's Encrypt（通常 20–45 秒）…", MainUi.certWait("Let's Encrypt", 0L, 5000L),
                 "one that has not started counting shows the usual time");
-        Check.eq("Let's Encrypt (usually 20–45s · 12s)", MainUi.certWait("Let's Encrypt", 1000L, 13_500L),
+        Check.eq("Let's Encrypt（通常 20–45 秒 · 12 秒）", MainUi.certWait("Let's Encrypt", 1000L, 13_500L),
                 "one under a minute shows both");
     }
 
     private static void tailscaleStep() {
         MainUi ui = MainUi.of(inputs(bs -> bs.setupError = "Funnel is off"));
         Check.eq(MainUi.TODO, ui.tsState, "a setup error leaves the Tailscale step to do");
-        Check.eq("Open Funnel Settings", ui.tsAction, "pointing at the Funnel settings");
+        Check.eq("打开 Funnel 设置", ui.tsAction, "pointing at the Funnel settings");
         Check.eq(MainUi.DNS_SETTINGS_URL, ui.tsRun.url, "at the DNS page when control gave no link");
-        Check.eq("Funnel setup required", ui.statusTitle, "and the banner names Funnel");
+        Check.eq("需要设置 Funnel", ui.statusTitle, "and the banner names Funnel");
 
         MainUi.Inputs in = inputs(bs -> {
             bs.setupError = "HTTPS is off";
@@ -133,18 +133,18 @@ final class MainUiTest {
         });
         ui = MainUi.of(in);
         Check.eq("https://login.tailscale.com/f/1", ui.tsRun.url, "control's own link is used when there is one");
-        Check.that(ui.tsDesc.startsWith("HTTPS certificates are off."), "an HTTPS error is explained as one");
+        Check.that(ui.tsDesc.startsWith("HTTPS 证书未开启。"), "an HTTPS error is explained as one");
 
         in.tailnetOnly = true;
         ui = MainUi.of(in);
-        Check.eq("Tailscale (Tailnet only)", ui.tsTitle, "Tailnet Only mode names the step for it");
+        Check.eq("Tailscale（仅 Tailnet）", ui.tsTitle, "Tailnet Only mode names the step for it");
         Check.eq(MainUi.Act.OPEN_WEB, ui.tsRun.act, "and opens the DNS settings");
-        Check.eq("HTTPS setup required", ui.statusTitle, "under a banner that names HTTPS");
+        Check.eq("需要设置 HTTPS", ui.statusTitle, "under a banner that names HTTPS");
 
         ui = MainUi.of(inputs(bs -> bs.mcpUrl = "https://p.ts.net/mcp"));
         Check.eq(MainUi.WAITING, ui.tsState, "with a link but no listener the step waits");
-        Check.eq("Opening Tailscale Funnel…", ui.tsSubProgress, "on Funnel");
-        Check.eq("Tailscale connected", ui.tsSubDone, "after the connection");
+        Check.eq("正在开启 Tailscale Funnel…", ui.tsSubProgress, "on Funnel");
+        Check.eq("Tailscale 已连接", ui.tsSubDone, "after the connection");
     }
 
     private static void setup() {
@@ -156,7 +156,7 @@ final class MainUiTest {
         Check.that(ui.showFirstRunSetup && !ui.markSetupCompleted, "an unfinished first run shows the setup");
         Check.eq(1, ui.activeSetupIdx, "opened at the first step still to do");
         Check.that(ui.needRestricted, "with the restricted-settings help on Android 13 and later");
-        Check.eq("Accessibility service is off.", ui.warningText, "and the warning names the first missing permission");
+        Check.eq("无障碍服务已关闭。", ui.warningText, "and the warning names the first missing permission");
         Check.eq(MainUi.Act.SHOW_CHECKS, ui.warningRun.act, "with a way to the checks");
 
         in.manualSetupStep = 2;
@@ -172,13 +172,13 @@ final class MainUiTest {
         ui = MainUi.of(in);
         Check.that(ui.markSetupCompleted && !ui.showFirstRunSetup, "five of five completes the setup");
         Check.eq(-1, ui.manualSetupStep, "and folds the step that was open");
-        Check.eq("5/5 ready · Show", ui.checksSummary, "with the checks folded away");
+        Check.eq("5/5 已就绪 · 展开", ui.checksSummary, "with the checks folded away");
 
         in.batteryOk = false;
         ui = MainUi.of(in);
         Check.that(ui.markSetupCompleted && !ui.showFirstRunSetup, "a live server counts as set up even with a check missing");
         Check.eq(3, ui.manualSetupStep, "and leaves the open step alone");
-        Check.eq("4/5 ready · Hide", ui.checksSummary, "with the checks shown");
+        Check.eq("4/5 已就绪 · 隐藏", ui.checksSummary, "with the checks shown");
     }
 
     private static void cards() {
@@ -194,27 +194,27 @@ final class MainUiTest {
         in.webhookConfigured = true;
         MainUi ui = MainUi.of(in);
         Check.eq("123 456", ui.codeText, "the pairing code is shown in two halves");
-        Check.eq("Pairing is locked for 2 minutes after wrong codes. If that was not you, someone else is guessing.",
+        Check.eq("因配对码多次输错，配对已锁定 2 分钟。如果不是你操作的，说明有人在猜测配对码。",
                 ui.pairingLockText, "a lock shows the minutes left, rounded up");
-        Check.eq("Tailscale key expires in 3 days. Disable key expiry in the admin console.", ui.warningText,
+        Check.eq("Tailscale 密钥将在 3 天后过期。请在管理控制台关闭密钥过期。", ui.warningText,
                 "a key about to expire warns with the days left");
         Check.eq(MainUi.MACHINES_SETTINGS_URL, ui.warningRun.url, "and links the machines page");
-        Check.eq("1 connected · Claude", ui.clientsText, "clients are counted and named");
+        Check.eq("1 个已连接 · Claude", ui.clientsText, "clients are counted and named");
         Check.that(ui.canRevoke && !ui.hasUrl, "they can be revoked; there is no address to copy yet");
-        Check.eq("On", ui.webhookBadge, "a configured webhook is on");
+        Check.eq("开启", ui.webhookBadge, "a configured webhook is on");
         Check.that("Delivered".equals(ui.webhookLine) && ui.webhookLineTone == MainUi.Tone.AMBER,
                 "and a failed delivery shows in amber");
 
         in.paused = true;
         in.webhookTesting = true;
         ui = MainUi.of(in);
-        Check.eq("Paused", ui.webhookBadge, "a pause shows on the webhook badge");
-        Check.that("Sending test…".equals(ui.webhookLine) && !ui.webhookTestEnabled, "a running test holds the button");
+        Check.eq("已暂停", ui.webhookBadge, "a pause shows on the webhook badge");
+        Check.that("正在发送测试…".equals(ui.webhookLine) && !ui.webhookTestEnabled, "a running test holds the button");
 
         in = inputs(bs -> bs.pairingLockedUntilElapsed = 100_000L + 30_000L);
         ui = MainUi.of(in);
-        Check.that(ui.pairingLockText.startsWith("Pairing is locked for less than a minute"), "a short lock says so");
-        Check.eq("Off", ui.webhookBadge, "no webhook is off");
+        Check.that(ui.pairingLockText.startsWith("因配对码多次输错，配对已锁定 不到 1 分钟"), "a short lock says so");
+        Check.eq("关闭", ui.webhookBadge, "no webhook is off");
         in.elapsedNow = 200_000L;
         Check.eq(null, MainUi.of(in).pairingLockText, "a lock that has run out is not shown");
     }

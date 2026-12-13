@@ -11,7 +11,7 @@
 == pause and resume, the service running
 > pause
   pref paused: false -> true
-  status notification: "Paused. Remote access is off until you resume."
+  status notification: "已暂停。恢复之前远程访问关闭。"
   sent to tsfunnel: GET /control/status
   sent to tsfunnel: POST /control/pause {"paused":true}
 > pause again
@@ -26,26 +26,26 @@
 > set to "funnel" (now funnel)
 > set to "tailnet" (now funnel)
   state funnelReady: true -> false
-  state lastStatus: "Starting…" -> "Switching to Tailnet Only…"
+  state lastStatus: "Starting…" -> "正在切换到仅 Tailnet…"
   pref network_mode: null -> tailnet
-  status notification: "Switching to Tailnet Only…"
+  status notification: "正在切换到仅 Tailnet…"
 > set to "tailnet" (now tailnet)
 > set to "something else" (now tailnet)
-  state lastStatus: "Switching to Tailnet Only…" -> "Switching to Public Funnel…"
+  state lastStatus: "正在切换到仅 Tailnet…" -> "正在切换到 Public Funnel…"
   pref network_mode: tailnet -> funnel
-  status notification: "Switching to Public Funnel…"
+  status notification: "正在切换到 Public Funnel…"
 > set to "tailnet" (now funnel)
-  state lastStatus: "Switching to Public Funnel…" -> "Switching to Tailnet Only…"
+  state lastStatus: "正在切换到 Public Funnel…" -> "正在切换到仅 Tailnet…"
   pref network_mode: funnel -> tailnet
-  status notification: "Switching to Tailnet Only…"
+  status notification: "正在切换到仅 Tailnet…"
 > set to "" (now tailnet)
-  state lastStatus: "Switching to Tailnet Only…" -> "Switching to Public Funnel…"
+  state lastStatus: "正在切换到仅 Tailnet…" -> "正在切换到 Public Funnel…"
   pref network_mode: tailnet -> funnel
-  status notification: "Switching to Public Funnel…"
+  status notification: "正在切换到 Public Funnel…"
 > set to "tailnet" (now funnel)
-  state lastStatus: "Switching to Public Funnel…" -> "Switching to Tailnet Only…"
+  state lastStatus: "正在切换到 Public Funnel…" -> "正在切换到仅 Tailnet…"
   pref network_mode: funnel -> tailnet
-  status notification: "Switching to Tailnet Only…"
+  status notification: "正在切换到仅 Tailnet…"
 == network mode, the service not running
   state funnelReady: false -> true
 > set to "tailnet" (now tailnet)

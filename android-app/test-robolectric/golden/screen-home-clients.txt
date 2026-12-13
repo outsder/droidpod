@@ -8,115 +8,115 @@ ScrollView
         Image
         Text "DroidPod" color=#FFF1F3F5 size=20
         LinearLayout bg=#FF1E2227 stroke=#FF2A3038/1 pad=3,3,3,3
-          Text "Home" color=#FFFFFFFF size=13 highlighted bg=#FF2D333B pad=14,8,14,8 tappable
-          Text "Settings" color=#FF9AA4B0 size=13 plain bg=#00000000 pad=14,8,14,8 tappable
+          Text "主页" color=#FFFFFFFF size=13 highlighted bg=#FF2D333B pad=14,8,14,8 tappable
+          Text "设置" color=#FF9AA4B0 size=13 plain bg=#00000000 pad=14,8,14,8 tappable
       LinearLayout top=18
         LinearLayout bg=#FF16281E stroke=#FF274835/1 pad=18,16,18,16
           LinearLayout
             LinearLayout
               View bg=#FF56D364
-              Text "Live · Public Funnel" color=#FF56D364 size=16
-            Text "2 clients · TLS active" color=#FF9AA4B0 size=13 top=3
-          Button "Pause" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
+              Text "运行中 · 公开 Funnel" color=#FF56D364 size=16
+            Text "2 个客户端 · TLS 已启用" color=#FF9AA4B0 size=13 top=3
+          Button "暂停" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
           LinearLayout
-            Text "Pairing code" color=#FF9AA4B0 size=13
-            Text "Copy" color=#FF6CB6FF size=13 pad=10,8,10,8 tappable
-            Text "New" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
+            Text "配对码" color=#FF9AA4B0 size=13
+            Text "复制" color=#FF6CB6FF size=13 pad=10,8,10,8 tappable
+            Text "换一个" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
           Text "123 456" color=#FFF1F3F5 size=32 top=2
-          Text "Enter this code on the browser consent page when connecting a new client." color=#FF9AA4B0 size=12 top=6
+          Text "连接新客户端时，在浏览器同意页面输入此配对码。" color=#FF9AA4B0 size=12 top=6
           View bg=#FF2A3038 top=16
           LinearLayout top=10
             Text "MCP URL" color=#FF9AA4B0 size=13
-            Text "Copy" color=#FF6CB6FF size=13 pad=10,8,10,8 tappable
-            Text "Share" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
-          Text "Device   droidpod\nTailnet  tail1234" color=#FFF1F3F5 size=15 top=6
+            Text "复制" color=#FF6CB6FF size=13 pad=10,8,10,8 tappable
+            Text "分享" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
+          Text "设备   droidpod\nTailnet  tail1234" color=#FFF1F3F5 size=15 top=6
           Text "https://droidpod.tail1234.ts.net/mcp" color=#FFF1F3F5 size=13 top=2
           LinearLayout
             View bg=#FF2A3038 top=16
-            Text "Paste the first prompt into a paired agent to check the connection and get ideas." color=#FF9AA4B0 size=13 top=12
-            Button "Copy first prompt" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=14,0,14,0 top=10 tappable
-            Button "Copy setup prompt" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 top=10 tappable
+            Text "把首条提示词粘贴到已配对的智能体，检查连接并获取使用灵感。" color=#FF9AA4B0 size=13 top=12
+            Button "复制首条提示词" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=14,0,14,0 top=10 tappable
+            Button "复制连接提示词" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 top=10 tappable
         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
-          Text "Access & Protection" color=#FFF1F3F5 size=16
+          Text "访问与保护" color=#FFF1F3F5 size=16
           LinearLayout top=14
             LinearLayout
-              Text "Connected clients" color=#FFF1F3F5 size=14
-              Text "2 connected" color=#FF9AA4B0 size=13 top=2
-            Button "Revoke All" color=#FFF87171 size=13 bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
+              Text "已连接客户端" color=#FFF1F3F5 size=14
+              Text "2 个已连接" color=#FF9AA4B0 size=13 top=2
+            Button "全部撤销" color=#FFF87171 size=13 bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
           LinearLayout bg=#FF141619 stroke=#FF2A3038/1 top=12
             LinearLayout pad=12,8,10,8
               LinearLayout
                 Text "Claude" color=#FFF1F3F5 size=14
-                Text "Paired Dec 12, 00:40 · client-claude-…" color=#FF9AA4B0 size=12 top=2
-              Text "Revoke" color=#FFF87171 size=13 desc="Revoke Claude" pad=10,8,2,8 tappable
+                Text "已配对 12月12日 00:40 · client-claude-…" color=#FF9AA4B0 size=12 top=2
+              Text "撤销" color=#FFF87171 size=13 desc="撤销 Claude" pad=10,8,2,8 tappable
             View bg=#FF2A3038
             LinearLayout pad=12,8,10,8
               LinearLayout
                 Text "Cursor" color=#FFF1F3F5 size=14
                 Text "c2" color=#FF9AA4B0 size=12 top=2
-              Text "Revoke" color=#FFF87171 size=13 desc="Revoke Cursor" pad=10,8,2,8 tappable
+              Text "撤销" color=#FFF87171 size=13 desc="撤销 Cursor" pad=10,8,2,8 tappable
           View bg=#FF2A3038 top=14
           LinearLayout top=14
             LinearLayout
-              Text "Protect sensitive apps" color=#FFF1F3F5 size=14
-              Text "Blocks banking, 2FA authenticators, password managers, and wallets" color=#FF9AA4B0 size=12 top=2
-            Switch "" color=#FFFFFFFF size=14 on desc="Protect sensitive apps"
+              Text "保护敏感应用" color=#FFF1F3F5 size=14
+              Text "拦截银行、双重验证器、密码管理器和钱包类应用" color=#FF9AA4B0 size=12 top=2
+            Switch "" color=#FFFFFFFF size=14 on desc="保护敏感应用"
           View bg=#FF2A3038 top=14
           LinearLayout top=14
             LinearLayout
-              Text "Control indicator" color=#FFF1F3F5 size=14
-              Text "Shows a glowing screen border, a status label, and a cursor that glides to each tap and swipe while an agent is in control. Inputs wait up to 0.3 s for the cursor." color=#FF9AA4B0 size=12 top=2
-            Switch "" color=#FFFFFFFF size=14 on desc="Control indicator"
-> tap "Copy" (1 of 2)
-  clipboard: "Pairing code" = "123456" (marked sensitive)
-> tap "Copy" (2 of 2)
+              Text "操控指示" color=#FFF1F3F5 size=14
+              Text "智能体操控时，显示发光的屏幕边框、状态标签，以及滑向每次点击和滑动的光标。输入会等光标最多 0.3 秒。" color=#FF9AA4B0 size=12 top=2
+            Switch "" color=#FFFFFFFF size=14 on desc="操控指示"
+> tap "复制" (1 of 2)
+  clipboard: "配对码" = "123456" (marked sensitive)
+> tap "复制" (2 of 2)
   clipboard: "MCP URL" = "https://droidpod.tail1234.ts.net/mcp"
-> tap "Copy setup prompt"
-  clipboard: "Agent prompt" = "Help me connect my Android phone via DroidPod at https://droidpod.tail1234.ts.net/mcp using Streamable HTTP and OAuth. If you handle OAuth directly, use RFC 8628 Device Flow when advertised. Register for urn:ietf:params:oauth:grant-type:device_code and request phone:read without a localhost callback. Show me the request code and verification link, keep tokens private and poll for approval. If you cannot add a remote MCP server, guide me through connector settings. I will enter the pairing code only on the DroidPod consent page. Once authorized, call phone_status and report any setup issues."
-> tap "Copy first prompt"
-  clipboard: "Agent prompt" = "Call phone_status to check my Android phone. Based on my goals, suggest three useful tasks you can do with it. Offer a Calculator demo. Wait for me to choose."
-> tap "Share"
-  opens: android.intent.action.CHOOSER android.intent.extra.INTENT={android.intent.action.SEND type=text/plain android.intent.extra.TEXT="https://droidpod.tail1234.ts.net/mcp"} android.intent.extra.TITLE="Share MCP URL"
-> tap "Revoke Claude"
-  dialog: "Revoke Claude?" / "This client loses access right away. To connect again, it has to be approved with the pairing code." [Cancel | Revoke]
-> dismiss the dialog ("Cancel")
-> tap "Revoke Claude"
-  dialog: "Revoke Claude?" / "This client loses access right away. To connect again, it has to be approved with the pairing code." [Cancel | Revoke]
-> confirm the dialog ("Revoke")
+> tap "复制连接提示词"
+  clipboard: "智能体提示词" = "请帮我通过 DroidPod 连接我的安卓手机，地址是 https://droidpod.tail1234.ts.net/mcp，使用 Streamable HTTP 和 OAuth。如果你直接处理 OAuth，在服务端公布时请使用 RFC 8628 Device Flow。用 urn:ietf:params:oauth:grant-type:device_code 注册，并请求 phone:read，不要用 localhost 回调。把请求码和验证链接给我看，令牌保密，并轮询等待批准。如果无法添加远程 MCP 服务器，请指导我通过连接器设置添加。我只会在 DroidPod 同意页面输入配对码。授权后调用 phone_status，并报告任何设置问题。"
+> tap "复制首条提示词"
+  clipboard: "智能体提示词" = "调用 phone_status 检查我的安卓手机。根据我的目标，建议三件你能用它做的有用任务。可以提议一个计算器演示。等我选择后再动手。"
+> tap "分享"
+  opens: android.intent.action.CHOOSER android.intent.extra.INTENT={android.intent.action.SEND type=text/plain android.intent.extra.TEXT="https://droidpod.tail1234.ts.net/mcp"} android.intent.extra.TITLE="分享 MCP URL"
+> tap "撤销 Claude"
+  dialog: "撤销 Claude？" / "该客户端将立即失去访问权限。如需重新连接，必须用配对码重新批准。" [取消 | 撤销]
+> dismiss the dialog ("取消")
+> tap "撤销 Claude"
+  dialog: "撤销 Claude？" / "该客户端将立即失去访问权限。如需重新连接，必须用配对码重新批准。" [取消 | 撤销]
+> confirm the dialog ("撤销")
   sent to tsfunnel: POST /control/revoke {"client_id":"client-claude-0123456789"}
 == while the revoke is on its way (changes)
-                  Text "Paired Dec 12, 00:40 · client-claude-…" color=#FF9AA4B0 size=12 top=2
--               Text "Revoke" color=#FFF87171 size=13 desc="Revoke Claude" pad=10,8,2,8 tappable
-+               Text "Revoking…" color=#FFF87171 size=13 desc="Revoke Claude" pad=10,8,2,8 disabled alpha=0.4 tappable
+                  Text "已配对 12月12日 00:40 · client-claude-…" color=#FF9AA4B0 size=12 top=2
+-               Text "撤销" color=#FFF87171 size=13 desc="撤销 Claude" pad=10,8,2,8 tappable
++               Text "撤销中…" color=#FFF87171 size=13 desc="撤销 Claude" pad=10,8,2,8 disabled alpha=0.4 tappable
 > tsfunnel answers
   state clientCount: 2 -> 1
   state clientNames: "Claude, Cursor" -> "Cursor"
   state connectedClients: [client-claude-0123456789|Claude|1765500000, c2|Cursor|0] -> [c2|Cursor|0]
-  toast: "Revoked Claude."
+  toast: "已撤销 Claude。"
   sent to tsfunnel: GET /control/status
 == Claude is gone (changes)
-                Text "Live · Public Funnel" color=#FF56D364 size=16
--             Text "2 clients · TLS active" color=#FF9AA4B0 size=13 top=3
-+             Text "1 client · TLS active" color=#FF9AA4B0 size=13 top=3
+                Text "运行中 · 公开 Funnel" color=#FF56D364 size=16
+-             Text "2 个客户端 · TLS 已启用" color=#FF9AA4B0 size=13 top=3
++             Text "1 个客户端 · TLS 已启用" color=#FF9AA4B0 size=13 top=3
   ...
-                Text "Connected clients" color=#FFF1F3F5 size=14
--               Text "2 connected" color=#FF9AA4B0 size=13 top=2
-+               Text "1 connected" color=#FF9AA4B0 size=13 top=2
+                Text "已连接客户端" color=#FFF1F3F5 size=14
+-               Text "2 个已连接" color=#FF9AA4B0 size=13 top=2
++               Text "1 个已连接" color=#FF9AA4B0 size=13 top=2
   ...
                 LinearLayout
 -                 Text "Claude" color=#FFF1F3F5 size=14
--                 Text "Paired Dec 12, 00:40 · client-claude-…" color=#FF9AA4B0 size=12 top=2
--               Text "Revoking…" color=#FFF87171 size=13 desc="Revoke Claude" pad=10,8,2,8 disabled alpha=0.4 tappable
+-                 Text "已配对 12月12日 00:40 · client-claude-…" color=#FF9AA4B0 size=12 top=2
+-               Text "撤销中…" color=#FFF87171 size=13 desc="撤销 Claude" pad=10,8,2,8 disabled alpha=0.4 tappable
 -             View bg=#FF2A3038
 -             LinearLayout pad=12,8,10,8
 -               LinearLayout
 == after the next refresh (changes)
 (nothing changed)
-> tap "Revoke Cursor"
-  dialog: "Revoke Cursor?" / "This client loses access right away. To connect again, it has to be approved with the pairing code." [Cancel | Revoke]
-> confirm the dialog ("Revoke")
-  toast: "Cursor was already revoked."
+> tap "撤销 Cursor"
+  dialog: "撤销 Cursor？" / "该客户端将立即失去访问权限。如需重新连接，必须用配对码重新批准。" [取消 | 撤销]
+> confirm the dialog ("撤销")
+  toast: "Cursor 此前已被撤销。"
   sent to tsfunnel: POST /control/revoke {"client_id":"c2"}
   sent to tsfunnel: GET /control/status
 == a client that was already gone (changes)
@@ -125,13 +125,13 @@ ScrollView
   state clientCount: 1 -> 2
   state clientNames: "Cursor" -> "Claude, Cursor"
   state connectedClients: [c2|Cursor|0] -> [client-claude-0123456789|Claude|1765500000, c2|Cursor|0]
-> tap "Revoke Cursor"
-  dialog: "Revoke Cursor?" / "This client loses access right away. To connect again, it has to be approved with the pairing code." [Cancel | Revoke]
-> confirm the dialog ("Revoke")
+> tap "撤销 Cursor"
+  dialog: "撤销 Cursor？" / "该客户端将立即失去访问权限。如需重新连接，必须用配对码重新批准。" [取消 | 撤销]
+> confirm the dialog ("撤销")
   state clientCount: 2 -> 1
   state clientNames: "Claude, Cursor" -> "Cursor"
   state connectedClients: [client-claude-0123456789|Claude|1765500000, c2|Cursor|0] -> [c2|Cursor|0]
-  toast: "Could not reach the server. Nothing was revoked; try again in a moment."
+  toast: "无法连接服务器。未撤销任何客户端，请稍后再试。"
   sent to tsfunnel: POST /control/revoke {"client_id":"c2"}
   sent to tsfunnel: GET /control/status
 == a revoke the server refuses (changes)
@@ -140,104 +140,104 @@ ScrollView
   state clientCount: 1 -> 2
   state clientNames: "Cursor" -> "Claude, Cursor"
   state connectedClients: [c2|Cursor|0] -> [client-claude-0123456789|Claude|1765500000, c2|Cursor|0]
-> tap "Revoke All"
-  dialog: "Revoke all clients?" / "Every connected client loses access right away. To connect again, a client has to be approved with the pairing code." [Cancel | Revoke All]
-> confirm the dialog ("Revoke All")
+> tap "全部撤销"
+  dialog: "撤销全部客户端？" / "所有已连接客户端将立即失去访问权限。如需重新连接，客户端必须用配对码重新批准。" [取消 | 全部撤销]
+> confirm the dialog ("全部撤销")
   state clientCount: 2 -> 0
   state clientNames: "Claude, Cursor" -> ""
   state connectedClients: [client-claude-0123456789|Claude|1765500000, c2|Cursor|0] -> []
-  toast: "Revoked 2 clients."
+  toast: "已撤销 2 个客户端。"
   sent to tsfunnel: POST /control/revoke_all {}
   sent to tsfunnel: GET /control/status
 == everyone revoked (changes)
-                Text "Live · Public Funnel" color=#FF56D364 size=16
--             Text "1 client · TLS active" color=#FF9AA4B0 size=13 top=3
-+             Text "No clients paired yet · TLS active" color=#FF9AA4B0 size=13 top=3
+                Text "运行中 · 公开 Funnel" color=#FF56D364 size=16
+-             Text "1 个客户端 · TLS 已启用" color=#FF9AA4B0 size=13 top=3
++             Text "尚无客户端配对 · TLS 已启用" color=#FF9AA4B0 size=13 top=3
   ...
               View bg=#FF2A3038 top=16
--             Text "Paste the first prompt into a paired agent to check the connection and get ideas." color=#FF9AA4B0 size=13 top=12
--             Button "Copy first prompt" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=14,0,14,0 top=10 tappable
-+             Text "Paste the setup prompt into Muse, Grok Bot or another agent. If needed, add the MCP URL in connector settings." color=#FF9AA4B0 size=13 top=12
+-             Text "把首条提示词粘贴到已配对的智能体，检查连接并获取使用灵感。" color=#FF9AA4B0 size=13 top=12
+-             Button "复制首条提示词" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=14,0,14,0 top=10 tappable
++             Text "把连接提示词粘贴到 Muse、Grok Bot 或其他智能体。如有需要，在连接器设置中添加 MCP URL。" color=#FF9AA4B0 size=13 top=12
   ...
-                Text "Connected clients" color=#FFF1F3F5 size=14
--               Text "1 connected" color=#FF9AA4B0 size=13 top=2
--             Button "Revoke All" color=#FFF87171 size=13 bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
+                Text "已连接客户端" color=#FFF1F3F5 size=14
+-               Text "1 个已连接" color=#FF9AA4B0 size=13 top=2
+-             Button "全部撤销" color=#FFF87171 size=13 bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
 -           LinearLayout bg=#FF141619 stroke=#FF2A3038/1 top=12
 -             LinearLayout pad=12,8,10,8
 -               LinearLayout
 -                 Text "Cursor" color=#FFF1F3F5 size=14
 -                 Text "c2" color=#FF9AA4B0 size=12 top=2
--               Text "Revoke" color=#FFF87171 size=13 desc="Revoke Cursor" pad=10,8,2,8 tappable
-+               Text "None paired yet" color=#FF9AA4B0 size=13 top=2
-+             Button "Revoke All" color=#FFF87171 size=13 bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 disabled alpha=0.4 tappable
+-               Text "撤销" color=#FFF87171 size=13 desc="撤销 Cursor" pad=10,8,2,8 tappable
++               Text "尚无配对" color=#FF9AA4B0 size=13 top=2
++             Button "全部撤销" color=#FFF87171 size=13 bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 disabled alpha=0.4 tappable
 > state: pairing locked for 30 seconds
   state pairingLockedUntilElapsed: 0 -> now+30000ms
   state pairingFailures: 0 -> 5
 == locked, under a minute (changes)
-            Text "Enter this code on the browser consent page when connecting a new client." color=#FF9AA4B0 size=12 top=6
+            Text "连接新客户端时，在浏览器同意页面输入此配对码。" color=#FF9AA4B0 size=12 top=6
 +           LinearLayout top=6
-+             Text "Pairing is locked for less than a minute after wrong codes. If that was not you, someone else is guessing." color=#FFF0B072 size=12
-+             Text "Unlock" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
++             Text "因配对码多次输错，配对已锁定 不到 1 分钟。如果不是你操作的，说明有人在猜测配对码。" color=#FFF0B072 size=12
++             Text "解锁" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
   ...
             Text "https://droidpod.tail1234.ts.net/mcp" color=#FFF1F3F5 size=13 top=2
 -           LinearLayout
 -             View bg=#FF2A3038 top=16
--             Text "Paste the setup prompt into Muse, Grok Bot or another agent. If needed, add the MCP URL in connector settings." color=#FF9AA4B0 size=13 top=12
--             Button "Copy setup prompt" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 top=10 tappable
+-             Text "把连接提示词粘贴到 Muse、Grok Bot 或其他智能体。如有需要，在连接器设置中添加 MCP URL。" color=#FF9AA4B0 size=13 top=12
+-             Button "复制连接提示词" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 top=10 tappable
 > state: pairing locked for a minute
   state pairingLockedUntilElapsed: now+30000ms -> now+60000ms
 == locked, 1 minute (changes)
             LinearLayout top=6
--             Text "Pairing is locked for less than a minute after wrong codes. If that was not you, someone else is guessing." color=#FFF0B072 size=12
-+             Text "Pairing is locked for 1 minute after wrong codes. If that was not you, someone else is guessing." color=#FFF0B072 size=12
+-             Text "因配对码多次输错，配对已锁定 不到 1 分钟。如果不是你操作的，说明有人在猜测配对码。" color=#FFF0B072 size=12
++             Text "因配对码多次输错，配对已锁定 1 分钟。如果不是你操作的，说明有人在猜测配对码。" color=#FFF0B072 size=12
 > state: pairing locked for a little over five minutes
   state pairingLockedUntilElapsed: now+60000ms -> now+300001ms
 == locked, 6 minutes (changes)
             LinearLayout top=6
--             Text "Pairing is locked for 1 minute after wrong codes. If that was not you, someone else is guessing." color=#FFF0B072 size=12
-+             Text "Pairing is locked for 6 minutes after wrong codes. If that was not you, someone else is guessing." color=#FFF0B072 size=12
-> tap "Unlock"
+-             Text "因配对码多次输错，配对已锁定 1 分钟。如果不是你操作的，说明有人在猜测配对码。" color=#FFF0B072 size=12
++             Text "因配对码多次输错，配对已锁定 6 分钟。如果不是你操作的，说明有人在猜测配对码。" color=#FFF0B072 size=12
+> tap "解锁"
   state pairingLockedUntilElapsed: now+300001ms -> 0
   state pairingFailures: 5 -> 0
-  toast: "Pairing unlocked. Enter the code again on the consent page."
+  toast: "配对已解锁。请在同意页面重新输入配对码。"
   sent to tsfunnel: POST /control/pairing_unlock {}
   sent to tsfunnel: GET /control/status
 == unlocked (changes)
-            Text "Enter this code on the browser consent page when connecting a new client." color=#FF9AA4B0 size=12 top=6
+            Text "连接新客户端时，在浏览器同意页面输入此配对码。" color=#FF9AA4B0 size=12 top=6
 -           LinearLayout top=6
--             Text "Pairing is locked for 6 minutes after wrong codes. If that was not you, someone else is guessing." color=#FFF0B072 size=12
--             Text "Unlock" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
+-             Text "因配对码多次输错，配对已锁定 6 分钟。如果不是你操作的，说明有人在猜测配对码。" color=#FFF0B072 size=12
+-             Text "解锁" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
   ...
             Text "https://droidpod.tail1234.ts.net/mcp" color=#FFF1F3F5 size=13 top=2
 +           LinearLayout
 +             View bg=#FF2A3038 top=16
-+             Text "Paste the setup prompt into Muse, Grok Bot or another agent. If needed, add the MCP URL in connector settings." color=#FF9AA4B0 size=13 top=12
-+             Button "Copy setup prompt" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 top=10 tappable
-> tap "Protect sensitive apps"
++             Text "把连接提示词粘贴到 Muse、Grok Bot 或其他智能体。如有需要，在连接器设置中添加 MCP URL。" color=#FF9AA4B0 size=13 top=12
++             Button "复制连接提示词" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 top=10 tappable
+> tap "保护敏感应用"
   pref sensitive_guard: null -> false
-  toast: "Sensitive apps are no longer protected."
+  toast: "敏感应用不再受保护。"
 == guard off (changes)
-                Text "Blocks banking, 2FA authenticators, password managers, and wallets" color=#FF9AA4B0 size=12 top=2
--             Switch "" color=#FFFFFFFF size=14 on desc="Protect sensitive apps"
-+             Switch "" color=#FFFFFFFF size=14 off desc="Protect sensitive apps"
-> tap "Protect sensitive apps"
+                Text "拦截银行、双重验证器、密码管理器和钱包类应用" color=#FF9AA4B0 size=12 top=2
+-             Switch "" color=#FFFFFFFF size=14 on desc="保护敏感应用"
++             Switch "" color=#FFFFFFFF size=14 off desc="保护敏感应用"
+> tap "保护敏感应用"
   pref sensitive_guard: false -> true
-  toast: "Sensitive apps are protected."
+  toast: "敏感应用已受保护。"
 == guard on (changes)
-                Text "Blocks banking, 2FA authenticators, password managers, and wallets" color=#FF9AA4B0 size=12 top=2
--             Switch "" color=#FFFFFFFF size=14 off desc="Protect sensitive apps"
-+             Switch "" color=#FFFFFFFF size=14 on desc="Protect sensitive apps"
-> tap "Control indicator"
+                Text "拦截银行、双重验证器、密码管理器和钱包类应用" color=#FF9AA4B0 size=12 top=2
+-             Switch "" color=#FFFFFFFF size=14 off desc="保护敏感应用"
++             Switch "" color=#FFFFFFFF size=14 on desc="保护敏感应用"
+> tap "操控指示"
   pref show_overlay: null -> false
-  toast: "Control indicator hidden."
+  toast: "操控指示已隐藏。"
 == indicator off (changes)
-                Text "Shows a glowing screen border, a status label, and a cursor that glides to each tap and swipe while an agent is in control. Inputs wait up to 0.3 s for the cursor." color=#FF9AA4B0 size=12 top=2
--             Switch "" color=#FFFFFFFF size=14 on desc="Control indicator"
-+             Switch "" color=#FFFFFFFF size=14 off desc="Control indicator"
-> tap "Control indicator"
+                Text "智能体操控时，显示发光的屏幕边框、状态标签，以及滑向每次点击和滑动的光标。输入会等光标最多 0.3 秒。" color=#FF9AA4B0 size=12 top=2
+-             Switch "" color=#FFFFFFFF size=14 on desc="操控指示"
++             Switch "" color=#FFFFFFFF size=14 off desc="操控指示"
+> tap "操控指示"
   pref show_overlay: false -> true
-  toast: "Control indicator enabled."
+  toast: "操控指示已开启。"
 == indicator on (changes)
-                Text "Shows a glowing screen border, a status label, and a cursor that glides to each tap and swipe while an agent is in control. Inputs wait up to 0.3 s for the cursor." color=#FF9AA4B0 size=12 top=2
--             Switch "" color=#FFFFFFFF size=14 off desc="Control indicator"
-+             Switch "" color=#FFFFFFFF size=14 on desc="Control indicator"
+                Text "智能体操控时，显示发光的屏幕边框、状态标签，以及滑向每次点击和滑动的光标。输入会等光标最多 0.3 秒。" color=#FF9AA4B0 size=12 top=2
+-             Switch "" color=#FFFFFFFF size=14 off desc="操控指示"
++             Switch "" color=#FFFFFFFF size=14 on desc="操控指示"

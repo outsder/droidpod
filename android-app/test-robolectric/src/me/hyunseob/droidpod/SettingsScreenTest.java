@@ -31,21 +31,21 @@ public class SettingsScreenTest {
     public void networkAndChecks() {
         Transcript log = new Transcript();
         Screen s = Screen.launch(log);
-        s.tap("Settings").showAll("Settings, everything in order");
+        s.tap("设置").showAll("Settings, everything in order");
 
-        s.tap("System checks").show("checks opened");
-        s.tap("System checks").show("checks closed");
+        s.tap("系统检查").show("checks opened");
+        s.tap("系统检查").show("checks closed");
         s.allow(true, false, true, false).show("two checks fail: they open by themselves");
         s.allow(true, true, true, true).show("and close again");
 
-        s.tap("Public Funnel").show("the mode that is already on");
-        s.tap("Tailnet Only").show("Tailnet Only");
-        s.tap("Public Funnel").show("Public Funnel again");
+        s.tap("公开 Funnel").show("the mode that is already on");
+        s.tap("仅 Tailnet").show("仅 Tailnet");
+        s.tap("公开 Funnel").show("Public Funnel again");
 
         s.type(HOSTNAME, " My Phone_2! ");
-        s.tap("Save & Restart").show("a hostname is cleaned before it is saved");
+        s.tap("保存并重启").show("a hostname is cleaned before it is saved");
         s.type(HOSTNAME, "---");
-        s.tap("Save & Restart").show("a hostname with nothing usable in it");
+        s.tap("保存并重启").show("a hostname with nothing usable in it");
 
         s.state("the listener is down", e -> e.funnelReady = false).show("the Tailscale check opens while it is not live");
         s.back().show("back goes Home");
@@ -59,15 +59,15 @@ public class SettingsScreenTest {
         try (FakeTsfunnel tsfunnel = new FakeTsfunnel()) {
             Transcript log = new Transcript(tsfunnel);
             Screen s = Screen.launch(log);
-            s.tap("Settings").showAll("Settings, webhook off");
+            s.tap("设置").showAll("Settings, webhook off");
 
-            s.tap("Send Test").show("a test with no URL");
+            s.tap("发送测试").show("a test with no URL");
             s.type(WEBHOOK_URL, "example.com/hook");
-            s.tap("Save").show("a URL without http or https");
+            s.tap("保存").show("a URL without http or https");
             s.type(WEBHOOK_URL, "  https://hooks.example.com/droidpod?token=abc123  ");
             s.type(WEBHOOK_SECRET, " s3cret-value ");
             s.type(WEBHOOK_APPS, "com.whatsapp  com.kakao.talk,,org.telegram.*");
-            s.tap("Save").show("saved");
+            s.tap("保存").show("saved");
 
             s.state("a notification was delivered", e -> {
                 e.webhookLast = "Last notification: 200 OK · 08:15";
@@ -89,20 +89,20 @@ public class SettingsScreenTest {
             s.refresh().show("active again");
 
             tsfunnel.answer("/control/webhook", 200, "{\"ok\":true,\"status\":204}").hold("/control/webhook");
-            s.tap("Send Test").show("while the test is on its way");
+            s.tap("发送测试").show("while the test is on its way");
             tsfunnel.release();
             s.then("the receiver accepts it").show("test accepted");
 
             tsfunnel.answer("/control/webhook", 200, "{\"ok\":false,\"status\":500,\"error\":\"500 Internal Server Error\"}");
-            s.tap("Send Test").show("test refused by the receiver");
+            s.tap("发送测试").show("test refused by the receiver");
             tsfunnel.answer("/control/webhook", 200, "{\"ok\":false}");
-            s.tap("Send Test").show("test with no answer from the receiver");
+            s.tap("发送测试").show("test with no answer from the receiver");
             tsfunnel.close();
             s.note("tsfunnel stops");
-            s.tap("Send Test").show("test while the server is down");
+            s.tap("发送测试").show("test while the server is down");
 
             s.type(WEBHOOK_URL, "");
-            s.tap("Save").show("an empty URL turns the webhook off");
+            s.tap("保存").show("an empty URL turns the webhook off");
 
             Golden.check("screen-settings-webhook", log.text());
         }

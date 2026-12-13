@@ -18,7 +18,7 @@
   state authUrl: "" -> "https://login.tailscale.com/a/1a2b3c4d5e"
   state tsOnline: true -> false
   state tsBackendState: "" -> "NeedsLogin"
-  alert notification: "Tailscale sign-in required" / "Open DroidPod to reconnect this phone to your tailnet."
+  alert notification: "需要登录 Tailscale" / "打开 DroidPod，把这台手机重新连回你的 tailnet。"
   sent to tsfunnel: GET /control/status
 > tsfunnel reports a sign-in link that is not Tailscale's
   sent to tsfunnel: GET /control/status
@@ -31,14 +31,14 @@
 > tsfunnel reports a key that expires in under three days
   state tsKeyExpiryAt: 0 -> now+4260min
   state tsKeyExpiringSoon: false -> true
-  alert notification: "Tailscale key expires soon" / "Expires in 3 days. Disable key expiry in the Tailscale admin console."
+  alert notification: "Tailscale 密钥快过期了" / "还有 3 天过期。 请在 Tailscale 管理后台关闭密钥过期。"
   sent to tsfunnel: GET /control/status
 > tsfunnel reports an expired key
   state tsOnline: true -> false
   state tsBackendState: "Running" -> "NeedsLogin"
   state tsKeyExpired: false -> true
   state tsKeyExpiryAt: now+4260min -> now-1min
-  alert notification: "Tailscale key expired" / "Sign in again and disable key expiry in the Tailscale admin console."
+  alert notification: "Tailscale 密钥已过期" / "请重新登录，并在 Tailscale 管理后台关闭密钥过期。"
   sent to tsfunnel: GET /control/status
 > tsfunnel reports a healthy node again
   state tsOnline: false -> true

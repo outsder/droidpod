@@ -22,8 +22,8 @@ import (
 const defaultControlAddr = "127.0.0.1:18788"
 
 const (
-	pausedMessage     = "DroidPod is paused on the device."
-	pausedPageMessage = "DroidPod is currently paused on the phone. Open the DroidPod app and tap Resume to allow connections again."
+	pausedMessage     = "DroidPod 已在手机上暂停。"
+	pausedPageMessage = "DroidPod 目前已在手机上暂停。打开 DroidPod 应用点「恢复」，才能重新连接。"
 )
 
 type controlClient struct {

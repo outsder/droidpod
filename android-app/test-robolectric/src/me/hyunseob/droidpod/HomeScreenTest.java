@@ -75,10 +75,10 @@ public class HomeScreenTest {
             e.authUrl = "https://login.tailscale.com/a/1a2b3c4d";
             e.lastStatus = "Tailscale sign-in required. Open DroidPod to reconnect.";
         }).show("sign-in required");
-        s.tap("Sign In");
+        s.tap("登录");
         s.state("the node key expired", e -> e.tsKeyExpired = true).show("key expired");
         s.state("a sign-in link that is not on tailscale.com", e -> e.authUrl = "http://login.tailscale.com/a/1");
-        s.tap("Sign In");
+        s.tap("登录");
 
         s.state("signed in, but HTTPS is off for the tailnet", e -> {
             e.authUrl = "";
@@ -87,15 +87,15 @@ public class HomeScreenTest {
             e.setupError = "MagicDNS and HTTPS certificates are not enabled.";
             e.lastStatus = "MagicDNS and HTTPS certificates are not enabled for this tailnet yet.";
         }).show("HTTPS setup required (Tailnet Only)");
-        s.tap("Configure");
+        s.tap("去设置");
         s.note("preference: network mode is Public Funnel");
         TestApp.prefs().edit().putString(Prefs.KEY_NETWORK_MODE, Prefs.MODE_FUNNEL).commit();
         s.state("Funnel is off for the tailnet", e -> {
             e.setupError = "Funnel is not enabled for this tailnet.";
             e.funnelHelpUrl = "https://login.tailscale.com/f/funnel?node=n1234";
             e.lastStatus = "Funnel is not enabled for this tailnet yet.";
-        }).show("Funnel setup required");
-        s.tap("Configure");
+        }).show("需要设置 Funnel");
+        s.tap("去设置");
 
         Golden.check("screen-home-connection", log.text());
     }
@@ -108,7 +108,7 @@ public class HomeScreenTest {
             Transcript log = new Transcript(tsfunnel);
             Screen s = Screen.launch(log);
             s.showAll("live");
-            s.tap("Pause").show("paused");
+            s.tap("暂停").show("paused");
             s.state("signed out while paused", e -> {
                 e.funnelReady = false;
                 e.authUrl = "https://login.tailscale.com/a/1a2b3c4d";
@@ -128,7 +128,7 @@ public class HomeScreenTest {
                 e.funnelReady = true;
                 e.mcpUrl = MCP;
             }).show("paused and live");
-            s.tap("Resume").show("resumed");
+            s.tap("恢复").show("resumed");
             Golden.check("screen-home-pause", log.text());
         }
     }
@@ -151,7 +151,7 @@ public class HomeScreenTest {
             e.tsKeyExpiringSoon = true;
             e.tsKeyExpiryAt = now + 3 * 86400L - 3600L;
         }).show("key expires in 3 days");
-        s.tap("Console");
+        s.tap("控制台");
         s.state("the node key expires in an hour", e -> e.tsKeyExpiryAt = now + 3600L).show("key expires within 24 hours");
         s.state("Android stopped the app earlier", e -> e.recentBackgroundKillNotice =
                 "Android stopped DroidPod in the background 2 hours ago.").show("the key warning comes first");
@@ -159,7 +159,7 @@ public class HomeScreenTest {
             e.tsKeyExpiringSoon = false;
             e.tsKeyExpiryAt = 0L;
         }).show("the stop notice shows");
-        s.tap("Dismiss").show("dismissed");
+        s.tap("忽略").show("dismissed");
         s.state("the key expired and still counts as expiring", e -> {
             e.tsKeyExpired = true;
             e.tsKeyExpiringSoon = true;
@@ -186,15 +186,15 @@ public class HomeScreenTest {
             Screen s = Screen.launch(log);
             s.showAll("live with two clients");
 
-            s.tap("Copy", 0);
-            s.tap("Copy", 1);
-            s.tap("Copy setup prompt");
-            s.tap("Copy first prompt");
-            s.tap("Share");
+            s.tap("复制", 0);
+            s.tap("复制", 1);
+            s.tap("复制连接提示词");
+            s.tap("复制首条提示词");
+            s.tap("分享");
 
-            s.tap("Revoke Claude");
+            s.tap("撤销 Claude");
             s.dismissDialog();
-            s.tap("Revoke Claude");
+            s.tap("撤销 Claude");
             tsfunnel.answer("/control/revoke", 200, "{\"ok\":true}").hold("/control/revoke");
             s.confirmDialog().show("while the revoke is on its way");
             tsfunnel.release();
@@ -202,7 +202,7 @@ public class HomeScreenTest {
             s.refresh().show("after the next refresh");
 
             tsfunnel.answer("/control/revoke", 404, "{\"ok\":false,\"error\":\"unknown_client\"}");
-            s.tap("Revoke Cursor");
+            s.tap("撤销 Cursor");
             s.confirmDialog().refresh().show("a client that was already gone");
 
             s.state("two clients again", e -> {
@@ -211,7 +211,7 @@ public class HomeScreenTest {
                 e.connectedClients = Collections.unmodifiableList(Arrays.asList(claude, cursor));
             });
             tsfunnel.answer("/control/revoke", 500, "{\"ok\":false,\"error\":\"store_failed\"}");
-            s.tap("Revoke Cursor");
+            s.tap("撤销 Cursor");
             s.confirmDialog().refresh().show("a revoke the server refuses");
 
             s.state("two clients again", e -> {
@@ -220,7 +220,7 @@ public class HomeScreenTest {
                 e.connectedClients = Collections.unmodifiableList(Arrays.asList(claude, cursor));
             });
             tsfunnel.status(STATUS_NO_CLIENTS).answer("/control/revoke_all", 200, "{\"ok\":true,\"revoked_clients\":2}");
-            s.tap("Revoke All");
+            s.tap("全部撤销");
             s.confirmDialog().refresh().show("everyone revoked");
 
             s.state("pairing locked for 30 seconds", e -> {
@@ -232,12 +232,12 @@ public class HomeScreenTest {
             s.state("pairing locked for a little over five minutes",
                     e -> e.pairingLockedUntilElapsed = SystemClock.elapsedRealtime() + 300_001L).show("locked, 6 minutes");
             tsfunnel.answer("/control/pairing_unlock", 200, "{\"ok\":true}");
-            s.tap("Unlock").refresh().show("unlocked");
+            s.tap("解锁").refresh().show("unlocked");
 
-            s.tap("Protect sensitive apps").show("guard off");
-            s.tap("Protect sensitive apps").show("guard on");
-            s.tap("Control indicator").show("indicator off");
-            s.tap("Control indicator").show("indicator on");
+            s.tap("保护敏感应用").show("guard off");
+            s.tap("保护敏感应用").show("guard on");
+            s.tap("操控指示").show("indicator off");
+            s.tap("操控指示").show("indicator on");
 
             Golden.check("screen-home-clients", log.text());
         }
@@ -257,17 +257,17 @@ public class HomeScreenTest {
         Transcript log = new Transcript();
         Screen s = Screen.launch(log);
         s.note("nothing is listening on tsfunnel's control port");
-        s.tap("Revoke Claude");
+        s.tap("撤销 Claude");
         s.confirmDialog();
         s.state("the client is still listed", e -> {
             e.clientCount = 1;
             e.clientNames = "Claude";
             e.connectedClients = Collections.singletonList(claude);
         });
-        s.tap("Revoke All");
+        s.tap("全部撤销");
         s.confirmDialog();
-        s.tap("Unlock");
-        s.tap("Pause");
+        s.tap("解锁");
+        s.tap("暂停");
         s.refresh().showAll("after four calls that could not reach the server");
 
         Golden.check("screen-home-unreachable", log.text());

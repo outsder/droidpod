@@ -49,11 +49,11 @@ final class TsEvents {
         }
         if ((v = marker(event, "FUNNEL_ERROR=")) != null) {
             bs.setupError = v;
-            return status("Funnel is not enabled for this tailnet yet.");
+            return status("这个 tailnet 还没开启 Funnel。");
         }
         if ((v = marker(event, "TAILNET_ERROR=")) != null) {
             bs.setupError = v;
-            return status("MagicDNS and HTTPS certificates are not enabled for this tailnet yet.");
+            return status("这个 tailnet 还没开启 MagicDNS 和 HTTPS 证书。");
         }
         if (event.equals("FUNNEL_LISTENING") || event.equals("TAILNET_LISTENING")) {
             bs.setupError = "";
@@ -64,16 +64,16 @@ final class TsEvents {
             bs.mcpUrl = v;
             bs.authUrl = "";
             return status(tailnetOnly
-                    ? "Joined the tailnet. Starting the Tailnet-only listener…"
-                    : "Joined the tailnet. Opening Funnel…");
+                    ? "已加入 tailnet，正在启动仅 Tailnet 监听…"
+                    : "已加入 tailnet，正在打开 Funnel…");
         }
         if (marker(event, "CERT_PROVISIONING=") != null) {
             bs.certProvisioning = true;
             if (bs.certProvisioningSince == 0L) bs.certProvisioningSince = elapsedNow;
-            return status("Getting a Let's Encrypt certificate… The first time can take a minute.");
+            return status("正在获取 Let's Encrypt 证书…第一次可能要一分钟。");
         }
         if ((v = marker(event, "CERT_ERROR=")) != null) {
-            return status("Certificate request failed, retrying: " + v);
+            return status("证书申请失败，正在重试：" + v);
         }
         if (marker(event, "CERT_READY=") != null) {
             bs.certProvisioning = false;
@@ -82,17 +82,17 @@ final class TsEvents {
         }
         if (event.startsWith("READY Funnel listening")) {
             listening(bs);
-            return statusAndAlert("Serving MCP over Tailscale Funnel.");
+            return statusAndAlert("正在通过 Tailscale Funnel 提供 MCP 服务。");
         }
         if (event.startsWith("READY Tailnet-only listening")) {
             listening(bs);
-            return statusAndAlert("Serving MCP on your Tailnet only.");
+            return statusAndAlert("正在仅通过你的 Tailnet 提供 MCP 服务。");
         }
         if ((v = marker(event, "TS_NEEDS_LOGIN=")) != null) {
             bs.funnelReady = false;
             bs.tsOnline = false;
             bs.authUrl = SafeUrls.tailscaleOrEmpty(v);
-            return statusAndAlert("Tailscale sign-in required. Open DroidPod to reconnect.");
+            return statusAndAlert("需要登录 Tailscale。打开 DroidPod 重新连接。");
         }
         if ((v = marker(event, "TS_OFFLINE=")) != null) {
             boolean keyExpired = "key_expired".equals(v);
@@ -100,9 +100,9 @@ final class TsEvents {
             bs.tsOnline = false;
             if (keyExpired) bs.tsKeyExpired = true;
             if (keyExpired || needsLogin) bs.funnelReady = false;
-            if (keyExpired) return statusAndAlert("Tailscale key expired. Sign in again to reconnect.");
-            if (needsLogin) return statusAndAlert("Tailscale sign-in required.");
-            if (bs.funnelReady) return statusAndAlert("Tailscale connection interrupted. Reconnecting…");
+            if (keyExpired) return statusAndAlert("Tailscale 密钥已过期。重新登录以恢复连接。");
+            if (needsLogin) return statusAndAlert("需要登录 Tailscale。");
+            if (bs.funnelReady) return statusAndAlert("Tailscale 连接中断，正在重连…");
             return statusAndAlert(null);
         }
         if (event.equals("TS_ONLINE")) {
@@ -112,15 +112,15 @@ final class TsEvents {
             if (bs.mcpUrl.isEmpty()) return statusAndAlert(null);
             bs.funnelReady = true;
             return statusAndAlert(tailnetOnly
-                    ? "Serving MCP on your Tailnet only."
-                    : "Serving MCP over Tailscale Funnel.");
+                    ? "正在仅通过你的 Tailnet 提供 MCP 服务。"
+                    : "正在通过 Tailscale Funnel 提供 MCP 服务。");
         }
         if ((v = marker(event, "TS_LOGIN_URL=")) != null) {
             // The sign-in link tsnet prints while the node is logged out.
             String link = SafeUrls.tailscaleOrEmpty(v);
             if (link.isEmpty() || bs.funnelReady) return NOTHING;
             bs.authUrl = link;
-            return statusAndAlert("Sign in to Tailscale to bring this phone online.");
+            return statusAndAlert("登录 Tailscale，让这台手机上线。");
         }
         return NOTHING;
     }
