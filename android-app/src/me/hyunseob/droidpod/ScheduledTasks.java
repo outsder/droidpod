@@ -170,7 +170,7 @@ final class ScheduledTasks {
                     result = Lang.t("已打开 ") + task.app;
                 } catch (BridgeException e) {
                     ok = false;
-                    result = e.getMessage() == null ? e.errorCode : e.getMessage();
+                    result = e.getMessage() == null ? "未知错误" : e.getMessage();
                 } catch (Exception e) {
                     ok = false;
                     result = String.valueOf(e.getMessage());
