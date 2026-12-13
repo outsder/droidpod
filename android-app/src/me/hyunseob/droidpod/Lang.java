@@ -311,5 +311,29 @@ final class Lang {
         put("跟随系统", "Follow system");
         put("简体中文", "简体中文");
         put("界面语言，默认跟随系统", "Interface language; follows the system by default");
+        put("连接已中断", "Connection lost");
+        put("DroidPod 已离线超过 5 分钟。检查手机网络，或打开 DroidPod 查看。", "DroidPod has been offline for over 5 minutes. Check the phone network or open DroidPod.");
+        put("连接已恢复", "Connection restored");
+        put("DroidPod 已重新上线。", "DroidPod is back online.");
+        put("无障碍服务被停掉了", "Accessibility service was stopped");
+        put("系统可能在后台停掉了 DroidPod。重新开启无障碍服务，并检查电池和自启动设置。", "Android may have stopped DroidPod in the background. Re-enable Accessibility and check battery and autostart settings.");
+        put("通知访问被停掉了", "Notification access was stopped");
+        put("重新给 DroidPod 开通知访问，并检查电池和自启动设置。", "Re-enable Notification access for DroidPod and check battery and autostart settings.");
+        put("定时任务", "Scheduled tasks");
+        put("每天到点自动打开指定应用，适合签到类场景。手机需解锁、联网。", "Opens an app automatically every day, e.g. for daily sign-in. The phone must be unlocked and online.");
+        put("应用名或包名", "App name or package");
+        put("时间，如 09:00", "Time, e.g. 09:00");
+        put("添加定时任务", "Add scheduled task");
+        put("清空定时任务", "Clear scheduled tasks");
+        put("暂无定时任务", "No scheduled tasks");
+        put("每天 ", "Daily ");
+        put(" 打开 ", " open ");
+        put("定时任务已添加", "Scheduled task added");
+        put("定时任务已清空", "Scheduled tasks cleared");
+        put("格式不对：填应用名和 09:00 这样的时间", "Invalid format: enter an app and a time like 09:00");
+        put("定时任务已执行", "Scheduled task ran");
+        put("定时任务执行失败", "Scheduled task failed");
+        put("已打开 ", "Opened ");
+        put("DroidPod 已暂停，定时任务跳过。", "DroidPod is paused; the scheduled task was skipped.");
     }
 }

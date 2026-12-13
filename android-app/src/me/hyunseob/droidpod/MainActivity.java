@@ -170,6 +170,9 @@ public class MainActivity extends Activity {
     private Button webhookTestButton;
     private TextView webhookStatus;
     private boolean webhookTesting;
+    private EditText taskAppInput;
+    private EditText taskTimeInput;
+    private TextView taskListText;
     private TextView checksSummaryText;
     private LinearLayout checksListBox;
     private View settingsRestrictedBox;
@@ -753,6 +756,34 @@ public class MainActivity extends Activity {
         hookCard.addView(webhookStatus, topMargin(10));
         container.addView(hookCard, topMargin(14));
 
+        // 2b) Scheduled Tasks Card
+        LinearLayout taskCard = card();
+        taskCard.addView(text(Lang.t("定时任务"), 16, TEXT, true));
+        TextView taskDesc = text(Lang.t("每天到点自动打开指定应用，适合签到类场景。手机需解锁、联网。"),
+                12, TEXT_DIM, false);
+        taskDesc.setLineSpacing(dp(2), 1f);
+        taskCard.addView(taskDesc, topMargin(4));
+        taskListText = text("", 13, TEXT_DIM, false);
+        taskListText.setLineSpacing(dp(2), 1f);
+        taskCard.addView(taskListText, topMargin(10));
+        taskAppInput = field("", Lang.t("应用名或包名"),
+                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        taskCard.addView(taskAppInput, fieldParams());
+        taskTimeInput = field("", Lang.t("时间，如 09:00"),
+                InputType.TYPE_CLASS_DATETIME | InputType.TYPE_DATETIME_VARIATION_TIME);
+        taskCard.addView(taskTimeInput, fieldParams());
+        Button addTask = button(Lang.t("添加定时任务"), true);
+        addTask.setOnClickListener(v -> addScheduledTask());
+        Button clearTasks = button(Lang.t("清空定时任务"), false);
+        clearTasks.setOnClickListener(v -> {
+            ScheduledTasks.clearAll(this);
+            refreshTaskList();
+            Toast.makeText(this, Lang.t("定时任务已清空"), Toast.LENGTH_SHORT).show();
+        });
+        taskCard.addView(buttonRow(addTask, clearTasks), topMargin(14));
+        container.addView(taskCard, topMargin(14));
+        refreshTaskList();
+
         // 3) System Checks Card (collapsible)
         LinearLayout checksCard = card();
         LinearLayout checksHeader = new LinearLayout(this);
@@ -796,6 +827,48 @@ public class MainActivity extends Activity {
         container.addView(footer, topMargin(20));
 
         return container;
+    }
+
+    private void refreshTaskList() {
+        if (taskListText == null) return;
+        java.util.List<ScheduledTasks.Task> tasks = ScheduledTasks.list(this);
+        if (tasks.isEmpty()) {
+            taskListText.setText(Lang.t("暂无定时任务"));
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (ScheduledTasks.Task t : tasks) {
+            if (sb.length() > 0) sb.append("\n");
+            sb.append(Lang.t("每天 "))
+                    .append(String.format(java.util.Locale.US, "%02d:%02d", t.hour, t.minute))
+                    .append(Lang.t(" 打开 ")).append(t.app);
+            if (!t.lastResult.isEmpty()) sb.append(" · ").append(t.lastResult);
+        }
+        taskListText.setText(sb.toString());
+    }
+
+    private void addScheduledTask() {
+        String app = taskAppInput.getText().toString().trim();
+        String time = taskTimeInput.getText().toString().trim();
+        String[] parts = time.split(":");
+        int hour = -1;
+        int minute = -1;
+        try {
+            if (parts.length == 2) {
+                hour = Integer.parseInt(parts[0].trim());
+                minute = Integer.parseInt(parts[1].trim());
+            }
+        } catch (NumberFormatException ignored) {
+        }
+        if (app.isEmpty() || hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+            Toast.makeText(this, Lang.t("格式不对：填应用名和 09:00 这样的时间"), Toast.LENGTH_LONG).show();
+            return;
+        }
+        ScheduledTasks.add(this, app, hour, minute);
+        taskAppInput.setText("");
+        taskTimeInput.setText("");
+        refreshTaskList();
+        Toast.makeText(this, Lang.t("定时任务已添加"), Toast.LENGTH_SHORT).show();
     }
 
     private View buildRestrictedHint() {

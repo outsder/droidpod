@@ -53,6 +53,8 @@ public class BridgeService extends Service {
 
     /** Tracks the last posted alert key so we don't re-buzz the user for the same condition. */
     private static volatile String lastAlertKey = "";
+    /** True once a connection-lost alert has fired, so recovery can be announced once. */
+    private static volatile boolean connectionLostAlerted = false;
     private static volatile BridgeService instance;
     /**
      * Shared by this process and the tsfunnel child it launches, and new on
@@ -198,7 +200,9 @@ public class BridgeService extends Service {
         monitorScheduler.scheduleWithFixedDelay(() -> {
             if (!running) return;
             ControlClient.syncControl(getApplicationContext());
-        }, 1, 5, TimeUnit.MINUTES);
+            checkConnectionHealth();
+        }, 1, 1, TimeUnit.MINUTES);
+        ScheduledTasks.rescheduleAll(this);
         refreshAlertNotification(this);
     }
 
@@ -410,6 +414,59 @@ public class BridgeService extends Service {
     }
 
     /**
+     * Tracks sustained connectivity loss (Tailscale offline, or Funnel not
+     * ready with no login pending) so Alerts can warn after 5 minutes, and
+     * announces recovery once. Transient startup states do not count: setup
+     * must be done and the service unpaused.
+     */
+    private void checkConnectionHealth() {
+        try {
+            SharedPreferences sp = getSharedPreferences(Prefs.PREFS, MODE_PRIVATE);
+            boolean setupDone = sp.getBoolean(Prefs.KEY_SETUP_COMPLETED, false);
+            BridgeState st = BridgeState.get();
+            boolean lost = setupDone && !Prefs.isPaused(this)
+                    && (!st.tsOnline || (!st.funnelReady && st.authUrl.isEmpty() && !st.tsKeyExpired));
+            long now = SystemClock.elapsedRealtime();
+            if (lost) {
+                if (st.connectionLostSinceElapsed == 0L) {
+                    BridgeState.update(bs -> bs.connectionLostSinceElapsed = now);
+                } else if (now - st.connectionLostSinceElapsed >= 5L * 60L * 1000L) {
+                    connectionLostAlerted = true;
+                }
+            } else if (st.connectionLostSinceElapsed != 0L) {
+                BridgeState.update(bs -> bs.connectionLostSinceElapsed = 0L);
+                if (connectionLostAlerted) {
+                    connectionLostAlerted = false;
+                    postHeadsUp(this, 3, Lang.t("连接已恢复"), Lang.t("DroidPod 已重新上线。"));
+                }
+            }
+            refreshAlertNotification(this);
+        } catch (Exception e) {
+            Log.w(TAG, "checkConnectionHealth failed: " + e.getClass().getSimpleName());
+        }
+    }
+
+    /** One-off heads-up notification on the alerts channel (recovery, scheduled tasks). */
+    static void postHeadsUp(Context ctx, int id, String title, String body) {
+        try {
+            NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            Notification.Builder b = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(ctx, ALERT_CHANNEL_ID)
+                    : new Notification.Builder(ctx);
+            nm.notify(id, b.setContentTitle(title)
+                    .setContentText(body)
+                    .setStyle(new Notification.BigTextStyle().bigText(body))
+                    .setSmallIcon(R.drawable.ic_stat_droidpod)
+                    .setContentIntent(launchMainIntent(ctx))
+                    .setAutoCancel(true)
+                    .build());
+        } catch (Exception e) {
+            Log.w(TAG, "postHeadsUp failed: " + e.getClass().getSimpleName());
+        }
+    }
+
+    /**
      * Posts or clears a heads-up alert notification when a condition can cut
      * off DroidPod while the app is not open on screen.
      */
@@ -424,7 +481,12 @@ public class BridgeService extends Service {
             PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
             boolean batteryOk = pm != null && pm.isIgnoringBatteryOptimizations(ctx.getPackageName());
 
-            Alerts.Alert alert = Alerts.pick(BridgeState.get(), setupDone, batteryOk, System.currentTimeMillis() / 1000L);
+            BridgeState st = BridgeState.get();
+            long offlineForMs = st.connectionLostSinceElapsed == 0L ? 0L
+                    : Math.max(0L, SystemClock.elapsedRealtime() - st.connectionLostSinceElapsed);
+            Alerts.Alert alert = Alerts.pick(st, setupDone, batteryOk, System.currentTimeMillis() / 1000L,
+                    PhoneAccessibilityService.instance != null,
+                    NotificationBridgeService.instance != null, offlineForMs);
             if (alert == null) {
                 if (!lastAlertKey.isEmpty()) {
                     lastAlertKey = "";

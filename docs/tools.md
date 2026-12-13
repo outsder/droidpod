@@ -2,7 +2,7 @@
 
 # MCP tools
 
-13 tools. Results are compact text: a one-line JSON verdict, then (for anything that shows the screen) one
+14 tools. Results are compact text: a one-line JSON verdict, then (for anything that shows the screen) one
 line per node.
 
 | Tool | What it does |
@@ -20,6 +20,7 @@ line per node.
 | `phone_open_url` | Open an `http(s)` URL (app schemes need `allow_deep_link: true`; `intent:`, `file:`, `content:` are refused) |
 | `phone_notifications` | Notifications captured in real time, screen on or off; replyable ones carry a `reply_key` |
 | `phone_reply_notification` | Answer through a notification's inline reply without opening the app; `operation_id`, `allow_duplicate` |
+| `phone_batch` | Run up to 20 click/type/scroll/global_action/open_app/open_url/wait steps in one round trip; `stop_on_error`, final step returns the tree |
 
 ## The outcome contract
 

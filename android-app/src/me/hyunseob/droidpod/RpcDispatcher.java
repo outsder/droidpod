@@ -36,9 +36,9 @@ final class RpcDispatcher {
     /** Where the RPC handler puts the calling client's id among an action's parameters. */
     static final String PARAM_CALLER_ID = "_caller_id";
     private static final Set<String> MUTATING = new HashSet<>(Arrays.asList(
-            "click", "type", "scroll", "global_action", "open_app", "open_url", "reply_notification"));
+            "click", "type", "scroll", "global_action", "open_app", "open_url", "reply_notification", "batch"));
     private static final Set<String> OVERLAY_ACTIONS = new HashSet<>(Arrays.asList(
-            "get_tree", "screenshot", "wait", "click", "type", "scroll", "global_action", "open_app", "open_url"));
+            "get_tree", "screenshot", "wait", "click", "type", "scroll", "global_action", "open_app", "open_url", "batch"));
 
     /** Actions that capture or touch whatever is on screen right now. */
     private static final Set<String> SCREEN_INPUTS = new HashSet<>(Arrays.asList(
@@ -244,6 +244,10 @@ final class RpcDispatcher {
             case "reply_notification":
                 return p.optString("message").length() + " chars"
                         + (p.has("operation_id") ? " op=" + shorten(p.optString("operation_id")) : "");
+            case "batch": {
+                JSONArray steps = p.optJSONArray("steps");
+                return (steps == null ? 0 : steps.length()) + " steps";
+            }
             default:
                 return action;
         }
@@ -316,6 +320,10 @@ final class RpcDispatcher {
             return openApp(p);
         }
 
+        if ("batch".equals(action)) {
+            return runBatch(p, deadline);
+        }
+
         if ("open_url".equals(action)) {
             return openUrl(p);
         }
@@ -371,6 +379,109 @@ final class RpcDispatcher {
         }
 
         throw BridgeException.notSent("unknown_action", "Unknown action: " + action);
+    }
+
+    private static final Set<String> BATCH_ACTIONS = new HashSet<>(Arrays.asList(
+            "click", "type", "scroll", "global_action", "open_app", "open_url", "wait"));
+    private static final int BATCH_MAX_STEPS = 20;
+
+    /**
+     * Runs a sequence of inputs in one RPC so a multi-step flow costs one
+     * round trip instead of one per step. Each step is {action, ...params}
+     * with the same params as its own tool; a wait step may instead carry
+     * sleep_ms. Intermediate steps never return a tree; the final step does
+     * unless return_tree is false. Stops at the first failed step unless
+     * stop_on_error is false. The whole batch shares the RPC deadline.
+     */
+    private JSONObject runBatch(JSONObject p, long deadline) throws Exception {
+        JSONArray steps = p.optJSONArray("steps");
+        if (steps == null || steps.length() == 0) {
+            throw BridgeException.notSent("invalid_args", "steps is required and must not be empty.");
+        }
+        if (steps.length() > BATCH_MAX_STEPS) {
+            throw BridgeException.notSent("invalid_args",
+                    "steps is capped at " + BATCH_MAX_STEPS + " per batch.");
+        }
+        boolean stopOnError = p.optBoolean("stop_on_error", true);
+        boolean wantTree = p.optBoolean("return_tree", true);
+        JSONArray results = new JSONArray();
+        int completed = 0;
+        boolean allSent = true;
+        for (int i = 0; i < steps.length(); i++) {
+            JSONObject step = steps.optJSONObject(i);
+            String action = step == null ? "" : step.optString("action", "");
+            JSONObject stepParams = new JSONObject();
+            if (step != null) {
+                JSONArray names = step.names();
+                if (names != null) {
+                    for (int j = 0; j < names.length(); j++) {
+                        String name = names.optString(j);
+                        if (!"action".equals(name)) stepParams.put(name, step.opt(name));
+                    }
+                }
+            }
+            boolean last = i == steps.length() - 1;
+            stepParams.put("return_tree", last && wantTree);
+            JSONObject r;
+            if (!BATCH_ACTIONS.contains(action)) {
+                r = BridgeException.notSent("invalid_args",
+                        "batch step action must be one of click/type/scroll/global_action/open_app/open_url/wait: " + action)
+                        .toJson(true);
+            } else if ("wait".equals(action) && stepParams.has("sleep_ms")
+                    && !stepParams.has("text") && !stepParams.has("text_gone") && !stepParams.has("package")) {
+                long sleep = Math.max(0L, Math.min(stepParams.optLong("sleep_ms", 0L), 10000L));
+                long remain = deadline - SystemClock.uptimeMillis();
+                if (remain <= 0) {
+                    r = BridgeException.notSent("budget_exhausted", "Batch ran out of its time budget.").toJson(true);
+                } else {
+                    Thread.sleep(Math.min(sleep, remain));
+                    r = new JSONObject().put("outcome", BridgeException.SENT).put("slept_ms", sleep);
+                    if (last && wantTree) {
+                        PhoneAccessibilityService ax = PhoneAccessibilityService.instance;
+                        if (ax != null) r.put("screen", ax.getTree(stepParams).opt("screen"));
+                    }
+                }
+            } else {
+                try {
+                    r = dispatchInner(action, stepParams, deadline);
+                } catch (BridgeException e) {
+                    r = failure(e, stepParams, true);
+                }
+            }
+            r.put("step", i);
+            r.put("action", action);
+            results.put(r);
+            String outcome = r.optString("outcome", "");
+            boolean stepOk = BridgeException.SENT.equals(outcome) || r.optBoolean("matched", false)
+                    || (!r.has("error_code") && !BridgeException.NOT_SENT.equals(outcome)
+                            && !BridgeException.UNKNOWN.equals(outcome));
+            if (stepOk) {
+                completed++;
+            } else {
+                allSent = false;
+                if (stopOnError) break;
+            }
+            if (SystemClock.uptimeMillis() >= deadline && !last) {
+                allSent = false;
+                break;
+            }
+        }
+        JSONObject out = new JSONObject();
+        out.put("outcome", allSent && completed == steps.length()
+                ? BridgeException.SENT : BridgeException.NOT_SENT);
+        out.put("steps_total", steps.length());
+        out.put("steps_completed", completed);
+        out.put("results", results);
+        JSONObject lastResult = results.optJSONObject(results.length() - 1);
+        if (lastResult != null && lastResult.has("screen")) {
+            out.put("screen", lastResult.opt("screen"));
+        }
+        return out;
+    }
+
+    /** Scheduled-task entry: same guarded launch as phone_open_app. */
+    JSONObject openAppForTask(String app) throws Exception {
+        return openApp(new JSONObject().put("app", app).put("return_tree", false));
     }
 
     private JSONObject listApps(String query) throws Exception {

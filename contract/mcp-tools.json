@@ -339,6 +339,33 @@
           "type": "object"
         },
         "name": "phone_reply_notification"
+      },
+      {
+        "description": "Run a sequence of inputs in one round trip instead of one call per step. steps is an array of up to 20 objects, each {action, ...params} where action is click, type, scroll, global_action, open_app, open_url or wait and params match that tool (e.g. {action:\"click\", text:\"Sign in\"}, {action:\"wait\", sleep_ms:1000} or {action:\"wait\", text:\"Done\"}). node_id selectors go stale between steps, so prefer text/res_id/coords inside a batch. Intermediate steps return no tree; the final step returns the settled tree unless return_tree is false. Stops at the first failed step unless stop_on_error is false. The whole batch shares one 15s budget. Returns outcome, steps_completed and per-step results[].",
+        "inputSchema": {
+          "properties": {
+            "return_tree": {
+              "description": "Default true: wait for the screen to settle and return the fresh tree. false returns immediately without one.",
+              "type": "boolean"
+            },
+            "steps": {
+              "description": "Up to 20 steps, each an object with action plus that action's params.",
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "stop_on_error": {
+              "description": "Default true: stop at the first failed step.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "steps"
+          ],
+          "type": "object"
+        },
+        "name": "phone_batch"
       }
     ]
   }

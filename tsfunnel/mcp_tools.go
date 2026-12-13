@@ -8,6 +8,7 @@ const mcpInstructions = "DroidPod drives a real Android phone. " +
 	"A `node_id` is valid only for the latest tree; an old one fails with `stale_node` plus a fresh tree. " +
 	"Use `phone_wait` instead of polling, and `phone_scroll` with `until_text` to find off-screen items. " +
 	"`phone_type` replaces the field text and reports `value_before`. " +
+	"Use `phone_batch` to run a known click/type/scroll/wait sequence in one round trip. " +
 	"`phone_reply_notification` answers without opening the app; an identical reply within 60s is refused unless `allow_duplicate`, and `operation_id` makes retries idempotent."
 
 type toolSpec struct {
@@ -30,6 +31,7 @@ var toolActions = map[string]toolSpec{
 	"phone_open_app":           {"open_app", true, screenControl},
 	"phone_open_url":           {"open_url", true, screenControl},
 	"phone_reply_notification": {"reply_notification", true, screenNone},
+	"phone_batch":              {"batch", true, screenControl},
 }
 
 // readOnlyTools is the tool list for a token without the control scope.
@@ -194,6 +196,19 @@ var mcpTools = []map[string]any{
 			"message":         prop("string", ""),
 			"operation_id":    prop("string", "Idempotency key chosen by the caller."),
 			"allow_duplicate": prop("boolean", "Send even if this exact message just went to the same conversation."),
+		}),
+	},
+	{
+		"name":        "phone_batch",
+		"description": "Run a sequence of inputs in one round trip instead of one call per step. steps is an array of up to 20 objects, each {action, ...params} where action is click, type, scroll, global_action, open_app, open_url or wait and params match that tool (e.g. {action:\"click\", text:\"Sign in\"}, {action:\"wait\", sleep_ms:1000} or {action:\"wait\", text:\"Done\"}). node_id selectors go stale between steps, so prefer text/res_id/coords inside a batch. Intermediate steps return no tree; the final step returns the settled tree unless return_tree is false. Stops at the first failed step unless stop_on_error is false. The whole batch shares one 15s budget. Returns outcome, steps_completed and per-step results[].",
+		"inputSchema": schema([]string{"steps"}, map[string]any{
+			"steps": map[string]any{
+				"type":        "array",
+				"description": "Up to 20 steps, each an object with action plus that action's params.",
+				"items":       map[string]any{"type": "object"},
+			},
+			"stop_on_error": prop("boolean", "Default true: stop at the first failed step."),
+			"return_tree":   returnTreeProp,
 		}),
 	},
 }

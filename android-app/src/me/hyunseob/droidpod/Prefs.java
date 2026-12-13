@@ -46,6 +46,8 @@ final class Prefs {
     /** Set by MainActivity once the initial 5-step setup has completed at least once. */
     public static final String KEY_SETUP_COMPLETED = "setup_completed_once";
     static final String KEY_LAST_EXIT_TS = "last_seen_exit_ts";
+    /** Built-in daily scheduled tasks, JSON array. See ScheduledTasks. */
+    public static final String KEY_SCHEDULED_TASKS = "scheduled_tasks";
     private static volatile Pattern pairingCodePattern;
     /** The saved webhook URL and signing secret, blanked out of DroidPod's own screen like the code. */
     private static volatile String[] webhookRedactions = new String[0];

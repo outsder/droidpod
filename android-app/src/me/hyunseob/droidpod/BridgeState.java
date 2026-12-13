@@ -68,6 +68,8 @@ final class BridgeState {
     /** The last webhook delivery in words, for the app's status line; empty before the first one. */
     final String webhookLast;
     final boolean webhookLastOk;
+    /** elapsedRealtime when connectivity was first seen lost, 0 while online. */
+    final long connectionLostSinceElapsed;
 
     private BridgeState(Editor e) {
         funnelReady = e.funnelReady;
@@ -94,6 +96,7 @@ final class BridgeState {
         pairingFailures = e.pairingFailures;
         webhookLast = e.webhookLast;
         webhookLastOk = e.webhookLastOk;
+        connectionLostSinceElapsed = e.connectionLostSinceElapsed;
     }
 
     /** A working copy that an {@link #update} changes before it becomes the next state. */
@@ -122,6 +125,7 @@ final class BridgeState {
         int pairingFailures = 0;
         String webhookLast = "";
         boolean webhookLastOk = true;
+        long connectionLostSinceElapsed = 0L;
 
         private Editor() {
         }
@@ -151,6 +155,7 @@ final class BridgeState {
             pairingFailures = s.pairingFailures;
             webhookLast = s.webhookLast;
             webhookLastOk = s.webhookLastOk;
+            connectionLostSinceElapsed = s.connectionLostSinceElapsed;
         }
     }
 
