@@ -18,8 +18,8 @@
 （Streamable HTTP + OAuth）的客户端。
 
 1. **装 APK**：在手机上打开上游的
-   [Install & connect](https://hyunseob.github.io/droidpod/install.html)，
-   或从 [GitHub Releases](https://github.com/HyunSeob/droidpod/releases/latest)
+   [Install & connect](https://github.com/outsder/droidpod/releases/latest)，
+   或从 [GitHub Releases](https://github.com/outsder/droidpod/releases/latest)
    下载 APK 和校验和后安装。
 2. **过应用内检查**：允许通知、无障碍（Accessibility）、通知使用权，
    并把 DroidPod 排除出电池优化。安卓 13+ 可能要先在

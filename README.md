@@ -9,8 +9,8 @@
 > **本仓库为中文汉化版**，原项目：[HyunSeob/droidpod](https://github.com/HyunSeob/droidpod)。界面与授权页已汉化为简体中文，并修复了部分客户端动态注册连接被拦的问题。
 
 <p align="center">
-  <a href="https://github.com/HyunSeob/droidpod/actions/workflows/ci.yml"><img src="https://github.com/HyunSeob/droidpod/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/HyunSeob/droidpod/releases"><img src="https://img.shields.io/github/v/release/HyunSeob/droidpod?sort=semver" alt="Release"></a>
+  <a href="https://github.com/outsder/droidpod/actions/workflows/ci.yml"><img src="https://github.com/outsder/droidpod/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/outsder/droidpod/releases"><img src="https://img.shields.io/github/v/release/outsder/droidpod?sort=semver" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/Android-9%2B%20%C2%B7%20arm64-3DDC84" alt="Android 9+ arm64">
   <img src="https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20OAuth%202.0-8A2BE2" alt="MCP Streamable HTTP + OAuth 2.0">
@@ -19,7 +19,7 @@
 把一台闲置安卓手机变成远程 MCP 服务器。你的智能体可以打开原生应用、读取屏幕、回复通知。
 
 <p align="center">
-  <a href="https://hyunseob.github.io/droidpod/install.html"><strong>安装与连接</strong></a> ·
+  <a href="https://github.com/outsder/droidpod/releases/latest"><strong>安装与连接</strong></a> ·
   <a href="https://hyunseob.github.io/droidpod/?scene=apps#stage">查看三个演示</a> ·
   <a href="#文档">文档</a>
 </p>
@@ -61,11 +61,11 @@ DroidPod 把 MCP 服务器跑在手机本身上。手机连着 Wi-Fi 放着就�
 > **早期版本。** 目前设备测试只覆盖一台运行安卓 17 的 POCO X3 Pro。配对前请先看[智能体能访问什么](#安全与隐私)。
 
 <p align="center">
-  <a href="https://hyunseob.github.io/droidpod/install.html"><img src="docs/assets/install-qr.png" width="164" alt="在安卓手机上扫码安装 DroidPod"></a><br>
-  <strong>安卓扫码安装</strong> · <a href="https://github.com/HyunSeob/droidpod/releases/latest">GitHub Releases</a>
+  <a href="https://github.com/outsder/droidpod/releases/latest"><img src="docs/assets/install-qr.png" width="164" alt="在安卓手机上扫码安装 DroidPod"></a><br>
+  <strong>安卓扫码安装</strong> · <a href="https://github.com/outsder/droidpod/releases/latest">GitHub Releases</a>
 </p>
 
-1. **安装 APK。** 扫二维码，或在手机上打开[安装与连接](https://hyunseob.github.io/droidpod/install.html)。也可以[下载 APK 和校验和](https://github.com/HyunSeob/droidpod/releases/latest)。
+1. **安装 APK。** 扫二维码，或在手机上打开[安装与连接](https://github.com/outsder/droidpod/releases/latest)。也可以[下载 APK 和校验和](https://github.com/outsder/droidpod/releases/latest)。
 2. **完成应用内检查。** 允许通知、无障碍和通知访问，再把 DroidPod 排除在电池优化之外。安卓 13+ 可能要先点**应用信息 → ⋮ → 允许受限制的设置**。
 3. **登录 Tailscale。** 开启 MagicDNS 和 HTTPS 证书。云端连接器还要在 tailnet 策略里开启 **Public Funnel（公开漏斗）**。如果客户端在你的 tailnet 内部，选 **Tailnet Only（仅限 Tailnet）**把接口保持私有。等状态变成 **LIVE（已上线）**。
 4. **配对智能体。** 把手机的 **MCP URL** 作为远程连接器加到客户端。看清请求的权限，只在与 MCP URL 同一 HTTPS 主机的 DroidPod 授权页输入六位配对码。**切勿把配对码粘贴到聊天里。**
@@ -81,7 +81,7 @@ DroidPod 把 MCP 服务器跑在手机本身上。手机连着 Wi-Fi 放着就�
 把这段粘贴到能读取[智能体设置指南](docs/agent-setup.md)的聊天里。
 
 ```text
-Read https://raw.githubusercontent.com/HyunSeob/droidpod/main/docs/agent-setup.md and guide me through DroidPod setup one step at a time. I’ll enter the pairing code only on the consent page. Verify the connection with phone_status.
+Read https://raw.githubusercontent.com/outsder/droidpod/main/docs/agent-setup.md and guide me through DroidPod setup one step at a time. I’ll enter the pairing code only on the consent page. Verify the connection with phone_status.
 ```
 
 </details>
