@@ -9,22 +9,22 @@
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod","secret":"s3cr3t-s3cr3t","event":"test","wait":true}
 > the receiver answered 500
   returns: false
-  state webhookLast: "上次test: 204 OK" -> "Last test failed: receiver answered 500"
+  state webhookLast: "上次test: 204 OK" -> "上次test失败：receiver answered 500"
   state webhookLastOk: true -> false
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod","secret":"s3cr3t-s3cr3t","event":"test","wait":true}
 > no reason given
   returns: false
-  state webhookLast: "Last test failed: receiver answered 500" -> "Last test failed: no answer"
+  state webhookLast: "上次test失败：receiver answered 500" -> "上次test失败：无响应"
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod","secret":"s3cr3t-s3cr3t","event":"test","wait":true}
 > tsfunnel refuses the URL
   returns: false
-  state webhookLast: "Last test failed: no answer" -> "Last test failed: webhook URL must be public"
+  state webhookLast: "上次test失败：无响应" -> "上次test失败：webhook URL must be public"
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod","secret":"s3cr3t-s3cr3t","event":"test","wait":true}
 > an empty answer
   returns: false
-  state webhookLast: "Last test failed: webhook URL must be public" -> "Last test failed: no answer"
+  state webhookLast: "上次test失败：webhook URL must be public" -> "上次test失败：无响应"
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod","secret":"s3cr3t-s3cr3t","event":"test","wait":true}
 > not JSON
   returns: false
-  state webhookLast: "Last test failed: no answer" -> "上次测试失败：服务正在启动，稍后再试。"
+  state webhookLast: "上次test失败：无响应" -> "上次测试失败：服务正在启动，稍后再试。"
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod","secret":"s3cr3t-s3cr3t","event":"test","wait":true}

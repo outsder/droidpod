@@ -109,12 +109,12 @@ ScrollView
 -           Text "运行中。尚未发送通知。" color=#FF9AA4B0 size=12 top=10
 +           Text "上次notification: 200 OK · 08:15" color=#FF56D364 size=12 top=10
 > state: a notification was refused
-  state webhookLast: "上次notification: 200 OK · 08:15" -> "Last notification failed: 503 Service Unavailable · 08:16"
+  state webhookLast: "上次notification: 200 OK · 08:15" -> "上次notification失败：503 Service Unavailable · 08:16"
   state webhookLastOk: true -> false
 == the last delivery, refused (changes)
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
 -           Text "上次notification: 200 OK · 08:15" color=#FF56D364 size=12 top=10
-+           Text "Last notification failed: 503 Service Unavailable · 08:16" color=#FFF0B072 size=12 top=10
++           Text "上次notification失败：503 Service Unavailable · 08:16" color=#FFF0B072 size=12 top=10
 > preference: paused
   pref paused: null -> true
 == paused, with a last delivery (changes)
@@ -123,14 +123,14 @@ ScrollView
 +             Text "已暂停" color=#FFF0B072 size=12
   ...
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
--           Text "Last notification failed: 503 Service Unavailable · 08:16" color=#FFF0B072 size=12 top=10
-+           Text "已暂停 · Last notification failed: 503 Service Unavailable · 08:16" color=#FFF0B072 size=12 top=10
+-           Text "上次notification失败：503 Service Unavailable · 08:16" color=#FFF0B072 size=12 top=10
++           Text "已暂停 · 上次notification失败：503 Service Unavailable · 08:16" color=#FFF0B072 size=12 top=10
 > state: no delivery yet
-  state webhookLast: "Last notification failed: 503 Service Unavailable · 08:16" -> ""
+  state webhookLast: "上次notification失败：503 Service Unavailable · 08:16" -> ""
   state webhookLastOk: false -> true
 == paused, nothing delivered (changes)
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
--           Text "已暂停 · Last notification failed: 503 Service Unavailable · 08:16" color=#FFF0B072 size=12 top=10
+-           Text "已暂停 · 上次notification失败：503 Service Unavailable · 08:16" color=#FFF0B072 size=12 top=10
 +           Text "已暂停。恢复前不会推送通知。" color=#FF9AA4B0 size=12 top=10
 > preference: not paused
   pref paused: true -> false
@@ -159,26 +159,26 @@ ScrollView
 +             Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
 +           Text "上次test: 204 OK" color=#FF56D364 size=12 top=10
 > tap "发送测试"
-  state webhookLast: "上次test: 204 OK" -> "Last test failed: 500 Internal Server Error"
+  state webhookLast: "上次test: 204 OK" -> "上次test失败：500 Internal Server Error"
   state webhookLastOk: true -> false
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod?token=abc123","secret":"s3cret-value","event":"test","wait":true}
 == test refused by the receiver (changes)
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
 -           Text "上次test: 204 OK" color=#FF56D364 size=12 top=10
-+           Text "Last test failed: 500 Internal Server Error" color=#FFF0B072 size=12 top=10
++           Text "上次test失败：500 Internal Server Error" color=#FFF0B072 size=12 top=10
 > tap "发送测试"
-  state webhookLast: "Last test failed: 500 Internal Server Error" -> "Last test failed: no answer"
+  state webhookLast: "上次test失败：500 Internal Server Error" -> "上次test失败：无响应"
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod?token=abc123","secret":"s3cret-value","event":"test","wait":true}
 == test with no answer from the receiver (changes)
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
--           Text "Last test failed: 500 Internal Server Error" color=#FFF0B072 size=12 top=10
-+           Text "Last test failed: no answer" color=#FFF0B072 size=12 top=10
+-           Text "上次test失败：500 Internal Server Error" color=#FFF0B072 size=12 top=10
++           Text "上次test失败：无响应" color=#FFF0B072 size=12 top=10
 > tsfunnel stops
 > tap "发送测试"
-  state webhookLast: "Last test failed: no answer" -> "上次测试失败：服务正在启动，稍后再试。"
+  state webhookLast: "上次test失败：无响应" -> "上次测试失败：服务正在启动，稍后再试。"
 == test while the server is down (changes)
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
--           Text "Last test failed: no answer" color=#FFF0B072 size=12 top=10
+-           Text "上次test失败：无响应" color=#FFF0B072 size=12 top=10
 +           Text "上次测试失败：服务正在启动，稍后再试。" color=#FFF0B072 size=12 top=10
 > type "" into field 2 ("https://example.com/hook")
 > tap "保存"

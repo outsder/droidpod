@@ -48,11 +48,11 @@
 > tsfunnel reports the same delivery again, now marked failed
   sent to tsfunnel: GET /control/status
 > tsfunnel reports a later notification that failed
-  state webhookLast: "上次notification: 204 OK · 00:50" -> "Last notification failed: receiver answered 503 · 01:51"
+  state webhookLast: "上次notification: 204 OK · 00:50" -> "上次notification失败：receiver answered 503 · 01:51"
   state webhookLastOk: true -> false
   sent to tsfunnel: GET /control/status
 > tsfunnel reports a later notification that failed without a reason
-  state webhookLast: "Last notification failed: receiver answered 503 · 01:51" -> "Last notification failed: no answer · 01:52"
+  state webhookLast: "上次notification失败：receiver answered 503 · 01:51" -> "上次notification失败：无响应 · 01:52"
   sent to tsfunnel: GET /control/status
 > tsfunnel reports a test delivery
   sent to tsfunnel: GET /control/status
