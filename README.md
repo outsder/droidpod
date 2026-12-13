@@ -1,10 +1,12 @@
 <p align="center">
-  <img src="docs/assets/droidpod-icon.png" width="96" alt="DroidPod app icon">
+  <img src="docs/assets/droidpod-icon.png" width="96" alt="DroidPod 应用图标">
 </p>
 
 <h1 align="center">DroidPod</h1>
 
-<p align="center"><strong>Give your AI agent a real phone.</strong><br>One APK. No PC. No root.</p>
+<p align="center"><strong>给你的 AI 智能体一台真手机。</strong><br>一个 APK。不用电脑。不用 root。</p>
+
+> **本仓库为中文汉化版**，原项目：[HyunSeob/droidpod](https://github.com/HyunSeob/droidpod)。界面与授权页已汉化为简体中文，并修复了部分客户端动态注册连接被拦的问题。
 
 <p align="center">
   <a href="https://github.com/HyunSeob/droidpod/actions/workflows/ci.yml"><img src="https://github.com/HyunSeob/droidpod/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -14,83 +16,69 @@
   <img src="https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20OAuth%202.0-8A2BE2" alt="MCP Streamable HTTP + OAuth 2.0">
 </p>
 
-Turn a spare Android phone into a remote MCP server. Your agent can open native apps,
-read the screen and reply to notifications.
+把一台闲置安卓手机变成远程 MCP 服务器。你的智能体可以打开原生应用、读取屏幕、回复通知。
 
 <p align="center">
-  <a href="https://hyunseob.github.io/droidpod/install.html"><strong>Install &amp; connect</strong></a> ·
-  <a href="https://hyunseob.github.io/droidpod/?scene=apps#stage">Explore all three demos</a> ·
-  <a href="#documentation">Documentation</a>
+  <a href="https://hyunseob.github.io/droidpod/install.html"><strong>安装与连接</strong></a> ·
+  <a href="https://hyunseob.github.io/droidpod/?scene=apps#stage">查看三个演示</a> ·
+  <a href="#文档">文档</a>
 </p>
 
 <p align="center">
-  <a href="https://hyunseob.github.io/droidpod/?scene=apps#stage"><img src="docs/assets/booking-demo.gif" width="704" alt="Simulated demo of an agent finding a dinner reservation and sharing the time, address and map in a WhatsApp family chat"></a><br>
-  <em>Simulated demo · An agent finds a dinner reservation and shares it in a WhatsApp family chat.</em>
+  <a href="https://hyunseob.github.io/droidpod/?scene=apps#stage"><img src="docs/assets/booking-demo.gif" width="704" alt="模拟演示：智能体找到晚餐预订，并在 WhatsApp 家庭群里分享时间、地址和地图"></a><br>
+  <em>模拟演示 · 智能体找到晚餐预订，并在 WhatsApp 家庭群里分享。</em>
 </p>
 
-## What can it do?
+## 能做什么？
 
-Try these prompts with a paired agent. The examples depend on the apps and accounts on your phone.
+配对后可以这样跟智能体说。例子取决于你手机上的应用和账号。
 
-| Ask your agent | What happens on Android |
+| 你对智能体说 | 安卓手机上发生什么 |
 | --- | --- |
-| “What did I miss while I was away?” | The agent reads recent notifications and summarizes them. |
-| “Reply to Mina that I’ll be ten minutes late.” | It uses the notification’s inline reply if the app offers one. |
-| “Find tonight’s reservation and send the address to Family.” | It reads the booking, switches to the chat app and sends the details. |
-| “Compare the two coupons and show me the total before I order.” | It checks the cart and reports the discounted price. |
-| “Which calendar apps are installed?” | It searches the list of launchable apps without opening them. |
+| “我不在的时候错过了什么？” | 智能体读取最近通知并总结。 |
+| “回复 Mina 我晚到十分钟。” | 如果应用支持通知内快捷回复，就直接用它回复。 |
+| “找到今晚的预订，把地址发到家庭群。” | 读取预订信息，切到聊天应用发送详情。 |
+| “比较两张优惠券，下单前告诉我总价。” | 检查购物车，报告优惠后价格。 |
+| “装了哪些日历应用？” | 搜索可启动应用列表，不用逐个打开。 |
 
-For event-driven workflows, a [notification webhook](docs/webhook.md) can forward new alerts
-from selected apps to your own endpoint.
+事件驱动流程可以用[通知 Webhook](docs/webhook.md)，把所选应用的新提醒转发到你自己的接口。
 
-## Why DroidPod?
+## 为什么选 DroidPod？
 
-DroidPod runs the MCP server on the phone itself. You can leave the phone on Wi-Fi
-and turn off your computer.
+DroidPod 把 MCP 服务器跑在手机本身上。手机连着 Wi-Fi 放着就行，电脑可以关机。
 
-| | Desktop agent using ADB over USB | DroidPod |
+| | 桌面智能体用 USB ADB | DroidPod |
 | --- | --- | --- |
-| Where the phone connection runs | On a connected computer | Inside the Android app |
-| Setup on the phone | Enable USB debugging and authorize the computer | Grant Accessibility and notification access |
-| How the agent connects | Through the computer’s ADB tools | Over HTTPS with MCP and OAuth |
-| How to stop access | Disconnect USB or revoke debugging authorization | Tap **Pause** or **Revoke All** |
+| 手机连接跑在哪 | 连着的电脑上 | 安卓应用内部 |
+| 手机上要设置什么 | 开 USB 调试并授权电脑 | 授予无障碍和通知访问权限 |
+| 智能体怎么连接 | 通过电脑的 ADB 工具 | 通过 HTTPS，用 MCP 和 OAuth |
+| 怎么停止访问 | 拔 USB 或撤销调试授权 | 点**暂停**或**全部撤销** |
 
-## Quick start
+## 快速开始
 
-Use a **spare arm64 phone running Android 9 or newer**, a [Tailscale account](https://tailscale.com)
-and a client that supports remote MCP over Streamable HTTP with OAuth.
+准备一台**闲置的 arm64 手机，安卓 9 或更高版本**，一个 [Tailscale 账号](https://tailscale.com)，以及支持 Streamable HTTP 远程 MCP + OAuth 的客户端。
 
-> **Early release.** So far, device testing covers one POCO X3 Pro running Android 17.
-> Review [what an agent can access](#security-and-privacy) before pairing.
+> **早期版本。** 目前设备测试只覆盖一台运行安卓 17 的 POCO X3 Pro。配对前请先看[智能体能访问什么](#安全与隐私)。
 
 <p align="center">
-  <a href="https://hyunseob.github.io/droidpod/install.html"><img src="docs/assets/install-qr.png" width="164" alt="Scan on Android to install DroidPod"></a><br>
-  <strong>Scan on Android to install</strong> · <a href="https://github.com/HyunSeob/droidpod/releases/latest">GitHub Releases</a>
+  <a href="https://hyunseob.github.io/droidpod/install.html"><img src="docs/assets/install-qr.png" width="164" alt="在安卓手机上扫码安装 DroidPod"></a><br>
+  <strong>安卓扫码安装</strong> · <a href="https://github.com/HyunSeob/droidpod/releases/latest">GitHub Releases</a>
 </p>
 
-1. **Install the APK.** Scan the QR code or open [Install & connect](https://hyunseob.github.io/droidpod/install.html)
-   on the phone. You can also [download the APK and checksums](https://github.com/HyunSeob/droidpod/releases/latest).
-2. **Complete the in-app checks.** Allow notifications, Accessibility and notification access,
-   then exempt DroidPod from battery optimization. On Android 13+, you may need
-   **App info → ⋮ → Allow restricted settings** first.
-3. **Sign in to Tailscale.** Enable MagicDNS and HTTPS certificates. For a cloud connector,
-   also enable **Public Funnel** in your tailnet policy. If the client runs inside your tailnet,
-   choose **Tailnet Only** to keep the endpoint private. Wait for **LIVE**.
-4. **Pair your agent.** Add the phone’s **MCP URL** to your client as a remote connector.
-   Review the requested permissions and enter the six-digit code only on the DroidPod
-   consent page at the same HTTPS host as the MCP URL. **Never paste the pairing code into chat.**
-5. **Check the connection.** Ask the agent to call `phone_status`. If you granted control,
-   unlock the phone and try the following prompt.
+1. **安装 APK。** 扫二维码，或在手机上打开[安装与连接](https://hyunseob.github.io/droidpod/install.html)。也可以[下载 APK 和校验和](https://github.com/HyunSeob/droidpod/releases/latest)。
+2. **完成应用内检查。** 允许通知、无障碍和通知访问，再把 DroidPod 排除在电池优化之外。安卓 13+ 可能要先点**应用信息 → ⋮ → 允许受限制的设置**。
+3. **登录 Tailscale。** 开启 MagicDNS 和 HTTPS 证书。云端连接器还要在 tailnet 策略里开启 **Public Funnel（公开漏斗）**。如果客户端在你的 tailnet 内部，选 **Tailnet Only（仅限 Tailnet）**把接口保持私有。等状态变成 **LIVE（已上线）**。
+4. **配对智能体。** 把手机的 **MCP URL** 作为远程连接器加到客户端。看清请求的权限，只在与 MCP URL 同一 HTTPS 主机的 DroidPod 授权页输入六位配对码。**切勿把配对码粘贴到聊天里。**
+5. **检查连接。** 让智能体调用 `phone_status`。如果授予了控制权限，解锁手机试试下面这句。
 
-> Open Calculator on my phone, calculate 123 × 456 and read back the result.
+> 打开我手机上的计算器，算 123 × 456，把结果读给我。
 
-You should see **56,088**. For Tailscale policy examples, client-specific instructions
-and help with blocked callbacks, see the [full setup guide](docs/setup.md).
+应该看到 **56,088**。Tailscale 策略示例、各客户端说明和回调被拦的帮助，见[完整设置指南](docs/setup.md)。
 
 <details>
-<summary>Have your agent walk you through setup</summary>
+<summary>让智能体带你走完设置</summary>
 
-Paste this into a chat that can read [the agent setup guide](docs/agent-setup.md).
+把这段粘贴到能读取[智能体设置指南](docs/agent-setup.md)的聊天里。
 
 ```text
 Read https://raw.githubusercontent.com/HyunSeob/droidpod/main/docs/agent-setup.md and guide me through DroidPod setup one step at a time. I’ll enter the pairing code only on the consent page. Verify the connection with phone_status.
@@ -98,86 +86,74 @@ Read https://raw.githubusercontent.com/HyunSeob/droidpod/main/docs/agent-setup.m
 
 </details>
 
-**Already connected?** Install the optional [DroidPod skill](SKILL.md) in your agent’s skills directory as `droidpod/SKILL.md` for screen navigation, inline replies and recovery from interrupted actions.
+**已经连上了？** 把可选的 [DroidPod 技能](SKILL.md)装到智能体的技能目录，命名为 `droidpod/SKILL.md`，用于屏幕导航、通知内回复和中断恢复。
 
-## Screenshots
+## 截图
 
 <p align="center">
-  <img src="docs/screenshots/droidpod-live.png" width="240" alt="DroidPod Home: Live status banner, Pause control, 6-digit pairing code, Device and Tailnet labels, MCP URL, prompt buttons, connected clients, Sensitive App Guard and Control indicator">
+  <img src="docs/screenshots/droidpod-live.png" width="240" alt="DroidPod 首页：已上线状态横幅、暂停控制、六位配对码、设备与 Tailnet 标签、MCP URL、提示词按钮、已连接客户端、敏感应用保护和控制指示器">
   &nbsp;&nbsp;
-  <img src="docs/screenshots/droidpod-settings.png" width="240" alt="DroidPod Settings: Public Funnel vs Tailnet Only switch, Tailscale hostname, and Notification webhook configuration">
+  <img src="docs/screenshots/droidpod-settings.png" width="240" alt="DroidPod 设置：公开漏斗与仅限 Tailnet 切换、Tailscale 主机名、通知 Webhook 配置">
   &nbsp;&nbsp;
-  <img src="docs/screenshots/oauth-consent.png" width="240" alt="Browser OAuth consent page asking for the 6-digit pairing code">
+  <img src="docs/screenshots/oauth-consent.png" width="240" alt="浏览器 OAuth 授权页，要求输入六位配对码">
 </p>
 
-## How it works
+## 工作原理
 
 ```text
-Remote MCP client
+远程 MCP 客户端
        │  HTTPS · OAuth 2.0
        ▼
-Public Funnel or Tailnet Only
+公开漏斗 或 仅限 Tailnet
        │
        ▼
-Android phone
-  ├── Embedded Go server     Tailscale, TLS, OAuth and MCP
-  └── Android services       Screen reading, taps, typing and notifications
+安卓手机
+  ├── 内嵌 Go 服务器     Tailscale、TLS、OAuth 和 MCP
+  └── 安卓服务           读屏、点按、打字和通知
 ```
 
-TLS terminates on the phone. The embedded server passes requests to Android over an
-authenticated, encrypted local connection. The agent normally reads a compact text tree
-and can request a screenshot when it needs visual context.
+TLS 在手机上终止。内嵌服务器通过已认证加密的本地连接把请求传给安卓。智能体通常读取紧凑的文本树，需要视觉上下文时可以请求截图。
 
-[See the architecture and build instructions](docs/development.md)
+[查看架构与构建说明](docs/development.md)
 
-## Security and privacy
+## 安全与隐私
 
-- **Use a dedicated phone.** An agent with control access can read messages, operate apps
-  and send replies. Keep only accounts you are willing to share with the agent on that device.
-  Text in apps and notifications can also mislead an agent.
-- **Check the consent page.** Read-only access includes screens and notifications.
-  Control access also allows actions such as tapping, typing and sending messages.
-- **Choose who can connect.** Public Funnel is the default and exposes the endpoint to the
-  internet. Tailnet Only limits connections to your tailnet. Both require OAuth for MCP access.
-- **Stop access from the phone.** **Pause** blocks requests across restarts.
-  **Revoke All** removes paired clients and invalidates their tokens.
-- **Know the guard’s limits.** Sensitive App Guard blocks known banking, authentication
-  and password manager apps by default. It cannot identify a banking website in a browser.
-- **Webhooks are optional.** Enabling one sends notification content to the destination you configure.
+- **用专用手机。** 有控制权限的智能体能读消息、操作应用、发送回复。只在这台设备上放你愿意分享给智能体的账号。应用和通知里的文字也可能误导智能体。
+- **看清授权页。** 只读权限包括屏幕和通知。控制权限还允许点按、打字、发消息等操作。
+- **选择谁能连接。** 公开漏斗是默认项，会把接口暴露到互联网。仅限 Tailnet 把连接限制在你的 tailnet 内。两者都要求 OAuth 才能访问 MCP。
+- **从手机上停止访问。** **暂停**在重启后仍拦截请求。**全部撤销**移除已配对客户端并使令牌失效。
+- **知道保护的边界。** 敏感应用保护默认拦截已知的银行、验证和密码管理器应用。它识别不了浏览器里的银行网站。
+- **Webhook 是可选的。** 开启后会把通知内容发到你配置的目的地。
 
-## Documentation
+## 文档
 
-| Guide | Contents |
+| 指南 | 内容 |
 | --- | --- |
-| [Setup and troubleshooting](docs/setup.md) | Permissions, Tailscale policy, client setup and Device Flow |
-| [MCP tools](docs/tools.md) | All 13 tools, screen trees, action results and safety checks |
-| [Notification webhook](docs/webhook.md) | App filters, payloads and signature verification |
-| [Security and privacy](docs/security.md) | OAuth scopes, pairing, token lifetime and data protection |
-| [Development](docs/development.md) | Architecture, tests, APK builds, signing and releases |
-| [Agent setup guide](docs/agent-setup.md) | Walk a user through pairing and verify the connection |
-| [DroidPod skill](SKILL.md) | Operate a connected phone, verify results and recover from errors |
+| [设置与故障排查](docs/setup.md) | 权限、Tailscale 策略、客户端设置和设备流 |
+| [MCP 工具](docs/tools.md) | 全部 13 个工具、屏幕树、操作结果和安全检查 |
+| [通知 Webhook](docs/webhook.md) | 应用过滤、载荷和签名验证 |
+| [安全与隐私](docs/security.md) | OAuth 范围、配对、令牌有效期和数据保护 |
+| [开发](docs/development.md) | 架构、测试、APK 构建、签名和发布 |
+| [智能体设置指南](docs/agent-setup.md) | 带用户完成配对并验证连接 |
+| [DroidPod 技能](SKILL.md) | 操作已连接手机、验证结果、从错误中恢复 |
 
-## Known limitations
+## 已知限制
 
-- DroidPod cannot unlock your phone. Waking the display depends on the device.
-- Screenshots require Android 11 or newer. Android versions below 17 are untested.
-- Some manufacturers restrict background services even after battery optimization is disabled.
-- Webhook deliveries are not retried.
+- DroidPod 解不了手机锁。唤醒屏幕取决于设备。
+- 截图需要安卓 11 或更高版本。安卓 17 以下版本未测试。
+- 部分厂商即使关了电池优化也限制后台服务。
+- Webhook 投递不重试。
 
-See [tested devices](docs/setup.md#tested-on) and [other limitations](docs/setup.md#known-limitations).
+见[已测试设备](docs/setup.md#tested-on)和[其他限制](docs/setup.md#known-limitations)。
 
-## Contributing
+## 参与贡献
 
-Reports from other phones are especially useful. [Open an issue](https://github.com/HyunSeob/droidpod/issues)
-with the device model, Android version, network mode and steps to reproduce the problem.
-Remove pairing codes, tokens and private notification content before sharing logs or screenshots.
+其他手机的反馈特别有用。[提交 issue](https://github.com/HyunSeob/droidpod/issues)，附上设备型号、安卓版本、网络模式和复现步骤。分享日志或截图前，删掉配对码、令牌和私人通知内容。
 
-Please report vulnerabilities through a private GitHub security advisory, as described in [SECURITY.md](SECURITY.md).
+漏洞请通过私密 GitHub 安全公告报告，见 [SECURITY.md](SECURITY.md)。
 
-## License
+## 许可证
 
 [MIT](LICENSE) © 2026 HyunSeob
 
-DroidPod embeds [Tailscale](https://github.com/tailscale/tailscale) (BSD-3-Clause). It is not affiliated
-with or endorsed by Tailscale Inc., Anthropic, OpenAI, Meta, xAI or Kakao. Product names mentioned in this
-repository are trademarks of their respective owners.
+DroidPod 内嵌 [Tailscale](https://github.com/tailscale/tailscale)（BSD-3-Clause）。它与 Tailscale Inc.、Anthropic、OpenAI、Meta、xAI 或 Kakao 无关联，也未获其背书。本仓库提到的产品名称是各自所有者的商标。
