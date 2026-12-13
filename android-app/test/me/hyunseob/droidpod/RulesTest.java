@@ -62,7 +62,7 @@ final class RulesTest {
         Check.that(o.refreshAlert, "but still refreshes the alert");
         o = apply(bs -> bs.funnelReady = true, "TS_OFFLINE=key_expired", false);
         Check.that(BridgeState.get().tsKeyExpired && !BridgeState.get().funnelReady, "an expired key takes the listener down");
-        Check.eq("Tailscale 密钥已过期. Sign in again to reconnect.", o.status, "and says so");
+        Check.eq("Tailscale 密钥已过期。重新登录以恢复连接。", o.status, "and says so");
 
         o = apply(bs -> bs.tsOnline = false, "TS_ONLINE", false);
         Check.that(BridgeState.get().tsOnline && !BridgeState.get().funnelReady, "TS_ONLINE without a link is not ready yet");
@@ -116,8 +116,8 @@ final class RulesTest {
             bs.recentBackgroundKillNotice = "stopped";
         }, true, true);
         Check.eq("key_expiring:2", soon.key, "a key about to expire outranks the stop notice");
-        Check.eq("还有 2 天过期。 请在 Tailscale 管理后台关闭密钥过期。", soon.body, "and counts the days");
-        Check.eq("24 小时内过期。 请在 Tailscale 管理后台关闭密钥过期。", pick(bs -> {
+        Check.eq("还有 2 天过期。请在 Tailscale 管理后台关闭密钥过期。", soon.body, "and counts the days");
+        Check.eq("24 小时内过期。请在 Tailscale 管理后台关闭密钥过期。", pick(bs -> {
             bs.tsKeyExpiringSoon = true;
             bs.tsKeyExpiryAt = NOW + 3600L;
         }, true, true).body, "the last day reads as hours");
@@ -153,7 +153,7 @@ final class RulesTest {
         Check.eq("tailscale_key_expired,background_kill_detected,tailscale_setup_incomplete", codes(got),
                 "an expired key is not also reported as expiring");
         Check.eq("stopped", got.get(1).userAction, "the stop notice is passed on as written");
-        Check.eq("在 DroidPod 应用里完成 Tailscale 设置： funnel off", got.get(2).userAction, "the setup error is quoted");
+        Check.eq("在 DroidPod 应用里完成 Tailscale 设置：funnel off", got.get(2).userAction, "the setup error is quoted");
         BridgeState soon = BridgeState.update(bs -> {
             reset(bs);
             bs.tsKeyExpiringSoon = true;
