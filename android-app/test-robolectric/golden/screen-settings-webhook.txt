@@ -103,17 +103,17 @@ ScrollView
 -           Text "已关闭。添加地址后，新通知到达即推送。" color=#FF9AA4B0 size=12 top=10
 +           Text "运行中。尚未发送通知。" color=#FF9AA4B0 size=12 top=10
 > state: a notification was delivered
-  state webhookLast: "" -> "上次notification: 200 OK · 08:15"
+  state webhookLast: "" -> "Last notification: 200 OK · 08:15"
 == the last delivery, accepted (changes)
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
 -           Text "运行中。尚未发送通知。" color=#FF9AA4B0 size=12 top=10
-+           Text "上次notification: 200 OK · 08:15" color=#FF56D364 size=12 top=10
++           Text "Last notification: 200 OK · 08:15" color=#FF56D364 size=12 top=10
 > state: a notification was refused
-  state webhookLast: "上次notification: 200 OK · 08:15" -> "上次notification失败：503 Service Unavailable · 08:16"
+  state webhookLast: "Last notification: 200 OK · 08:15" -> "上次notification失败：503 Service Unavailable · 08:16"
   state webhookLastOk: true -> false
 == the last delivery, refused (changes)
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
--           Text "上次notification: 200 OK · 08:15" color=#FF56D364 size=12 top=10
+-           Text "Last notification: 200 OK · 08:15" color=#FF56D364 size=12 top=10
 +           Text "上次notification失败：503 Service Unavailable · 08:16" color=#FFF0B072 size=12 top=10
 > preference: paused
   pref paused: null -> true
