@@ -3,6 +3,8 @@ package me.hyunseob.droidpod;
 /** Runs the plain-JVM tests: android-app/test.sh. */
 public final class Tests {
     public static void main(String[] args) throws Exception {
+        // Expectations are Chinese strings; CI runners default to English.
+        Lang.init("zh");
         LocalLinkTest.run();
         SafeUrlsTest.run();
         SetupExtrasTest.run();
