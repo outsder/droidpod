@@ -64,7 +64,7 @@ public class BridgeSupervisorTest {
         log.title("the service starts and the tsfunnel binary is not there");
         b.running(true).startSupervisor();
         await("the status to say the binary is missing",
-                () -> BridgeState.get().lastStatus.startsWith("Missing libtsfunnel.so"));
+                () -> BridgeState.get().lastStatus.startsWith("找不到 libtsfunnel.so"));
         log.effects();
 
         log.title("the binary is there: the next try, 5 seconds after the last, launches it");
@@ -75,13 +75,13 @@ public class BridgeSupervisorTest {
 
         log.title("tsfunnel prints lines: only those with this launch's tag count, from either stream");
         new File(RUN, "go.1").createNewFile();
-        await("the last line to be read", () -> BridgeState.get().lastStatus.startsWith("Serving MCP"));
+        await("the last line to be read", () -> BridgeState.get().lastStatus.startsWith("正在通过 Tailscale Funnel"));
         log.effects();
 
         log.title("the process ends with code 7");
         new File(RUN, "exit.1").createNewFile();
         await("the status to say it stopped",
-                () -> BridgeState.get().lastStatus.startsWith("Tailscale process stopped"));
+                () -> BridgeState.get().lastStatus.startsWith("Tailscale 进程已停止"));
         log.effects();
 
         log.title("3 seconds later it is launched again, with what the settings say by then");

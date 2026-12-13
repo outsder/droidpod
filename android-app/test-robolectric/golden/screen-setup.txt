@@ -273,17 +273,17 @@ ScrollView
 == issuing the certificate (changes)
                 Spinner tint=#FF56D364
 -               Text "正在开启 Tailscale Funnel…" color=#FF9AA4B0 size=13
-+               Text "正在通过 Let\'s Encrypt 签发 HTTPS 证书（通常 20–45 秒）…" color=#FF9AA4B0 size=13
++               Text "正在通过 Let's Encrypt 签发 HTTPS 证书（通常 20–45 秒）…" color=#FF9AA4B0 size=13
 > time: 30 seconds later
 == 30 seconds in (changes)
                 Spinner tint=#FF56D364
--               Text "正在通过 Let\'s Encrypt 签发 HTTPS 证书（通常 20–45 秒）…" color=#FF9AA4B0 size=13
-+               Text "正在通过 Let\'s Encrypt 签发 HTTPS 证书（通常 20–45 秒 · 30 秒）" color=#FF9AA4B0 size=13
+-               Text "正在通过 Let's Encrypt 签发 HTTPS 证书（通常 20–45 秒）…" color=#FF9AA4B0 size=13
++               Text "正在通过 Let's Encrypt 签发 HTTPS 证书（通常 20–45 秒 · 30 秒）" color=#FF9AA4B0 size=13
 > time: 45 seconds later
 == 75 seconds in (changes)
                 Spinner tint=#FF56D364
--               Text "正在通过 Let\'s Encrypt 签发 HTTPS 证书（通常 20–45 秒 · 30 秒）" color=#FF9AA4B0 size=13
-+               Text "正在通过 Let\'s Encrypt 签发 HTTPS 证书（仍在处理 · 75 秒）" color=#FF9AA4B0 size=13
+-               Text "正在通过 Let's Encrypt 签发 HTTPS 证书（通常 20–45 秒 · 30 秒）" color=#FF9AA4B0 size=13
++               Text "正在通过 Let's Encrypt 签发 HTTPS 证书（仍在处理 · 75 秒）" color=#FF9AA4B0 size=13
 > state: Funnel is not enabled for the tailnet
   state lastStatus: "已加入 tailnet，正在打开 Funnel…" -> "这个 tailnet 还没开启 Funnel。"
   state setupError: "" -> "Funnel is not enabled for this tailnet."
@@ -305,7 +305,7 @@ ScrollView
 -               Text "Tailscale 已连接" color=#FFF1F3F5 size=13
 -             LinearLayout top=6
 -               Spinner tint=#FF56D364
--               Text "正在通过 Let\'s Encrypt 签发 HTTPS 证书（仍在处理 · 75 秒）" color=#FF9AA4B0 size=13
+-               Text "正在通过 Let's Encrypt 签发 HTTPS 证书（仍在处理 · 75 秒）" color=#FF9AA4B0 size=13
 +           Text "此节点尚未开启 Funnel。请在 Tailscale 管理控制台允许。" color=#FF9AA4B0 size=13 top=8
 +           Button "打开 Funnel 设置" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=20,0,20,0 top=12 tappable
 > tap "打开 Funnel 设置"
@@ -366,6 +366,15 @@ ScrollView
             Button "保存" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
             Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
           Text "已关闭。添加地址后，新通知到达即推送。" color=#FF9AA4B0 size=12 top=10
+        LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
+          Text "定时任务" color=#FFF1F3F5 size=16
+          Text "每天到点自动打开指定应用，适合签到类场景。手机需解锁、联网。" color=#FF9AA4B0 size=12 top=4
+          Text "暂无定时任务" color=#FF9AA4B0 size=13 top=10
+          Field "" hint="应用名或包名" color=#FFF1F3F5 size=14 bg=#FF141619 stroke=#FF353D47/1 pad=12,0,12,0 top=6
+          Field "" hint="时间，如 09:00" color=#FFF1F3F5 size=14 bg=#FF141619 stroke=#FF353D47/1 pad=12,0,12,0 top=6
+          LinearLayout top=14
+            Button "添加定时任务" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=14,0,14,0 tappable
+            Button "清空定时任务" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
           LinearLayout tappable
             Text "系统检查" color=#FFF1F3F5 size=16

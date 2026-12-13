@@ -187,7 +187,7 @@ ScrollView
   pref network_mode: null -> tailnet
   starts service: .BridgeService
   toast: "仅 Tailnet。正在重启，公开访问已关闭。"
-== Tailnet Only (changes)
+== 仅 Tailnet (changes)
             LinearLayout bg=#FF141619 stroke=#FF2A3038/1 pad=3,3,3,3 top=12
 -             Text "公开 Funnel" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=10,10,10,10 tappable
 -             Text "仅 Tailnet" color=#FF9AA4B0 size=13 plain bg=#00000000 pad=10,10,10,10 tappable
@@ -268,21 +268,40 @@ ScrollView
 -             Text "跟随系统" color=#FF9AA4B0 size=13 plain bg=#00000000 pad=10,10,10,10 tappable
 -             Text "简体中文" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=10,10,10,10 tappable
 -             Text "English" color=#FF9AA4B0 size=13 plain bg=#00000000 pad=10,10,10,10 tappable
--         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
++         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,16,18,16
++           LinearLayout
++             LinearLayout
++               Spinner tint=#FF9AA4B0
++               Text "正在启动监听…" color=#FFF1F3F5 size=16
++             Text "正在通过 Tailscale Funnel 提供 MCP 服务。" color=#FF9AA4B0 size=13 top=3
++           Button "暂停" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
+  ...
+          LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
 -           Text "网络" color=#FFF1F3F5 size=16
 -           LinearLayout bg=#FF141619 stroke=#FF2A3038/1 pad=3,3,3,3 top=12
 -             Text "公开 Funnel" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=10,10,10,10 tappable
 -             Text "仅 Tailnet" color=#FF9AA4B0 size=13 plain bg=#00000000 pad=10,10,10,10 tappable
 -           Text "公开 Funnel：供 Claude、ChatGPT、Meta Muse 使用 · 仅 Tailnet：仅你的 Tailscale 设备可访问" color=#FF9AA4B0 size=12 top=8
--           View bg=#FF2A3038 top=16
++           LinearLayout
++             Text "配对码" color=#FF9AA4B0 size=13
++             Text "复制" color=#FF6CB6FF size=13 pad=10,8,10,8 tappable
++             Text "换一个" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
++           Text "123 456" color=#FFF1F3F5 size=32 top=2
++           Text "连接新客户端时，在浏览器同意页面输入此配对码。" color=#FF9AA4B0 size=12 top=6
+  ...
+            View bg=#FF2A3038 top=16
 -           Text "Tailscale 主机名" color=#FF9AA4B0 size=13 top=14
 -           LinearLayout top=8
 -             Field "---" hint="" color=#FFF1F3F5 size=14 bg=#FF141619 stroke=#FF353D47/1 pad=12,0,12,0
 -             Button "保存并重启" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
--         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
-+         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,16,18,16
++           LinearLayout top=10
++             Text "MCP URL" color=#FF9AA4B0 size=13
++             Text "复制" color=#FF6CB6FF size=13 pad=10,8,10,8 tappable
++             Text "分享" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
++           Text "https://droidpod.tail1234.ts.net/mcp" color=#FFF1F3F5 size=13 top=2
   ...
-            LinearLayout
+          LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
+-           LinearLayout
 -             Text "通知 Webhook" color=#FFF1F3F5 size=16
 -             Text "关闭" color=#FF9AA4B0 size=12
 -           Text "把每条新通知以 JSON 形式推送到公开或 tailnet 内的地址。" color=#FF9AA4B0 size=12 top=4
@@ -293,22 +312,32 @@ ScrollView
 -           Text "应用过滤（可选）" color=#FF9AA4B0 size=13 top=12
 -           Field "" hint="com.whatsapp, com.kakao.talk" color=#FFF1F3F5 size=14 bg=#FF141619 stroke=#FF353D47/1 pad=12,0,12,0 top=6
 -           Text "留空则发送敏感应用保护允许的全部应用。" color=#FF9AA4B0 size=12 top=6
--           LinearLayout top=14
++           Text "访问与保护" color=#FFF1F3F5 size=16
+  ...
+            LinearLayout top=14
 -             Button "保存" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
 -             Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
 -           Text "已关闭。添加地址后，新通知到达即推送。" color=#FF9AA4B0 size=12 top=10
+-         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
+-           Text "定时任务" color=#FFF1F3F5 size=16
+-           Text "每天到点自动打开指定应用，适合签到类场景。手机需解锁、联网。" color=#FF9AA4B0 size=12 top=4
+-           Text "暂无定时任务" color=#FF9AA4B0 size=13 top=10
+-           Field "" hint="应用名或包名" color=#FFF1F3F5 size=14 bg=#FF141619 stroke=#FF353D47/1 pad=12,0,12,0 top=6
+-           Field "" hint="时间，如 09:00" color=#FFF1F3F5 size=14 bg=#FF141619 stroke=#FF353D47/1 pad=12,0,12,0 top=6
 +             LinearLayout
-+               Spinner tint=#FF9AA4B0
-+               Text "正在启动监听…" color=#FFF1F3F5 size=16
-+             Text "正在通过 Tailscale Funnel 提供 MCP 服务。" color=#FF9AA4B0 size=13 top=3
-+           Button "暂停" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
++               Text "已连接客户端" color=#FFF1F3F5 size=14
++               Text "尚无配对" color=#FF9AA4B0 size=13 top=2
++             Button "全部撤销" color=#FFF87171 size=13 bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 disabled alpha=0.4 tappable
++           View bg=#FF2A3038 top=14
   ...
-          LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
+            LinearLayout top=14
+-             Button "添加定时任务" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=14,0,14,0 tappable
+-             Button "清空定时任务" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
+-         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
 -           LinearLayout tappable
 -             Text "系统检查" color=#FFF1F3F5 size=16
 -             Text "4/5 已就绪 · 隐藏" color=#FFF0B072 size=13
-  ...
-            LinearLayout
+-           LinearLayout
 -             LinearLayout bg=#00000000 pad=16,6,16,6 top=10
 -               LinearLayout
 -                 Text "✓" color=#FFFFFFFF size=11 bg=#FF1F7A31
@@ -337,26 +366,6 @@ ScrollView
 -                   Spinner tint=#FF56D364
 -                   Text "正在开启 Tailscale Funnel…" color=#FF9AA4B0 size=13
 -         Text "DroidPod v<version> · OAuth 2.0 (PKCE S256) · 独立 tsnet" color=#FF8B96A3 size=12 top=20
-+             Text "配对码" color=#FF9AA4B0 size=13
-+             Text "复制" color=#FF6CB6FF size=13 pad=10,8,10,8 tappable
-+             Text "换一个" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
-+           Text "123 456" color=#FFF1F3F5 size=32 top=2
-+           Text "连接新客户端时，在浏览器同意页面输入此配对码。" color=#FF9AA4B0 size=12 top=6
-+           View bg=#FF2A3038 top=16
-+           LinearLayout top=10
-+             Text "MCP URL" color=#FF9AA4B0 size=13
-+             Text "复制" color=#FF6CB6FF size=13 pad=10,8,10,8 tappable
-+             Text "分享" color=#FF6CB6FF size=13 pad=10,8,2,8 tappable
-+           Text "https://droidpod.tail1234.ts.net/mcp" color=#FFF1F3F5 size=13 top=2
-+         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
-+           Text "访问与保护" color=#FFF1F3F5 size=16
-+           LinearLayout top=14
-+             LinearLayout
-+               Text "已连接客户端" color=#FFF1F3F5 size=14
-+               Text "尚无配对" color=#FF9AA4B0 size=13 top=2
-+             Button "全部撤销" color=#FFF87171 size=13 bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 disabled alpha=0.4 tappable
-+           View bg=#FF2A3038 top=14
-+           LinearLayout top=14
 +             LinearLayout
 +               Text "保护敏感应用" color=#FFF1F3F5 size=14
 +               Text "拦截银行、双重验证器、密码管理器和钱包类应用" color=#FF9AA4B0 size=12 top=2

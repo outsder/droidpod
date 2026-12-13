@@ -92,7 +92,7 @@
       },
       {
         "code": "tailscale_setup_incomplete",
-        "user_action": "在 DroidPod 应用里完成 Tailscale 设置： MagicDNS is off"
+        "user_action": "在 DroidPod 应用里完成 Tailscale 设置：MagicDNS is off"
       }
     ],
     "last_actions": [

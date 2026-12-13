@@ -22,7 +22,7 @@ public class SettingsScreenTest {
         BridgeState.update(e -> {
             e.funnelReady = true;
             e.mcpUrl = "https://droidpod.tail1234.ts.net/mcp";
-            e.lastStatus = "Serving MCP over Tailscale Funnel.";
+            e.lastStatus = "正在通过 Tailscale Funnel 提供 MCP 服务。";
             e.clientCount = 0;
         });
     }

@@ -25,7 +25,7 @@ public class HomeScreenTest {
         BridgeState.update(e -> {
             e.funnelReady = true;
             e.mcpUrl = MCP;
-            e.lastStatus = "Serving MCP over Tailscale Funnel.";
+            e.lastStatus = "正在通过 Tailscale Funnel 提供 MCP 服务。";
             e.clientCount = 0;
         });
     }
@@ -38,12 +38,12 @@ public class HomeScreenTest {
 
         s.state("joined the tailnet", e -> {
             e.mcpUrl = MCP;
-            e.lastStatus = "Joined the tailnet. Opening Funnel…";
+            e.lastStatus = "已加入 tailnet，正在打开 Funnel…";
         }).show("starting the listener");
         s.state("a certificate is being issued", e -> {
             e.certProvisioning = true;
             e.certProvisioningSince = SystemClock.elapsedRealtime();
-            e.lastStatus = "Getting a Let's Encrypt certificate… The first time can take a minute.";
+            e.lastStatus = "正在获取 Let's Encrypt 证书…第一次可能要一分钟。";
         }).show("issuing the certificate");
         s.advance(30).show("30 seconds in");
         s.advance(45).show("75 seconds in");
@@ -51,7 +51,7 @@ public class HomeScreenTest {
             e.certProvisioning = false;
             e.certProvisioningSince = 0L;
             e.funnelReady = true;
-            e.lastStatus = "Serving MCP over Tailscale Funnel.";
+            e.lastStatus = "正在通过 Tailscale Funnel 提供 MCP 服务。";
         }).show("live, checking clients");
         s.state("no clients", e -> e.clientCount = 0).show("live, nobody paired");
         s.state("one client, only its name known", e -> {
@@ -73,7 +73,7 @@ public class HomeScreenTest {
             e.funnelReady = false;
             e.tsOnline = false;
             e.authUrl = "https://login.tailscale.com/a/1a2b3c4d";
-            e.lastStatus = "Tailscale sign-in required. Open DroidPod to reconnect.";
+            e.lastStatus = "需要登录 Tailscale。打开 DroidPod 重新连接。";
         }).show("sign-in required");
         s.tap("登录");
         s.state("the node key expired", e -> e.tsKeyExpired = true).show("key expired");
@@ -85,7 +85,7 @@ public class HomeScreenTest {
             e.tsKeyExpired = false;
             e.tsOnline = true;
             e.setupError = "MagicDNS and HTTPS certificates are not enabled.";
-            e.lastStatus = "MagicDNS and HTTPS certificates are not enabled for this tailnet yet.";
+            e.lastStatus = "这个 tailnet 还没开启 MagicDNS 和 HTTPS 证书。";
         }).show("HTTPS setup required (Tailnet Only)");
         s.tap("去设置");
         s.note("preference: network mode is Public Funnel");
@@ -93,7 +93,7 @@ public class HomeScreenTest {
         s.state("Funnel is off for the tailnet", e -> {
             e.setupError = "Funnel is not enabled for this tailnet.";
             e.funnelHelpUrl = "https://login.tailscale.com/f/funnel?node=n1234";
-            e.lastStatus = "Funnel is not enabled for this tailnet yet.";
+            e.lastStatus = "这个 tailnet 还没开启 Funnel。";
         }).show("需要设置 Funnel");
         s.tap("去设置");
 

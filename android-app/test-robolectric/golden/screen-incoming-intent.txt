@@ -52,6 +52,15 @@ ScrollView
             Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
           Text "已关闭。添加地址后，新通知到达即推送。" color=#FF9AA4B0 size=12 top=10
         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
+          Text "定时任务" color=#FFF1F3F5 size=16
+          Text "每天到点自动打开指定应用，适合签到类场景。手机需解锁、联网。" color=#FF9AA4B0 size=12 top=4
+          Text "暂无定时任务" color=#FF9AA4B0 size=13 top=10
+          Field "" hint="应用名或包名" color=#FFF1F3F5 size=14 bg=#FF141619 stroke=#FF353D47/1 pad=12,0,12,0 top=6
+          Field "" hint="时间，如 09:00" color=#FFF1F3F5 size=14 bg=#FF141619 stroke=#FF353D47/1 pad=12,0,12,0 top=6
+          LinearLayout top=14
+            Button "添加定时任务" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=14,0,14,0 tappable
+            Button "清空定时任务" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
+        LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
           LinearLayout tappable
             Text "系统检查" color=#FFF1F3F5 size=16
             Text "0/5 已就绪 · 隐藏" color=#FFF0B072 size=13

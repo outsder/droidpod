@@ -21,12 +21,12 @@
 > tsfunnel says: TS_LOGIN_URL=https://login.tailscale.com/a/1a2b3c4d5e
 > tsfunnel says: TS_OFFLINE=needs_login
   state funnelReady: true -> false
-  state lastStatus: "正在通过 Tailscale Funnel 提供 MCP 服务。" -> "需要登录 Tailscale."
+  state lastStatus: "正在通过 Tailscale Funnel 提供 MCP 服务。" -> "需要登录 Tailscale。"
   state tsOnline: true -> false
-  status notification: "需要登录 Tailscale."
+  status notification: "需要登录 Tailscale。"
 > tsfunnel says: TS_LOGIN_URL=https://login.tailscale.com/a/1a2b3c4d5e
   state authUrl: "" -> "https://login.tailscale.com/a/1a2b3c4d5e"
-  state lastStatus: "需要登录 Tailscale." -> "登录 Tailscale，让这台手机上线。"
+  state lastStatus: "需要登录 Tailscale。" -> "登录 Tailscale，让这台手机上线。"
   status notification: "登录 Tailscale，让这台手机上线。"
   alert notification: "需要登录 Tailscale" / "打开 DroidPod，把这台手机重新连回你的 tailnet。"
 > tsfunnel says: TS_ONLINE
@@ -39,9 +39,9 @@
 > tsfunnel says: TS_NEEDS_LOGIN=https://login.tailscale.com/a/1a2b3c4d5e
   state funnelReady: true -> false
   state authUrl: "" -> "https://login.tailscale.com/a/1a2b3c4d5e"
-  state lastStatus: "正在通过 Tailscale Funnel 提供 MCP 服务。" -> "需要登录 Tailscale. Open DroidPod to reconnect."
+  state lastStatus: "正在通过 Tailscale Funnel 提供 MCP 服务。" -> "需要登录 Tailscale。打开 DroidPod 重新连接。"
   state tsOnline: true -> false
-  status notification: "需要登录 Tailscale. Open DroidPod to reconnect."
+  status notification: "需要登录 Tailscale。打开 DroidPod 重新连接。"
   alert notification: "需要登录 Tailscale" / "打开 DroidPod，把这台手机重新连回你的 tailnet。"
 > tsfunnel says: TS_NEEDS_LOGIN=javascript:alert(1)
   state authUrl: "https://login.tailscale.com/a/1a2b3c4d5e" -> ""
@@ -49,25 +49,25 @@
 > tsfunnel says: TS_NEEDS_LOGIN=
 > tsfunnel says: TS_ONLINE
   state funnelReady: false -> true
-  state lastStatus: "需要登录 Tailscale. Open DroidPod to reconnect." -> "正在通过 Tailscale Funnel 提供 MCP 服务。"
+  state lastStatus: "需要登录 Tailscale。打开 DroidPod 重新连接。" -> "正在通过 Tailscale Funnel 提供 MCP 服务。"
   state tsOnline: false -> true
   status notification: "正在通过 Tailscale Funnel 提供 MCP 服务。"
 > tsfunnel says: TS_OFFLINE=key_expired
   state funnelReady: true -> false
-  state lastStatus: "正在通过 Tailscale Funnel 提供 MCP 服务。" -> "Tailscale 密钥已过期. Sign in again to reconnect."
+  state lastStatus: "正在通过 Tailscale Funnel 提供 MCP 服务。" -> "Tailscale 密钥已过期。重新登录以恢复连接。"
   state tsOnline: true -> false
   state tsKeyExpired: false -> true
-  status notification: "Tailscale 密钥已过期. Sign in again to reconnect."
+  status notification: "Tailscale 密钥已过期。重新登录以恢复连接。"
   alert notification: "Tailscale 密钥已过期" / "请重新登录，并在 Tailscale 管理后台关闭密钥过期。"
 > tsfunnel says: TS_OFFLINE=status_error
 > tsfunnel says: TS_NEEDS_LOGIN=https://login.tailscale.com/a/1a2b3c4d5e
   state authUrl: "" -> "https://login.tailscale.com/a/1a2b3c4d5e"
-  state lastStatus: "Tailscale 密钥已过期. Sign in again to reconnect." -> "需要登录 Tailscale. Open DroidPod to reconnect."
-  status notification: "需要登录 Tailscale. Open DroidPod to reconnect."
+  state lastStatus: "Tailscale 密钥已过期。重新登录以恢复连接。" -> "需要登录 Tailscale。打开 DroidPod 重新连接。"
+  status notification: "需要登录 Tailscale。打开 DroidPod 重新连接。"
 > tsfunnel says: TS_ONLINE
   state funnelReady: false -> true
   state authUrl: "https://login.tailscale.com/a/1a2b3c4d5e" -> ""
-  state lastStatus: "需要登录 Tailscale. Open DroidPod to reconnect." -> "正在通过 Tailscale Funnel 提供 MCP 服务。"
+  state lastStatus: "需要登录 Tailscale。打开 DroidPod 重新连接。" -> "正在通过 Tailscale Funnel 提供 MCP 服务。"
   state tsOnline: false -> true
   state tsKeyExpired: true -> false
   status notification: "正在通过 Tailscale Funnel 提供 MCP 服务。"

@@ -44,7 +44,7 @@ public class SetupScreenTest {
         s.state("signed in, the address is known", e -> {
             e.authUrl = "";
             e.mcpUrl = MCP;
-            e.lastStatus = "Joined the tailnet. Opening Funnel…";
+            e.lastStatus = "已加入 tailnet，正在打开 Funnel…";
         }).show("opening Funnel");
         s.state("a certificate is being issued", e -> {
             e.certProvisioning = true;
@@ -57,7 +57,7 @@ public class SetupScreenTest {
             e.certProvisioning = false;
             e.certProvisioningSince = 0L;
             e.setupError = "Funnel is not enabled for this tailnet.";
-            e.lastStatus = "Funnel is not enabled for this tailnet yet.";
+            e.lastStatus = "这个 tailnet 还没开启 Funnel。";
         }).show("Funnel has to be enabled");
         s.tap("打开 Funnel 设置");
         s.state("tsfunnel passes on Tailscale's help link",
@@ -76,7 +76,7 @@ public class SetupScreenTest {
             e.setupError = "";
             e.funnelHelpUrl = "";
             e.funnelReady = true;
-            e.lastStatus = "Serving MCP on your Tailnet only.";
+            e.lastStatus = "正在仅通过你的 Tailnet 提供 MCP 服务。";
         }).showAll("all five ready: setup gives way to Home");
 
         Golden.check("screen-setup", log.text());
@@ -89,7 +89,7 @@ public class SetupScreenTest {
         BridgeState.update(e -> {
             e.funnelReady = true;
             e.mcpUrl = MCP;
-            e.lastStatus = "Serving MCP over Tailscale Funnel.";
+            e.lastStatus = "正在通过 Tailscale Funnel 提供 MCP 服务。";
         });
         Screen s = Screen.launch(log);
         s.showAll("Home, with a warning, not setup");

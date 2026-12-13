@@ -1,11 +1,11 @@
 == the service starts and the tsfunnel binary is not there
-  state lastStatus: "Starting…" -> "找不到 libtsfunnel.so： /tmp/droidpod-test-native/libtsfunnel.so"
+  state lastStatus: "Starting…" -> "找不到 libtsfunnel.so：/tmp/droidpod-test-native/libtsfunnel.so"
   pref ts_authkey: null -> tskey-auth-example
   pref ts_hostname: null -> pixel
-  status notification: "找不到 libtsfunnel.so： /tmp/droidpod-test-native/libtsfunnel.so"
+  status notification: "找不到 libtsfunnel.so：/tmp/droidpod-test-native/libtsfunnel.so"
 == the binary is there: the next try, 5 seconds after the last, launches it
-  state lastStatus: "找不到 libtsfunnel.so： /tmp/droidpod-test-native/libtsfunnel.so" -> "Starting Tailscale as \"pixel\"…"
-  status notification: "Starting Tailscale as \"pixel\"…"
+  state lastStatus: "找不到 libtsfunnel.so：/tmp/droidpod-test-native/libtsfunnel.so" -> "正在以 \"pixel\" 启动 Tailscale…"
+  status notification: "正在以 \"pixel\" 启动 Tailscale…"
   given: TS_HOSTNAME=pixel
   given: TS_AUTHKEY=tskey-auth-example
   given: TS_MODE=funnel
@@ -21,14 +21,14 @@
 == tsfunnel prints lines: only those with this launch's tag count, from either stream
   state funnelReady: false -> true
   state mcpUrl: "" -> "https://pixel.tail1234.ts.net/mcp"
-  state lastStatus: "Starting Tailscale as \"pixel\"…" -> "正在通过 Tailscale Funnel 提供 MCP 服务。"
+  state lastStatus: "正在以 \"pixel\" 启动 Tailscale…" -> "正在通过 Tailscale Funnel 提供 MCP 服务。"
   status notification: "正在通过 Tailscale Funnel 提供 MCP 服务。"
 == the process ends with code 7
   state funnelReady: true -> false
-  state lastStatus: "正在通过 Tailscale Funnel 提供 MCP 服务。" -> "Tailscale 进程已停止 (7). Restarting…"
-  status notification: "Tailscale 进程已停止 (7). Restarting…"
+  state lastStatus: "正在通过 Tailscale Funnel 提供 MCP 服务。" -> "Tailscale 进程已停止（7），正在重启…"
+  status notification: "Tailscale 进程已停止（7），正在重启…"
 == 3 seconds later it is launched again, with what the settings say by then
-  state lastStatus: "Tailscale 进程已停止 (7). Restarting…" -> "Starting Tailscale as \"pixel-two\"…"
+  state lastStatus: "Tailscale 进程已停止（7），正在重启…" -> "正在以 \"pixel-two\" 启动 Tailscale…"
   pref network_mode: null -> tailnet
   pref paused: null -> true
   pref ts_authkey: tskey-auth-example -> null
@@ -47,5 +47,5 @@
   given: ANDROID_IFACES is not set
   given: ANDROID_DEFAULT_IFACE is not set
 == the service stops: the loop ends after the process does
-  state lastStatus: "Starting Tailscale as \"pixel-two\"…" -> "Tailscale 进程已停止 (7). Restarting…"
+  state lastStatus: "正在以 \"pixel-two\" 启动 Tailscale…" -> "Tailscale 进程已停止（7），正在重启…"
   launches: 2
