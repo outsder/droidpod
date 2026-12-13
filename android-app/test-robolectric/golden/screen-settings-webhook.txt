@@ -47,6 +47,15 @@ ScrollView
             Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
           Text "已关闭。添加地址后，新通知到达即推送。" color=#FF9AA4B0 size=12 top=10
         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
+          Text "定时任务" color=#FFF1F3F5 size=16
+          Text "每天到点自动打开指定应用，适合签到类场景。手机需解锁、联网。" color=#FF9AA4B0 size=12 top=4
+          Text "暂无定时任务" color=#FF9AA4B0 size=13 top=10
+          Field "" hint="应用名或包名" color=#FFF1F3F5 size=14 bg=#FF141619 stroke=#FF353D47/1 pad=12,0,12,0 top=6
+          Field "" hint="时间，如 09:00" color=#FFF1F3F5 size=14 bg=#FF141619 stroke=#FF353D47/1 pad=12,0,12,0 top=6
+          LinearLayout top=14
+            Button "添加定时任务" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=14,0,14,0 tappable
+            Button "清空定时任务" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
+        LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
           LinearLayout tappable
             Text "系统检查" color=#FFF1F3F5 size=16
             Text "5/5 已就绪 · 展开" color=#FF56D364 size=13
@@ -94,17 +103,17 @@ ScrollView
 -           Text "已关闭。添加地址后，新通知到达即推送。" color=#FF9AA4B0 size=12 top=10
 +           Text "运行中。尚未发送通知。" color=#FF9AA4B0 size=12 top=10
 > state: a notification was delivered
-  state webhookLast: "" -> "上次notification：200 OK · 08:15"
+  state webhookLast: "" -> "上次notification: 200 OK · 08:15"
 == the last delivery, accepted (changes)
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
 -           Text "运行中。尚未发送通知。" color=#FF9AA4B0 size=12 top=10
-+           Text "上次notification：200 OK · 08:15" color=#FF56D364 size=12 top=10
++           Text "上次notification: 200 OK · 08:15" color=#FF56D364 size=12 top=10
 > state: a notification was refused
-  state webhookLast: "上次notification：200 OK · 08:15" -> "Last notification failed: 503 Service Unavailable · 08:16"
+  state webhookLast: "上次notification: 200 OK · 08:15" -> "Last notification failed: 503 Service Unavailable · 08:16"
   state webhookLastOk: true -> false
 == the last delivery, refused (changes)
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
--           Text "上次notification：200 OK · 08:15" color=#FF56D364 size=12 top=10
+-           Text "上次notification: 200 OK · 08:15" color=#FF56D364 size=12 top=10
 +           Text "Last notification failed: 503 Service Unavailable · 08:16" color=#FFF0B072 size=12 top=10
 > preference: paused
   pref paused: null -> true
@@ -142,20 +151,20 @@ ScrollView
 +             Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 disabled alpha=0.4 tappable
 +           Text "正在发送测试…" color=#FF9AA4B0 size=12 top=10
 > the receiver accepts it
-  state webhookLast: "" -> "上次test：204 OK"
+  state webhookLast: "" -> "上次test: 204 OK"
 == test accepted (changes)
               Button "保存" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
 -             Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 disabled alpha=0.4 tappable
 -           Text "正在发送测试…" color=#FF9AA4B0 size=12 top=10
 +             Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
-+           Text "上次test：204 OK" color=#FF56D364 size=12 top=10
++           Text "上次test: 204 OK" color=#FF56D364 size=12 top=10
 > tap "发送测试"
-  state webhookLast: "上次test：204 OK" -> "Last test failed: 500 Internal Server Error"
+  state webhookLast: "上次test: 204 OK" -> "Last test failed: 500 Internal Server Error"
   state webhookLastOk: true -> false
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod?token=abc123","secret":"s3cret-value","event":"test","wait":true}
 == test refused by the receiver (changes)
               Button "发送测试" color=#FFF1F3F5 size=13 plain bg=#FF262C34 stroke=#FF353D47/1 pad=14,0,14,0 tappable
--           Text "上次test：204 OK" color=#FF56D364 size=12 top=10
+-           Text "上次test: 204 OK" color=#FF56D364 size=12 top=10
 +           Text "Last test failed: 500 Internal Server Error" color=#FFF0B072 size=12 top=10
 > tap "发送测试"
   state webhookLast: "Last test failed: 500 Internal Server Error" -> "Last test failed: no answer"

@@ -1,15 +1,15 @@
 == Send Test, by what tsfunnel reports back
 > the receiver answered 200
   returns: true
-  state webhookLast: "" -> "上次test：200 OK"
+  state webhookLast: "" -> "上次test: 200 OK"
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod","secret":"s3cr3t-s3cr3t","event":"test","wait":true}
 > the receiver answered 204
   returns: true
-  state webhookLast: "上次test：200 OK" -> "上次test：204 OK"
+  state webhookLast: "上次test: 200 OK" -> "上次test: 204 OK"
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod","secret":"s3cr3t-s3cr3t","event":"test","wait":true}
 > the receiver answered 500
   returns: false
-  state webhookLast: "上次test：204 OK" -> "Last test failed: receiver answered 500"
+  state webhookLast: "上次test: 204 OK" -> "Last test failed: receiver answered 500"
   state webhookLastOk: true -> false
   sent to tsfunnel: POST /control/webhook {"url":"https:\/\/hooks.example.com\/droidpod","secret":"s3cr3t-s3cr3t","event":"test","wait":true}
 > no reason given
