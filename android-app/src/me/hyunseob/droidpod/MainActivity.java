@@ -157,6 +157,9 @@ public class MainActivity extends Activity {
     // Settings views
     private TextView modeFunnelSeg;
     private TextView modeTailnetSeg;
+    private TextView langAutoSeg;
+    private TextView langZhSeg;
+    private TextView langEnSeg;
     private EditText hostInput;
     /** The confirmation for settings that arrived by intent, while it is showing. */
     private AlertDialog pendingSetupDialog;
@@ -175,6 +178,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Lang.init(this);
         getWindow().setBackgroundDrawable(new ColorDrawable(BG));
         // The recents thumbnail would show the pairing code to anything that
         // can capture the screen while the app switcher is open.
@@ -302,9 +306,9 @@ public class MainActivity extends Activity {
         segBg.setStroke(dp(1), STROKE);
         seg.setBackground(segBg);
 
-        tabHomeBtn = segTab("主页");
+        tabHomeBtn = segTab(Lang.t("主页"));
         tabHomeBtn.setOnClickListener(v -> selectTab(TAB_HOME));
-        tabSettingsBtn = segTab("设置");
+        tabSettingsBtn = segTab(Lang.t("设置"));
         tabSettingsBtn.setOnClickListener(v -> selectTab(TAB_SETTINGS));
 
         seg.addView(tabHomeBtn);
@@ -342,13 +346,13 @@ public class MainActivity extends Activity {
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(text("完成设置", 18, TEXT, true),
+        header.addView(text(Lang.t("完成设置"), 18, TEXT, true),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         setupProgressText = text("", 13, TEXT_DIM, true);
         header.addView(setupProgressText, wrap());
         container.addView(header);
 
-        TextView intro = text("只需完成一次这些步骤，即可把这台手机变成独立的 MCP 服务器。",
+        TextView intro = text(Lang.t("只需完成一次这些步骤，即可把这台手机变成独立的 MCP 服务器。"),
                 13, TEXT_DIM, false);
         intro.setLineSpacing(dp(2), 1f);
         container.addView(intro, topMargin(4));
@@ -357,11 +361,11 @@ public class MainActivity extends Activity {
         container.addView(setupRestrictedBox, topMargin(14));
 
         String[] titles = {
-            "允许通知",
-            "开启无障碍服务",
-            "开启通知访问",
-            "关闭电池优化",
-            "连接 Tailscale 与 Funnel"
+            Lang.t("允许通知"),
+            Lang.t("开启无障碍服务"),
+            Lang.t("开启通知访问"),
+            Lang.t("关闭电池优化"),
+            Lang.t("连接 Tailscale 与 Funnel")
         };
         setupSteps = new SetupStep[titles.length];
         for (int i = 0; i < titles.length; i++) {
@@ -373,7 +377,7 @@ public class MainActivity extends Activity {
             container.addView(setupSteps[i].view, topMargin(10));
         }
 
-        tailnetSwitchHint = text("想改用仅 tailnet 内的私有访问，而不是公开 Funnel？去设置里切换模式 →",
+        tailnetSwitchHint = text(Lang.t("想改用仅 tailnet 内的私有访问，而不是公开 Funnel？去设置里切换模式 →"),
                 12, BLUE, true);
         tailnetSwitchHint.setPadding(dp(16), dp(12), dp(16), dp(12));
         tailnetSwitchHint.setMinHeight(dp(48));
@@ -438,7 +442,7 @@ public class MainActivity extends Activity {
         statusCol.addView(titleRow);
         statusCol.addView(statusDetail, topMargin(3));
 
-        statusActionBtn = button("暂停", false);
+        statusActionBtn = button(Lang.t("暂停"), false);
         statusBanner.addView(statusCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         LinearLayout.LayoutParams alp = wrap();
         alp.leftMargin = dp(12);
@@ -458,7 +462,7 @@ public class MainActivity extends Activity {
 
         warningText = text("", 13, AMBER_TEXT, true);
         warningText.setLineSpacing(dp(2), 1f);
-        warningActionBtn = button("去修复", false);
+        warningActionBtn = button(Lang.t("去修复"), false);
         warningActionBtn.setOnClickListener(v -> {
             checksExpanded = true;
             selectTab(TAB_SETTINGS);
@@ -474,15 +478,15 @@ public class MainActivity extends Activity {
 
         LinearLayout codeHeader = new LinearLayout(this);
         codeHeader.setGravity(Gravity.CENTER_VERTICAL);
-        codeHeader.addView(text("配对码", 13, TEXT_DIM, true),
+        codeHeader.addView(text(Lang.t("配对码"), 13, TEXT_DIM, true),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        copyCodeLink = inlineAction("复制", BLUE, false);
-        copyCodeLink.setOnClickListener(v -> copy("配对码", Prefs.getPairingCode(this), true));
-        regenCodeLink = inlineAction("换一个", BLUE, true);
+        copyCodeLink = inlineAction(Lang.t("复制"), BLUE, false);
+        copyCodeLink.setOnClickListener(v -> copy(Lang.t("配对码"), Prefs.getPairingCode(this), true));
+        regenCodeLink = inlineAction(Lang.t("换一个"), BLUE, true);
         regenCodeLink.setOnClickListener(v -> {
             Prefs.rotatePairingCode(this);
             updateUi();
-            Toast.makeText(this, "已生成新配对码。现有客户端保持连接。", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, Lang.t("已生成新配对码。现有客户端保持连接。"), Toast.LENGTH_SHORT).show();
         });
         codeHeader.addView(copyCodeLink, wrap());
         codeHeader.addView(regenCodeLink, wrap());
@@ -496,7 +500,7 @@ public class MainActivity extends Activity {
         codeText.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         connectCard.addView(codeText, topMargin(2));
 
-        TextView codeHint = text("连接新客户端时，在浏览器同意页面输入此配对码。",
+        TextView codeHint = text(Lang.t("连接新客户端时，在浏览器同意页面输入此配对码。"),
                 12, TEXT_DIM, false);
         codeHint.setLineSpacing(dp(2), 1f);
         connectCard.addView(codeHint, topMargin(6));
@@ -509,7 +513,7 @@ public class MainActivity extends Activity {
         pairingLockText.setLineSpacing(dp(2), 1f);
         pairingLockBox.addView(pairingLockText,
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        pairingUnlockLink = inlineAction("解锁", BLUE, true);
+        pairingUnlockLink = inlineAction(Lang.t("解锁"), BLUE, true);
         pairingUnlockLink.setOnClickListener(v -> unlockPairing());
         pairingLockBox.addView(pairingUnlockLink, wrap());
         pairingLockBox.setVisibility(View.GONE);
@@ -521,14 +525,14 @@ public class MainActivity extends Activity {
         urlHeader.setGravity(Gravity.CENTER_VERTICAL);
         urlHeader.addView(text("MCP URL", 13, TEXT_DIM, true),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        copyUrlLink = inlineAction("复制", BLUE, false);
+        copyUrlLink = inlineAction(Lang.t("复制"), BLUE, false);
         copyUrlLink.setOnClickListener(v -> copy("MCP URL", BridgeState.get().mcpUrl, false));
-        shareUrlLink = inlineAction("分享", BLUE, true);
+        shareUrlLink = inlineAction(Lang.t("分享"), BLUE, true);
         shareUrlLink.setOnClickListener(v -> {
             Intent send = new Intent(Intent.ACTION_SEND);
             send.setType("text/plain");
             send.putExtra(Intent.EXTRA_TEXT, BridgeState.get().mcpUrl);
-            startActivity(Intent.createChooser(send, "分享 MCP URL"));
+            startActivity(Intent.createChooser(send, Lang.t("分享 MCP URL")));
         });
         urlHeader.addView(copyUrlLink, wrap());
         urlHeader.addView(shareUrlLink, wrap());
@@ -551,8 +555,8 @@ public class MainActivity extends Activity {
         agentHint = text("", 13, TEXT_DIM, false);
         agentHint.setLineSpacing(dp(2), 1f);
         agentGuide.addView(agentHint, topMargin(12));
-        firstPromptButton = button("复制首条提示词", true);
-        setupPromptButton = button("复制连接提示词", false);
+        firstPromptButton = button(Lang.t("复制首条提示词"), true);
+        setupPromptButton = button(Lang.t("复制连接提示词"), false);
         agentGuide.addView(firstPromptButton, topMargin(10));
         agentGuide.addView(setupPromptButton, topMargin(10));
         connectCard.addView(agentGuide);
@@ -560,13 +564,13 @@ public class MainActivity extends Activity {
 
         // 4) Access & Protection Card
         LinearLayout accessCard = card();
-        accessCard.addView(text("访问与保护", 16, TEXT, true));
+        accessCard.addView(text(Lang.t("访问与保护"), 16, TEXT, true));
 
         clientsText = text("", 13, TEXT_DIM, false);
         clientsText.setLineSpacing(dp(2), 1f);
-        revokeButton = dangerButton("全部撤销");
+        revokeButton = dangerButton(Lang.t("全部撤销"));
         revokeButton.setOnClickListener(v -> confirmRevokeAll());
-        accessCard.addView(settingRow("已连接客户端", clientsText, revokeButton), topMargin(14));
+        accessCard.addView(settingRow(Lang.t("已连接客户端"), clientsText, revokeButton), topMargin(14));
 
         clientsListBox = new LinearLayout(this);
         clientsListBox.setOrientation(LinearLayout.VERTICAL);
@@ -580,7 +584,7 @@ public class MainActivity extends Activity {
 
         addDivider(accessCard, 14);
 
-        TextView guardDesc = text("拦截银行、双重验证器、密码管理器和钱包类应用",
+        TextView guardDesc = text(Lang.t("拦截银行、双重验证器、密码管理器和钱包类应用"),
                 12, TEXT_DIM, false);
         guardDesc.setLineSpacing(dp(2), 1f);
         guardSwitch = new Switch(this);
@@ -591,16 +595,16 @@ public class MainActivity extends Activity {
         guardSwitch.setChecked(Prefs.sensitiveGuardEnabled(this));
         guardSwitch.setOnCheckedChangeListener((v, on) -> {
             Prefs.setSensitiveGuard(this, on);
-            Toast.makeText(this, on ? "敏感应用已受保护。"
-                    : "敏感应用不再受保护。", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, on ? Lang.t("敏感应用已受保护。")
+                    : Lang.t("敏感应用不再受保护。"), Toast.LENGTH_SHORT).show();
         });
-        guardSwitch.setContentDescription("保护敏感应用");
-        accessCard.addView(settingRow("保护敏感应用", guardDesc, guardSwitch), topMargin(14));
+        guardSwitch.setContentDescription(Lang.t("保护敏感应用"));
+        accessCard.addView(settingRow(Lang.t("保护敏感应用"), guardDesc, guardSwitch), topMargin(14));
 
         addDivider(accessCard, 14);
 
-        TextView overlayDesc = text("智能体操控时，显示发光的屏幕边框、状态标签，以及滑向"
-                        + "每次点击和滑动的光标。输入会等光标最多 0.3 秒。",
+        TextView overlayDesc = text(Lang.t("智能体操控时，显示发光的屏幕边框、状态标签，以及滑向")
+                        + Lang.t("每次点击和滑动的光标。输入会等光标最多 0.3 秒。"),
                 12, TEXT_DIM, false);
         overlayDesc.setLineSpacing(dp(2), 1f);
         overlaySwitch = new Switch(this);
@@ -610,11 +614,11 @@ public class MainActivity extends Activity {
         overlaySwitch.setChecked(Prefs.showOverlayEnabled(this));
         overlaySwitch.setOnCheckedChangeListener((v, on) -> {
             Prefs.setShowOverlay(this, on);
-            Toast.makeText(this, on ? "操控指示已开启。"
-                    : "操控指示已隐藏。", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, on ? Lang.t("操控指示已开启。")
+                    : Lang.t("操控指示已隐藏。"), Toast.LENGTH_SHORT).show();
         });
-        overlaySwitch.setContentDescription("操控指示");
-        accessCard.addView(settingRow("操控指示", overlayDesc, overlaySwitch), topMargin(14));
+        overlaySwitch.setContentDescription(Lang.t("操控指示"));
+        accessCard.addView(settingRow(Lang.t("操控指示"), overlayDesc, overlaySwitch), topMargin(14));
 
         container.addView(accessCard, topMargin(14));
         return container;
@@ -626,9 +630,38 @@ public class MainActivity extends Activity {
         LinearLayout container = new LinearLayout(this);
         container.setOrientation(LinearLayout.VERTICAL);
 
+        // 0) Language Card
+        LinearLayout langCard = card();
+        langCard.addView(text(Lang.t("语言"), 16, TEXT, true));
+        TextView langHint = text(Lang.t("界面语言，默认跟随系统"), 12, TEXT_DIM, false);
+        langCard.addView(langHint, topMargin(4));
+        LinearLayout langRow = new LinearLayout(this);
+        langRow.setOrientation(LinearLayout.HORIZONTAL);
+        langRow.setPadding(dp(3), dp(3), dp(3), dp(3));
+        GradientDrawable lbg = new GradientDrawable();
+        lbg.setCornerRadius(dp(10));
+        lbg.setColor(BG);
+        lbg.setStroke(dp(1), STROKE);
+        langRow.setBackground(lbg);
+        langAutoSeg = modeSegment(Lang.t("跟随系统"));
+        langAutoSeg.setOnClickListener(v -> switchLanguage(Prefs.LANG_AUTO));
+        langZhSeg = modeSegment(Lang.t("简体中文"));
+        langZhSeg.setOnClickListener(v -> switchLanguage(Prefs.LANG_ZH));
+        langEnSeg = modeSegment("English");
+        langEnSeg.setOnClickListener(v -> switchLanguage(Prefs.LANG_EN));
+        langRow.addView(langAutoSeg, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        llp.leftMargin = dp(4);
+        langRow.addView(langZhSeg, llp);
+        LinearLayout.LayoutParams llp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        llp2.leftMargin = dp(4);
+        langRow.addView(langEnSeg, llp2);
+        langCard.addView(langRow, topMargin(12));
+        container.addView(langCard);
+
         // 1) Network & Hostname Card
         LinearLayout netCard = card();
-        netCard.addView(text("网络", 16, TEXT, true));
+        netCard.addView(text(Lang.t("网络"), 16, TEXT, true));
 
         LinearLayout modeRow = new LinearLayout(this);
         modeRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -639,9 +672,9 @@ public class MainActivity extends Activity {
         mbg.setStroke(dp(1), STROKE);
         modeRow.setBackground(mbg);
 
-        modeFunnelSeg = modeSegment("公开 Funnel");
+        modeFunnelSeg = modeSegment(Lang.t("公开 Funnel"));
         modeFunnelSeg.setOnClickListener(v -> switchMode(Prefs.MODE_FUNNEL));
-        modeTailnetSeg = modeSegment("仅 Tailnet");
+        modeTailnetSeg = modeSegment(Lang.t("仅 Tailnet"));
         modeTailnetSeg.setOnClickListener(v -> switchMode(Prefs.MODE_TAILNET));
         modeRow.addView(modeFunnelSeg, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -649,19 +682,19 @@ public class MainActivity extends Activity {
         modeRow.addView(modeTailnetSeg, mlp);
         netCard.addView(modeRow, topMargin(12));
 
-        TextView modeHint = text("公开 Funnel：供 Claude、ChatGPT、Meta Muse 使用 · "
-                + "仅 Tailnet：仅你的 Tailscale 设备可访问", 12, TEXT_DIM, false);
+        TextView modeHint = text(Lang.t("公开 Funnel：供 Claude、ChatGPT、Meta Muse 使用 · ")
+                + Lang.t("仅 Tailnet：仅你的 Tailscale 设备可访问"), 12, TEXT_DIM, false);
         modeHint.setLineSpacing(dp(2), 1f);
         netCard.addView(modeHint, topMargin(8));
 
         addDivider(netCard, 16);
-        netCard.addView(text("Tailscale 主机名", 13, TEXT_DIM, true), topMargin(14));
+        netCard.addView(text(Lang.t("Tailscale 主机名"), 13, TEXT_DIM, true), topMargin(14));
 
         SharedPreferences sp = getSharedPreferences(Prefs.PREFS, MODE_PRIVATE);
         hostInput = field(sp.getString(Prefs.KEY_HOSTNAME, Prefs.DEFAULT_HOSTNAME), "",
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI
                         | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        Button saveHost = button("保存并重启", false);
+        Button saveHost = button(Lang.t("保存并重启"), false);
         saveHost.setOnClickListener(v -> saveHostname());
 
         LinearLayout hostRow = new LinearLayout(this);
@@ -671,24 +704,24 @@ public class MainActivity extends Activity {
         hlp.leftMargin = dp(8);
         hostRow.addView(saveHost, hlp);
         netCard.addView(hostRow, topMargin(8));
-        container.addView(netCard);
+        container.addView(netCard, topMargin(14));
 
         // 2) Notification Webhook Card
         LinearLayout hookCard = card();
         LinearLayout hookHeader = new LinearLayout(this);
         hookHeader.setGravity(Gravity.CENTER_VERTICAL);
-        hookHeader.addView(text("通知 Webhook", 16, TEXT, true),
+        hookHeader.addView(text(Lang.t("通知 Webhook"), 16, TEXT, true),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         webhookBadge = text("", 12, TEXT_DIM, true);
         hookHeader.addView(webhookBadge, wrap());
         hookCard.addView(hookHeader);
 
-        TextView hookDesc = text("把每条新通知以 JSON 形式推送到公开或 tailnet 内的地址。",
+        TextView hookDesc = text(Lang.t("把每条新通知以 JSON 形式推送到公开或 tailnet 内的地址。"),
                 12, TEXT_DIM, false);
         hookDesc.setLineSpacing(dp(2), 1f);
         hookCard.addView(hookDesc, topMargin(4));
 
-        hookCard.addView(text("Webhook 地址", 13, TEXT_DIM, true), topMargin(14));
+        hookCard.addView(text(Lang.t("Webhook 地址"), 13, TEXT_DIM, true), topMargin(14));
         // Visible-password keeps the URL readable here while PhoneAccessibilityService
         // treats it as a password field and never reads it back to remote clients.
         webhookUrlInput = field(Prefs.webhookUrl(this), "https://example.com/hook",
@@ -696,22 +729,22 @@ public class MainActivity extends Activity {
                         | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         hookCard.addView(webhookUrlInput, fieldParams());
 
-        hookCard.addView(text("签名密钥（可选）", 13, TEXT_DIM, true), topMargin(12));
-        webhookSecretInput = field(Prefs.webhookSecret(this), "用 HMAC-SHA256 为每次推送签名",
+        hookCard.addView(text(Lang.t("签名密钥（可选）"), 13, TEXT_DIM, true), topMargin(12));
+        webhookSecretInput = field(Prefs.webhookSecret(this), Lang.t("用 HMAC-SHA256 为每次推送签名"),
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         hookCard.addView(webhookSecretInput, fieldParams());
 
-        hookCard.addView(text("应用过滤（可选）", 13, TEXT_DIM, true), topMargin(12));
+        hookCard.addView(text(Lang.t("应用过滤（可选）"), 13, TEXT_DIM, true), topMargin(12));
         webhookPackagesInput = field(Prefs.webhookPackages(this), "com.whatsapp, com.kakao.talk",
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI
                         | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         hookCard.addView(webhookPackagesInput, fieldParams());
-        hookCard.addView(text("留空则发送敏感应用保护允许的全部应用。", 12, TEXT_DIM, false),
+        hookCard.addView(text(Lang.t("留空则发送敏感应用保护允许的全部应用。"), 12, TEXT_DIM, false),
                 topMargin(6));
 
-        Button saveHook = button("保存", false);
+        Button saveHook = button(Lang.t("保存"), false);
         saveHook.setOnClickListener(v -> saveWebhook(true));
-        webhookTestButton = button("发送测试", false);
+        webhookTestButton = button(Lang.t("发送测试"), false);
         webhookTestButton.setOnClickListener(v -> sendTestWebhook());
         hookCard.addView(buttonRow(saveHook, webhookTestButton), topMargin(14));
 
@@ -725,7 +758,7 @@ public class MainActivity extends Activity {
         LinearLayout checksHeader = new LinearLayout(this);
         checksHeader.setGravity(Gravity.CENTER_VERTICAL);
         checksHeader.setMinimumHeight(dp(44));
-        checksHeader.addView(text("系统检查", 16, TEXT, true),
+        checksHeader.addView(text(Lang.t("系统检查"), 16, TEXT, true),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         checksSummaryText = text("", 13, GREEN_TEXT, true);
         checksHeader.addView(checksSummaryText, wrap());
@@ -742,11 +775,11 @@ public class MainActivity extends Activity {
         checksListBox.addView(settingsRestrictedBox, topMargin(12));
 
         String[] titles = {
-            "通知",
-            "无障碍服务",
-            "通知访问",
-            "电池优化",
-            "Tailscale 与 Funnel"
+            Lang.t("通知"),
+            Lang.t("无障碍服务"),
+            Lang.t("通知访问"),
+            Lang.t("电池优化"),
+            Lang.t("Tailscale 与 Funnel")
         };
         settingsSteps = new SetupStep[titles.length];
         for (int i = 0; i < titles.length; i++) {
@@ -757,7 +790,7 @@ public class MainActivity extends Activity {
         container.addView(checksCard, topMargin(14));
 
         // 4) Version & security footer
-        TextView footer = text("DroidPod v" + appVersionName() + " · OAuth 2.0 (PKCE S256) · 独立 tsnet",
+        TextView footer = text("DroidPod v" + appVersionName() + Lang.t(" · OAuth 2.0 (PKCE S256) · 独立 tsnet"),
                 12, HINT, false);
         footer.setGravity(Gravity.CENTER_HORIZONTAL);
         container.addView(footer, topMargin(20));
@@ -775,14 +808,14 @@ public class MainActivity extends Activity {
         bg.setStroke(dp(1), AMBER_STROKE);
         box.setBackground(bg);
 
-        box.addView(text("先允许受限设置（Android 13+）", 14, AMBER_TEXT, true));
-        TextView body = text("Android 会拦截侧载应用的无障碍和通知访问权限。"
-                + "打开应用信息 → 右上角 ⋮ 菜单 → 允许受限设置。"
-                + "如果没有该选项，先试着开启一次无障碍服务再返回。",
+        box.addView(text(Lang.t("先允许受限设置（Android 13+）"), 14, AMBER_TEXT, true));
+        TextView body = text(Lang.t("Android 会拦截侧载应用的无障碍和通知访问权限。")
+                + Lang.t("打开应用信息 → 右上角 ⋮ 菜单 → 允许受限设置。")
+                + Lang.t("如果没有该选项，先试着开启一次无障碍服务再返回。"),
                 12, TEXT, false);
         body.setLineSpacing(dp(2), 1f);
         box.addView(body, topMargin(4));
-        Button open = button("打开应用信息", false);
+        Button open = button(Lang.t("打开应用信息"), false);
         open.setOnClickListener(v -> open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri()), null));
         box.addView(open, topMargin(10, true));
         return box;
@@ -842,28 +875,28 @@ public class MainActivity extends Activity {
 
         // ---- First-Run Setup
         Runnable tsRun = runner(ui.tsRun);
-        setText(setupProgressText, ui.done + "/5 已就绪");
+        setText(setupProgressText, ui.done + Lang.t("/5 已就绪"));
         setupRestrictedBox.setVisibility(
                 ui.needRestricted && (ui.activeSetupIdx == 1 || ui.activeSetupIdx == 2) ? View.VISIBLE : View.GONE);
 
         bindStep(setupSteps[0], ui.notifOk ? DONE : TODO, ui.activeSetupIdx == 0,
-                "通知",
-                "显示常驻状态通知，让服务器保持运行。",
-                "允许通知", true, this::requestNotifications, null, null);
+                Lang.t("通知"),
+                Lang.t("显示常驻状态通知，让服务器保持运行。"),
+                Lang.t("允许通知"), true, this::requestNotifications, null, null);
         bindStep(setupSteps[1], ui.accessOk ? DONE : TODO, ui.activeSetupIdx == 1,
-                "无障碍服务",
-                "让已连接的智能体读取屏幕并执行点击。请开启 DroidPod 无障碍服务。",
-                "打开无障碍设置", true,
+                Lang.t("无障碍服务"),
+                Lang.t("让已连接的智能体读取屏幕并执行点击。请开启 DroidPod 无障碍服务。"),
+                Lang.t("打开无障碍设置"), true,
                 () -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS), null), null, null);
         bindStep(setupSteps[2], ui.listenerOk ? DONE : TODO, ui.activeSetupIdx == 2,
-                "通知访问",
-                "让智能体读取新通知并直接回复。请开启 DroidPod 通知访问。",
-                "打开通知访问设置", true,
+                Lang.t("通知访问"),
+                Lang.t("让智能体读取新通知并直接回复。请开启 DroidPod 通知访问。"),
+                Lang.t("打开通知访问设置"), true,
                 () -> open(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS), null), null, null);
         bindStep(setupSteps[3], ui.batteryOk ? DONE : TODO, ui.activeSetupIdx == 3,
-                "电池优化",
-                "防止设备闲置时 Android 冻结服务器。",
-                "允许后台运行", true, this::requestBatteryExemption, null, null);
+                Lang.t("电池优化"),
+                Lang.t("防止设备闲置时 Android 冻结服务器。"),
+                Lang.t("允许后台运行"), true, this::requestBatteryExemption, null, null);
         bindStep(setupSteps[4], ui.tsState, ui.activeSetupIdx == 4,
                 ui.tsTitle, ui.tsDesc, ui.tsAction, ui.tsPrimary, tsRun, ui.tsSubDone, ui.tsSubProgress);
         tailnetSwitchHint.setVisibility(!ui.live && !ui.tailnetOnly ? View.VISIBLE : View.GONE);
@@ -925,6 +958,10 @@ public class MainActivity extends Activity {
         // ---- Settings views
         styleModeSegment(modeFunnelSeg, !ui.tailnetOnly);
         styleModeSegment(modeTailnetSeg, ui.tailnetOnly);
+        String langPref = Prefs.language(this);
+        styleModeSegment(langAutoSeg, Prefs.LANG_AUTO.equals(langPref));
+        styleModeSegment(langZhSeg, Prefs.LANG_ZH.equals(langPref));
+        styleModeSegment(langEnSeg, Prefs.LANG_EN.equals(langPref));
 
         setText(webhookBadge, ui.webhookBadge);
         webhookBadge.setTextColor(textOf(ui.webhookBadgeTone));
@@ -938,19 +975,19 @@ public class MainActivity extends Activity {
         settingsRestrictedBox.setVisibility(ui.needRestricted ? View.VISIBLE : View.GONE);
 
         bindStep(settingsSteps[0], ui.notifOk ? DONE : TODO, !ui.notifOk,
-                "通知", "让服务器状态通知保持可见。",
-                "允许", false, this::requestNotifications, null, null);
+                Lang.t("通知"), Lang.t("让服务器状态通知保持可见。"),
+                Lang.t("允许"), false, this::requestNotifications, null, null);
         bindStep(settingsSteps[1], ui.accessOk ? DONE : TODO, !ui.accessOk,
-                "无障碍服务", "开启 DroidPod 无障碍服务，以读取和操作屏幕。",
-                "打开设置", false,
+                Lang.t("无障碍服务"), Lang.t("开启 DroidPod 无障碍服务，以读取和操作屏幕。"),
+                Lang.t("打开设置"), false,
                 () -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS), null), null, null);
         bindStep(settingsSteps[2], ui.listenerOk ? DONE : TODO, !ui.listenerOk,
-                "通知访问", "开启 DroidPod 通知访问，以读取和回复通知。",
-                "打开设置", false,
+                Lang.t("通知访问"), Lang.t("开启 DroidPod 通知访问，以读取和回复通知。"),
+                Lang.t("打开设置"), false,
                 () -> open(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS), null), null, null);
         bindStep(settingsSteps[3], ui.batteryOk ? DONE : TODO, !ui.batteryOk,
-                "电池优化", "允许不受限制地在后台运行。",
-                "允许", false, this::requestBatteryExemption, null, null);
+                Lang.t("电池优化"), Lang.t("允许不受限制地在后台运行。"),
+                Lang.t("允许"), false, this::requestBatteryExemption, null, null);
         bindStep(settingsSteps[4], ui.tsState, !ui.live,
                 ui.tsTitle, ui.tsDesc, ui.tsAction, ui.tsPrimary, tsRun, ui.tsSubDone, ui.tsSubProgress);
     }
@@ -1076,8 +1113,8 @@ public class MainActivity extends Activity {
         boolean pause = !Prefs.isPaused(this);
         BridgeService.setPaused(this, pause);
         updateUi();
-        Toast.makeText(this, pause ? "已暂停。远程访问已关闭。"
-                : "已恢复。已连接客户端可再次访问这台手机。", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, pause ? Lang.t("已暂停。远程访问已关闭。")
+                : Lang.t("已恢复。已连接客户端可再次访问这台手机。"), Toast.LENGTH_SHORT).show();
     }
 
     private void renderClientsList(List<BridgeState.ConnectedClient> clients) {
@@ -1135,9 +1172,9 @@ public class MainActivity extends Activity {
         row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         boolean revoking = revokingClientIds.contains(c.clientId);
-        TextView revokeLink = inlineAction(revoking ? "撤销中…" : "撤销", RED, true);
+        TextView revokeLink = inlineAction(revoking ? Lang.t("撤销中…") : Lang.t("撤销"), RED, true);
         setEnabled(revokeLink, !revoking);
-        revokeLink.setContentDescription("撤销 " + c.clientName);
+        revokeLink.setContentDescription(Lang.t("撤销 ") + c.clientName);
         revokeLink.setOnClickListener(v -> confirmRevokeClient(c));
         LinearLayout.LayoutParams rlp = wrap();
         rlp.leftMargin = dp(8);
@@ -1148,8 +1185,8 @@ public class MainActivity extends Activity {
     private static String formatClientMeta(BridgeState.ConnectedClient c) {
         String id = shortClientId(c.clientId);
         if (c.createdAt <= 0L) return id;
-        String date = new SimpleDateFormat("M月d日 HH:mm", Locale.CHINA).format(new Date(c.createdAt * 1000L));
-        return "已配对 " + date + " · " + id;
+        String date = new SimpleDateFormat(Lang.t("M月d日 HH:mm"), Locale.CHINA).format(new Date(c.createdAt * 1000L));
+        return Lang.t("已配对 ") + date + " · " + id;
     }
 
     private static String shortClientId(String id) {
@@ -1159,11 +1196,11 @@ public class MainActivity extends Activity {
 
     private void confirmRevokeClient(BridgeState.ConnectedClient c) {
         new AlertDialog.Builder(this)
-                .setTitle("撤销 " + c.clientName + "？")
-                .setMessage("该客户端将立即失去访问权限。"
-                        + "如需重新连接，必须用配对码重新批准。")
-                .setNegativeButton("取消", null)
-                .setPositiveButton("撤销", (dialog, which) -> revokeClient(c))
+                .setTitle(Lang.t("撤销 ") + c.clientName + "？")
+                .setMessage(Lang.t("该客户端将立即失去访问权限。")
+                        + Lang.t("如需重新连接，必须用配对码重新批准。"))
+                .setNegativeButton(Lang.t("取消"), null)
+                .setPositiveButton(Lang.t("撤销"), (dialog, which) -> revokeClient(c))
                 .show();
     }
 
@@ -1174,10 +1211,10 @@ public class MainActivity extends Activity {
             String message;
             try {
                 boolean revoked = ControlClient.revokeClient(c.clientId);
-                message = revoked ? "已撤销 " + c.clientName + "。"
-                        : c.clientName + " 此前已被撤销。";
+                message = revoked ? Lang.t("已撤销 ") + c.clientName + "。"
+                        : c.clientName + Lang.t(" 此前已被撤销。");
             } catch (Exception e) {
-                message = "无法连接服务器。未撤销任何客户端，请稍后再试。";
+                message = Lang.t("无法连接服务器。未撤销任何客户端，请稍后再试。");
             }
             final String toast = message;
             runOnUiThread(() -> {
@@ -1195,9 +1232,9 @@ public class MainActivity extends Activity {
             String message;
             try {
                 ControlClient.unlockPairing();
-                message = "配对已解锁。请在同意页面重新输入配对码。";
+                message = Lang.t("配对已解锁。请在同意页面重新输入配对码。");
             } catch (Exception e) {
-                message = "无法连接服务器。配对仍处于锁定状态，请稍后再试。";
+                message = Lang.t("无法连接服务器。配对仍处于锁定状态，请稍后再试。");
             }
             final String toast = message;
             runOnUiThread(() -> {
@@ -1211,11 +1248,11 @@ public class MainActivity extends Activity {
 
     private void confirmRevokeAll() {
         new AlertDialog.Builder(this)
-                .setTitle("撤销全部客户端？")
-                .setMessage("所有已连接客户端将立即失去访问权限。"
-                        + "如需重新连接，客户端必须用配对码重新批准。")
-                .setNegativeButton("取消", null)
-                .setPositiveButton("全部撤销", (dialog, which) -> revokeAll())
+                .setTitle(Lang.t("撤销全部客户端？"))
+                .setMessage(Lang.t("所有已连接客户端将立即失去访问权限。")
+                        + Lang.t("如需重新连接，客户端必须用配对码重新批准。"))
+                .setNegativeButton(Lang.t("取消"), null)
+                .setPositiveButton(Lang.t("全部撤销"), (dialog, which) -> revokeAll())
                 .show();
     }
 
@@ -1225,9 +1262,9 @@ public class MainActivity extends Activity {
             String message;
             try {
                 int revoked = ControlClient.revokeAll();
-                message = revoked == 1 ? "已撤销 1 个客户端。" : "已撤销 " + revoked + " 个客户端。";
+                message = revoked == 1 ? Lang.t("已撤销 1 个客户端。") : Lang.t("已撤销 ") + revoked + Lang.t(" 个客户端。");
             } catch (Exception e) {
-                message = "无法连接服务器。未撤销任何客户端，请稍后再试。";
+                message = Lang.t("无法连接服务器。未撤销任何客户端，请稍后再试。");
             }
             final String toast = message;
             runOnUiThread(() -> {
@@ -1241,7 +1278,7 @@ public class MainActivity extends Activity {
     private void saveHostname() {
         String host = SetupExtras.cleanHostname(hostInput.getText().toString());
         if (host.isEmpty()) {
-            Toast.makeText(this, "请使用字母、数字和连字符。", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, Lang.t("请使用字母、数字和连字符。"), Toast.LENGTH_SHORT).show();
             return;
         }
         hostInput.setText(host);
@@ -1250,7 +1287,16 @@ public class MainActivity extends Activity {
         svc.putExtra(Prefs.KEY_HOSTNAME, host);
         svc.putExtra(BridgeService.EXTRA_FORCE_RESTART, true);
         startForegroundService(svc);
-        Toast.makeText(this, "正在以此主机名重启：" + host, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, Lang.t("正在以此主机名重启：") + host, Toast.LENGTH_SHORT).show();
+    }
+
+    private void switchLanguage(String lang) {
+        if (lang.equals(Prefs.language(this))) return;
+        Prefs.setLanguage(this, lang);
+        Lang.init(this);
+        // Views are built once with their labels; rebuild them in the new language.
+        // The tsfunnel child picks DROIDPOD_LANG up on its next restart.
+        recreate();
     }
 
     private void switchMode(String mode) {
@@ -1258,8 +1304,8 @@ public class MainActivity extends Activity {
         BridgeService.setNetworkMode(this, mode);
         updateUi();
         Toast.makeText(this, Prefs.MODE_TAILNET.equals(mode)
-                ? "仅 Tailnet。正在重启，公开访问已关闭。"
-                : "公开 Funnel。正在重启，MCP URL 恢复公开。", Toast.LENGTH_SHORT).show();
+                ? Lang.t("仅 Tailnet。正在重启，公开访问已关闭。")
+                : Lang.t("公开 Funnel。正在重启，MCP URL 恢复公开。"), Toast.LENGTH_SHORT).show();
     }
 
     /** Stores what the webhook fields hold. Returns false, with a toast, when the URL cannot be used. */
@@ -1268,7 +1314,7 @@ public class MainActivity extends Activity {
         String secret = webhookSecretInput.getText().toString().trim();
         String packages = webhookPackagesInput.getText().toString().trim();
         if (!url.isEmpty() && !Prefs.looksLikeWebhookUrl(url)) {
-            Toast.makeText(this, "请输入完整的 http:// 或 https:// 地址。", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, Lang.t("请输入完整的 http:// 或 https:// 地址。"), Toast.LENGTH_SHORT).show();
             return false;
         }
         Prefs.saveWebhook(this, url, secret, packages);
@@ -1279,7 +1325,7 @@ public class MainActivity extends Activity {
             e.clearFocus();
         }
         if (announce) {
-            Toast.makeText(this, url.isEmpty() ? "Webhook 已关闭。" : "Webhook 已保存。", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, url.isEmpty() ? Lang.t("Webhook 已关闭。") : Lang.t("Webhook 已保存。"), Toast.LENGTH_SHORT).show();
         }
         updateUi();
         return true;
@@ -1289,7 +1335,7 @@ public class MainActivity extends Activity {
     private void sendTestWebhook() {
         if (webhookTesting || !saveWebhook(false)) return;
         if (Prefs.webhookUrl(this).isEmpty()) {
-            Toast.makeText(this, "请先添加 Webhook 地址。", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, Lang.t("请先添加 Webhook 地址。"), Toast.LENGTH_SHORT).show();
             return;
         }
         webhookTesting = true;
@@ -1305,7 +1351,7 @@ public class MainActivity extends Activity {
 
     private void bindPrompt(Button button, String prompt) {
         button.setVisibility(prompt == null ? View.GONE : View.VISIBLE);
-        button.setOnClickListener(prompt == null ? null : v -> copy("智能体提示词", prompt, false));
+        button.setOnClickListener(prompt == null ? null : v -> copy(Lang.t("智能体提示词"), prompt, false));
     }
 
     private void copy(String what, String value, boolean sensitive) {
@@ -1319,14 +1365,14 @@ public class MainActivity extends Activity {
         }
         cm.setPrimaryClip(clip);
         if (Build.VERSION.SDK_INT < 33) {
-            Toast.makeText(this, what + " 已复制", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, what + Lang.t(" 已复制"), Toast.LENGTH_SHORT).show();
         }
     }
 
     /** Opens a sign-in or help link, and only one that is on tailscale.com over https. */
     private void openTailscale(String url) {
         if (!SafeUrls.isTailscale(url)) {
-            Toast.makeText(this, "该链接不是 Tailscale 链接，已取消打开。", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, Lang.t("该链接不是 Tailscale 链接，已取消打开。"), Toast.LENGTH_SHORT).show();
             return;
         }
         open(new Intent(Intent.ACTION_VIEW, Uri.parse(url)), null);
@@ -1339,7 +1385,7 @@ public class MainActivity extends Activity {
             if (fallback != null) {
                 open(fallback, null);
             } else {
-                Toast.makeText(this, "无法在此设备上打开该页面。", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, Lang.t("无法在此设备上打开该页面。"), Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -1372,7 +1418,7 @@ public class MainActivity extends Activity {
         String host = SetupExtras.cleanHostname(rawHost);
         String key = rawKey == null ? "" : rawKey.trim();
         if (!key.isEmpty() && !SetupExtras.isAuthKey(key)) {
-            Toast.makeText(this, "已忽略非 Tailscale 授权密钥的设置数据。", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, Lang.t("已忽略非 Tailscale 授权密钥的设置数据。"), Toast.LENGTH_LONG).show();
             key = "";
         }
         SharedPreferences sp = getSharedPreferences(Prefs.PREFS, MODE_PRIVATE);
@@ -1381,20 +1427,20 @@ public class MainActivity extends Activity {
         if (!newHost && key.isEmpty()) return;
         if (pendingSetupDialog != null) pendingSetupDialog.dismiss();
 
-        StringBuilder message = new StringBuilder("应用外部（adb 或这台手机上的其他应用）请求更改 DroidPod 的 Tailscale 设置：\n");
-        if (newHost) message.append("\n• 主机名：").append(host);
+        StringBuilder message = new StringBuilder(Lang.t("应用外部（adb 或这台手机上的其他应用）请求更改 DroidPod 的 Tailscale 设置：\n"));
+        if (newHost) message.append(Lang.t("\n• 主机名：")).append(host);
         if (!key.isEmpty()) {
-            message.append("\n• 一个 Tailscale 授权密钥。这台手机将加入该密钥所属的 tailnet。");
+            message.append(Lang.t("\n• 一个 Tailscale 授权密钥。这台手机将加入该密钥所属的 tailnet。"));
         }
-        message.append("\n\n仅当这是你自己发起的操作时才应用。服务器将重启。");
+        message.append(Lang.t("\n\n仅当这是你自己发起的操作时才应用。服务器将重启。"));
         final String applyHost = newHost ? host : null;
         final String applyKey = key.isEmpty() ? null : key;
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle("应用 Tailscale 设置？")
+                .setTitle(Lang.t("应用 Tailscale 设置？"))
                 .setMessage(message.toString())
                 .setCancelable(false)
-                .setNegativeButton("忽略", null)
-                .setPositiveButton("应用", (d, which) -> {
+                .setNegativeButton(Lang.t("忽略"), null)
+                .setPositiveButton(Lang.t("应用"), (d, which) -> {
                     if (applyHost != null && hostInput != null) hostInput.setText(applyHost);
                     BridgeService.start(this, applyHost, applyKey);
                 })

@@ -44,7 +44,9 @@ public class BridgeService extends Service {
     static final int LOCAL_RPC_PORT = 18787;
     /** tsfunnel's loopback control API (connected clients, revoke, pause). */
     static final int LOCAL_CONTROL_PORT = 18788;
-    private static final String PAUSED_STATUS = "已暂停。恢复之前远程访问关闭。";
+    private static String pausedStatus() {
+        return Lang.t("已暂停。恢复之前远程访问关闭。");
+    }
 
     // What the activity and the accessibility service read about this service
     // lives in BridgeState, as one value that is replaced as a whole.
@@ -111,7 +113,7 @@ public class BridgeService extends Service {
         BridgeService svc = instance;
         if (svc != null) {
             BridgeState.update(bs -> bs.funnelReady = false);
-            svc.updateStatus(Prefs.MODE_TAILNET.equals(want) ? "正在切换到仅 Tailnet…" : "正在切换到 Public Funnel…");
+            svc.updateStatus(Prefs.MODE_TAILNET.equals(want) ? Lang.t("正在切换到仅 Tailnet…") : Lang.t("正在切换到 Public Funnel…"));
             svc.supervisor.restartTsProcess();
         } else {
             ensureStarted(app);
@@ -171,8 +173,9 @@ public class BridgeService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
+        Lang.init(this);
         createChannel();
-        Notification notif = buildNotification("DroidPod 正在启动…");
+        Notification notif = buildNotification(Lang.t("DroidPod 正在启动…"));
         if (Build.VERSION.SDK_INT >= 34) {
             startForeground(1, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
         } else {
@@ -244,11 +247,11 @@ public class BridgeService extends Service {
 
             int reason = latest.getReason();
             if (reason == ApplicationExitInfo.REASON_LOW_MEMORY) {
-                BridgeState.update(bs -> bs.recentBackgroundKillNotice = "内存不足，系统停掉了 DroidPod。请把电池用量保持为「不限制」。");
+                BridgeState.update(bs -> bs.recentBackgroundKillNotice = Lang.t("内存不足，系统停掉了 DroidPod。请把电池用量保持为「不限制」。"));
             } else if (reason == ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE
                     || reason == ApplicationExitInfo.REASON_FREEZER
                     || reason == ApplicationExitInfo.REASON_OTHER) {
-                BridgeState.update(bs -> bs.recentBackgroundKillNotice = "系统之前在后台停掉了 DroidPod。检查电池和自启动设置。");
+                BridgeState.update(bs -> bs.recentBackgroundKillNotice = Lang.t("系统之前在后台停掉了 DroidPod。检查电池和自启动设置。"));
             }
         } catch (Exception e) {
             Log.w(TAG, "checkRecentBackgroundKill failed: " + e.getClass().getSimpleName());
@@ -381,8 +384,8 @@ public class BridgeService extends Service {
                     CHANNEL_ID, "DroidPod", NotificationManager.IMPORTANCE_LOW);
             nm.createNotificationChannel(ch);
             NotificationChannel alerts = new NotificationChannel(
-                    ALERT_CHANNEL_ID, "DroidPod 提醒", NotificationManager.IMPORTANCE_DEFAULT);
-            alerts.setDescription("连接、电池限制和 Tailscale 密钥过期提醒");
+                    ALERT_CHANNEL_ID, Lang.t("DroidPod 提醒"), NotificationManager.IMPORTANCE_DEFAULT);
+            alerts.setDescription(Lang.t("连接、电池限制和 Tailscale 密钥过期提醒"));
             nm.createNotificationChannel(alerts);
         }
     }
@@ -458,7 +461,7 @@ public class BridgeService extends Service {
     private void postStatus() {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (nm != null) {
-            nm.notify(1, buildNotification(Prefs.isPaused(this) ? PAUSED_STATUS : BridgeState.get().lastStatus));
+            nm.notify(1, buildNotification(Prefs.isPaused(this) ? pausedStatus() : BridgeState.get().lastStatus));
         }
     }
 

@@ -248,26 +248,27 @@ func redirectAllowed(c OAuthClient, redirectURI string) bool {
 // pkceProblem explains why an authorization request does not meet the PKCE
 // requirement, or returns "" when it does. An S256 challenge is the
 // unpadded base64url form of a SHA-256 digest: always 43 characters.
-func pkceProblem(challenge, method string) string {
+func pkceProblem(challenge, method, lang string) string {
 	if challenge == "" {
-		return "此客户端没有发送 PKCE 代码挑战。DroidPod 只接受使用 S256 方法的 PKCE 连接；请更新 MCP 客户端后重试。"
+		return tr(lang, "此客户端没有发送 PKCE 代码挑战。DroidPod 只接受使用 S256 方法的 PKCE 连接；请更新 MCP 客户端后重试。")
 	}
 	if method != "S256" {
-		return "此客户端请求了不受支持的 PKCE 方法。DroidPod 只接受 S256 方法；请更新 MCP 客户端后重试。"
+		return tr(lang, "此客户端请求了不受支持的 PKCE 方法。DroidPod 只接受 S256 方法；请更新 MCP 客户端后重试。")
 	}
 	if len(challenge) != 43 {
-		return "此客户端发送的 PKCE 代码挑战不是有效的 S256 值，因此无法批准此请求。"
+		return tr(lang, "此客户端发送的 PKCE 代码挑战不是有效的 S256 值，因此无法批准此请求。")
 	}
 	for i := 0; i < len(challenge); i++ {
 		c := challenge[i]
 		if !(c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-' || c == '_') {
-			return "此客户端发送的 PKCE 代码挑战不是有效的 S256 值，因此无法批准此请求。"
+			return tr(lang, "此客户端发送的 PKCE 代码挑战不是有效的 S256 值，因此无法批准此请求。")
 		}
 	}
 	return ""
 }
 
 type consentData struct {
+	Lang                string
 	UserCode            string
 	ClientName          string
 	ClientID            string
@@ -326,26 +327,35 @@ const consentTail = `
 var esc = html.EscapeString
 
 func renderConsent(w http.ResponseWriter, status int, d consentData) {
+	lang := d.Lang
+	if lang == "" {
+		lang = "zh"
+	}
+	head := consentHead
+	if lang == "en" {
+		head = strings.Replace(head, `<html lang="zh-CN">`, `<html lang="en">`, 1)
+		head = strings.Replace(head, "<title>连接到 DroidPod</title>", "<title>Connect to DroidPod</title>", 1)
+	}
 	var b strings.Builder
-	b.WriteString(consentHead)
+	b.WriteString(head)
 	if d.Fatal {
-		b.WriteString(consentBrandMark + "<h1>此连接未获批准</h1></div>\n<p>" + esc(d.Error) + "</p>")
+		b.WriteString(consentBrandMark + tr(lang, "<h1>此连接未获批准</h1></div>\n<p>") + esc(d.Error) + "</p>")
 	} else {
 		name := esc(d.ClientName)
-		b.WriteString(consentBrandMark + "<h1>连接到 DroidPod</h1></div>\n")
-		b.WriteString("<p><strong>" + name + "</strong> 想连接到这台安卓手机。批准后，" + scopeSummary(d.Scope) + "。</p>\n")
-		b.WriteString("<dl>\n<dt>客户端</dt><dd>" + name + "</dd>\n")
+		b.WriteString(consentBrandMark + tr(lang, "<h1>连接到 DroidPod</h1></div>\n"))
+		b.WriteString("<p><strong>" + name + tr(lang, "</strong> 想连接到这台安卓手机。批准后，") + scopeSummary(d.Scope, lang) + tr(lang, "。") + "</p>\n")
+		b.WriteString(tr(lang, "<dl>\n<dt>客户端</dt><dd>") + name + "</dd>\n")
 		if d.UserCode != "" {
-			b.WriteString("<dt>请求码</dt><dd>" + esc(d.UserCode) + "</dd>")
+			b.WriteString(tr(lang, "<dt>请求码</dt><dd>") + esc(d.UserCode) + "</dd>")
 		} else {
-			b.WriteString("<dt>返回地址</dt><dd>" + esc(d.RedirectURI) + "</dd>\n")
+			b.WriteString(tr(lang, "<dt>返回地址</dt><dd>") + esc(d.RedirectURI) + "</dd>\n")
 		}
-		b.WriteString("<dt>权限</dt><dd>" + esc(d.Scope) + "</dd>\n</dl>\n")
+		b.WriteString(tr(lang, "<dt>权限</dt><dd>") + esc(d.Scope) + "</dd>\n</dl>\n")
 		if d.Error != "" {
 			b.WriteString(`<div class="err" role="alert">` + esc(d.Error) + "</div>\n")
 		}
 		if d.UserCode != "" {
-			b.WriteString(`<p>只批准你自己发起的请求。请核对上方请求码与你的智能体里显示的一致。</p><br>
+			b.WriteString("<p>" + tr(lang, "只批准你自己发起的请求。请核对上方请求码与你的智能体里显示的一致。") + "</p><br>\n" + `
 <form method="POST" action="/oauth/verify" autocomplete="off"><input type="hidden" name="user_code" value="` + esc(d.UserCode) + `">`)
 		} else {
 			b.WriteString(`<form method="POST" action="/oauth/authorize" autocomplete="off">` + "\n")
@@ -360,22 +370,25 @@ func renderConsent(w http.ResponseWriter, status int, d consentData) {
 				b.WriteString(`<input type="hidden" name="` + f[0] + `" value="` + esc(f[1]) + `">` + "\n")
 			}
 		}
-		b.WriteString(`<label for="pairing_code">配对码</label>
+		b.WriteString(`<label for="pairing_code">` + tr(lang, "配对码") + `</label>
 <input type="text" id="pairing_code" name="pairing_code" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="one-time-code" placeholder="000 000" required autofocus>
-<p class="hint">输入手机上 DroidPod 应用里显示的 6 位配对码。</p>
-<button type="submit">批准并连接</button>`)
+<p class="hint">` + tr(lang, "输入手机上 DroidPod 应用里显示的 6 位配对码。") + `</p>
+<button type="submit">` + tr(lang, "批准并连接") + `</button>`)
 		if d.UserCode != "" {
-			b.WriteString(`<button style="background:#353d47" name="deny" value="1" formnovalidate>拒绝</button>`)
+			b.WriteString(`<button style="background:#353d47" name="deny" value="1" formnovalidate>` + tr(lang, "拒绝") + `</button>`)
 		}
 		b.WriteString("</form>")
 	}
-	writeConsentPage(w, status, b.String(), d.UserCode != "")
+	writeConsentPage(w, status, b.String(), d.UserCode != "", lang)
 }
 
-func writeConsentPage(w http.ResponseWriter, status int, page string, device bool) {
+func writeConsentPage(w http.ResponseWriter, status int, page string, device bool, lang string) {
 	tail := consentTail
+	if lang == "en" {
+		tail = strings.Replace(tail, "设备端直连 TLS", tr(lang, "设备端直连 TLS"), 1)
+	}
 	if device {
-		tail = strings.Replace(tail, "PKCE S256", "设备授权流程", 1)
+		tail = strings.Replace(tail, "PKCE S256", tr(lang, "设备授权流程"), 1)
 	}
 
 	h := w.Header()
@@ -388,21 +401,24 @@ func writeConsentPage(w http.ResponseWriter, status int, page string, device boo
 }
 
 func plural(n int, unit string) string {
-	// 中文量词没有复数后缀，1 和多都一样。
+	// Chinese units take no plural suffix; English ones do.
+	if (unit == "second" || unit == "minute") && n != 1 {
+		unit += "s"
+	}
 	return strconv.Itoa(n) + " " + unit
 }
 
 // formatWait rounds a lockout up to whole seconds, or whole minutes from one
 // minute on, so the page never tells the user to come back too early.
-func formatWait(d time.Duration) string {
+func formatWait(d time.Duration, lang string) string {
 	secs := int((d + time.Second - 1) / time.Second)
 	if secs < 1 {
 		secs = 1
 	}
 	if secs < 60 {
-		return plural(secs, "秒")
+		return plural(secs, tr(lang, "秒"))
 	}
-	return plural((secs+59)/60, "分钟")
+	return plural((secs+59)/60, tr(lang, "分钟"))
 }
 
 func (a *App) handleAuthorize(w http.ResponseWriter, r *http.Request) {
@@ -415,21 +431,22 @@ func (a *App) handleAuthorize(w http.ResponseWriter, r *http.Request) {
 	if a.isPaused() {
 		// The kill switch also closes the door to new clients, before any
 		// request parameter is looked at.
-		renderConsent(w, http.StatusServiceUnavailable, consentData{Fatal: true, Error: pausedPageMessage})
+		renderConsent(w, http.StatusServiceUnavailable, consentData{Lang: langOf(r), Fatal: true, Error: tr(langOf(r), pausedPageMessage)})
 		return
 	}
 	if r.Method == http.MethodPost {
 		// The consent form is a handful of short fields.
 		raw, err := readBody(w, r, maxAuthorizeBody, a.bodyTimeout)
 		if err != nil {
-			renderConsent(w, bodyErrorStatus(err), consentData{Fatal: true,
-				Error: "无法读取此请求。请回到你要连接的应用，重新开始。"})
+			renderConsent(w, bodyErrorStatus(err), consentData{Lang: langOf(r), Fatal: true,
+				Error: tr(langOf(r), "无法读取此请求。请回到你要连接的应用，重新开始。")})
 			return
 		}
 		r.Body = io.NopCloser(bytes.NewReader(raw))
 	}
 	_ = r.ParseForm()
 	d := consentData{
+		Lang:                langOf(r),
 		ClientID:            r.Form.Get("client_id"),
 		RedirectURI:         r.Form.Get("redirect_uri"),
 		State:               r.Form.Get("state"),
@@ -447,13 +464,13 @@ func (a *App) handleAuthorize(w http.ResponseWriter, r *http.Request) {
 	client, known := a.state.Clients[d.ClientID]
 	a.mu.Unlock()
 	if !known {
-		renderConsent(w, http.StatusBadRequest, consentData{Fatal: true,
-			Error: "此客户端尚未在 DroidPod 注册。请从你的 MCP 客户端移除 DroidPod 服务器，重新添加后再试。"})
+		renderConsent(w, http.StatusBadRequest, consentData{Lang: d.Lang, Fatal: true,
+			Error: tr(d.Lang, "此客户端尚未在 DroidPod 注册。请从你的 MCP 客户端移除 DroidPod 服务器，重新添加后再试。")})
 		return
 	}
 	if !redirectAllowed(client, d.RedirectURI) {
-		renderConsent(w, http.StatusBadRequest, consentData{Fatal: true,
-			Error: "此请求将返回到客户端未注册的地址，因此无法批准。"})
+		renderConsent(w, http.StatusBadRequest, consentData{Lang: d.Lang, Fatal: true,
+			Error: tr(d.Lang, "此请求将返回到客户端未注册的地址，因此无法批准。")})
 		return
 	}
 	d.ClientName = client.ClientName
@@ -464,9 +481,9 @@ func (a *App) handleAuthorize(w http.ResponseWriter, r *http.Request) {
 	// PKCE with S256 is required, on the page request and again on the form
 	// post. A missing method is not read as S256: RFC 7636 defines the default
 	// as "plain", which is exactly what must not get through.
-	if msg := pkceProblem(d.CodeChallenge, d.CodeChallengeMethod); msg != "" {
+	if msg := pkceProblem(d.CodeChallenge, d.CodeChallengeMethod, d.Lang); msg != "" {
 		log.Printf("[OAuth] Rejected authorization without PKCE S256 (client=%s)", d.ClientID)
-		renderConsent(w, http.StatusBadRequest, consentData{Fatal: true, Error: msg})
+		renderConsent(w, http.StatusBadRequest, consentData{Lang: d.Lang, Fatal: true, Error: msg})
 		return
 	}
 
@@ -481,7 +498,7 @@ func (a *App) handleAuthorize(w http.ResponseWriter, r *http.Request) {
 
 	u, err := url.Parse(d.RedirectURI)
 	if err != nil {
-		renderConsent(w, http.StatusBadRequest, consentData{Fatal: true, Error: "返回地址无效。"})
+		renderConsent(w, http.StatusBadRequest, consentData{Lang: d.Lang, Fatal: true, Error: tr(d.Lang, "返回地址无效。")})
 		return
 	}
 	code := randomB64(24)
@@ -511,17 +528,17 @@ func (a *App) approvePairing(w http.ResponseWriter, d consentData, input string)
 	case pairingLocked:
 		log.Printf("[OAuth] Pairing locked out for %s (client=%s)", wait.Round(time.Second), d.ClientID)
 		w.Header().Set("Retry-After", strconv.Itoa(int(wait/time.Second)+1))
-		d.Error = "错误次数太多，配对已暂时锁定，请在 " + formatWait(wait) + " 后重试。"
+		d.Error = tr(d.Lang, "错误次数太多，配对已暂时锁定，请在 ") + formatWait(wait, d.Lang) + tr(d.Lang, " 后重试。")
 		renderConsent(w, http.StatusTooManyRequests, d)
 		return false
 	case pairingUnavailable:
 		log.Printf("[OAuth] Pairing code unavailable (client=%s)", d.ClientID)
-		d.Error = "手机没有提供配对码。请确认 DroidPod 应用正在运行，然后重试。"
+		d.Error = tr(d.Lang, "手机没有提供配对码。请确认 DroidPod 应用正在运行，然后重试。")
 		renderConsent(w, http.StatusServiceUnavailable, d)
 		return false
 	default:
 		log.Printf("[OAuth] Pairing code mismatch (client=%s)", d.ClientID)
-		d.Error = "配对码不匹配。请核对 DroidPod 应用里显示的 6 位配对码后重试。"
+		d.Error = tr(d.Lang, "配对码不匹配。请核对 DroidPod 应用里显示的 6 位配对码后重试。")
 		renderConsent(w, http.StatusUnauthorized, d)
 		return false
 	}

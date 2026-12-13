@@ -13,6 +13,13 @@ ScrollView
           Text "设置" color=#FFFFFFFF size=13 highlighted bg=#FF2D333B pad=14,8,14,8 tappable
       LinearLayout top=18
         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18
+          Text "语言" color=#FFF1F3F5 size=16
+          Text "界面语言，默认跟随系统" color=#FF9AA4B0 size=12 top=4
+          LinearLayout bg=#FF141619 stroke=#FF2A3038/1 pad=3,3,3,3 top=12
+            Text "跟随系统" color=#FF9AA4B0 size=13 plain bg=#00000000 pad=10,10,10,10 tappable
+            Text "简体中文" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=10,10,10,10 tappable
+            Text "English" color=#FF9AA4B0 size=13 plain bg=#00000000 pad=10,10,10,10 tappable
+        LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
           Text "网络" color=#FFF1F3F5 size=16
           LinearLayout bg=#FF141619 stroke=#FF2A3038/1 pad=3,3,3,3 top=12
             Text "公开 Funnel" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=10,10,10,10 tappable
@@ -246,6 +253,13 @@ ScrollView
   ...
         LinearLayout top=18
 -         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18
+-           Text "语言" color=#FFF1F3F5 size=16
+-           Text "界面语言，默认跟随系统" color=#FF9AA4B0 size=12 top=4
+-           LinearLayout bg=#FF141619 stroke=#FF2A3038/1 pad=3,3,3,3 top=12
+-             Text "跟随系统" color=#FF9AA4B0 size=13 plain bg=#00000000 pad=10,10,10,10 tappable
+-             Text "简体中文" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=10,10,10,10 tappable
+-             Text "English" color=#FF9AA4B0 size=13 plain bg=#00000000 pad=10,10,10,10 tappable
+-         LinearLayout bg=#FF1C2026 stroke=#FF2A3038/1 pad=18,18,18,18 top=14
 -           Text "网络" color=#FFF1F3F5 size=16
 -           LinearLayout bg=#FF141619 stroke=#FF2A3038/1 pad=3,3,3,3 top=12
 -             Text "公开 Funnel" color=#FFFFFFFF size=13 highlighted bg=#FF1F7A31 pad=10,10,10,10 tappable

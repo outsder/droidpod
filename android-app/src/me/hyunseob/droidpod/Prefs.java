@@ -29,6 +29,11 @@ final class Prefs {
     public static final String KEY_SHOW_OVERLAY = "show_overlay";
     /** How the MCP endpoint is served: {@link #MODE_FUNNEL} (default) or {@link #MODE_TAILNET}. */
     public static final String KEY_NETWORK_MODE = "network_mode";
+    /** Interface language: {@link #LANG_AUTO} (default, follow system), {@link #LANG_ZH} or {@link #LANG_EN}. */
+    public static final String KEY_LANGUAGE = "language";
+    public static final String LANG_AUTO = "auto";
+    public static final String LANG_ZH = "zh";
+    public static final String LANG_EN = "en";
     public static final String MODE_FUNNEL = "funnel";
     public static final String MODE_TAILNET = "tailnet";
     /** Where new notifications are pushed. Empty means the webhook is off. */
@@ -115,6 +120,16 @@ final class Prefs {
     public static String networkMode(Context ctx) {
         String mode = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_NETWORK_MODE, MODE_FUNNEL);
         return MODE_TAILNET.equals(mode) ? MODE_TAILNET : MODE_FUNNEL;
+    }
+
+    public static String language(Context ctx) {
+        String lang = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_LANGUAGE, LANG_AUTO);
+        return LANG_ZH.equals(lang) || LANG_EN.equals(lang) ? lang : LANG_AUTO;
+    }
+
+    public static void setLanguage(Context ctx, String lang) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_LANGUAGE, lang).apply();
+        Log.i(TAG, "language=" + lang);
     }
 
     public static boolean isPaused(Context ctx) {

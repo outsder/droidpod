@@ -65,7 +65,7 @@ func (a *App) handleDevice(w http.ResponseWriter, r *http.Request) {
 	a.mu.Lock()
 	if a.isPaused() {
 		a.mu.Unlock()
-		oauthError(w, 503, "temporarily_unavailable", pausedMessage)
+		oauthError(w, 503, "temporarily_unavailable", tr(langOf(r), pausedMessage))
 		return
 	}
 	if id == "" || a.clientAuthProblemLocked(id, id, secret, sent) != "" {
@@ -75,14 +75,14 @@ func (a *App) handleDevice(w http.ResponseWriter, r *http.Request) {
 	}
 	if !slices.Contains(a.state.Clients[id].GrantTypes, deviceGrantType) {
 		a.mu.Unlock()
-		oauthError(w, 400, "unauthorized_client", "请先为设备授权流程注册。")
+		oauthError(w, 400, "unauthorized_client", tr(langOf(r), "请先为设备授权流程注册。"))
 		return
 	}
 	now := a.now()
 	a.expireDevicesLocked(now)
 	if len(a.devices) >= maxDeviceGrants {
 		a.mu.Unlock()
-		oauthError(w, 429, "temporarily_unavailable", "待处理的请求太多。")
+		oauthError(w, 429, "temporarily_unavailable", tr(langOf(r), "待处理的请求太多。"))
 		return
 	}
 	code := randomB64(32)
@@ -105,13 +105,19 @@ func (a *App) handleDevice(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-func devicePage(w http.ResponseWriter, status int, title, body string) {
-	writeConsentPage(w, status, consentHead+consentBrandMark+"<h1>"+esc(title)+"</h1></div>"+body, true)
+func devicePage(w http.ResponseWriter, r *http.Request, status int, title, body string) {
+	lang := langOf(r)
+	head := consentHead
+	if lang == "en" {
+		head = strings.Replace(head, `<html lang="zh-CN">`, `<html lang="en">`, 1)
+		head = strings.Replace(head, "<title>连接到 DroidPod</title>", "<title>Connect to DroidPod</title>", 1)
+	}
+	writeConsentPage(w, status, head+consentBrandMark+"<h1>"+esc(tr(lang, title))+"</h1></div>"+tr(lang, body), true, lang)
 }
 
 func (a *App) handleVerify(w http.ResponseWriter, r *http.Request) {
 	if a.isPaused() {
-		devicePage(w, 503, "配对已暂停", pausedPageMessage)
+		devicePage(w, r, 503, "配对已暂停", pausedPageMessage)
 		return
 	}
 	var form url.Values
@@ -119,18 +125,18 @@ func (a *App) handleVerify(w http.ResponseWriter, r *http.Request) {
 	case http.MethodGet:
 		form = r.URL.Query()
 		if form.Get("user_code") == "" {
-			devicePage(w, 200, "连接到 DroidPod", `<form method="get" action="/oauth/verify"><label for="request">智能体给你的请求码</label><input type="text" id="request" name="user_code" required pattern="[A-Za-z2-7]{4}-?[A-Za-z2-7]{4}-?[A-Za-z2-7]{4}" maxlength="14" style="font-size:16px;letter-spacing:.08em" placeholder="XXXX-XXXX-XXXX"><button>查看请求</button></form>`)
+			devicePage(w, r, 200, "连接到 DroidPod", `<form method="get" action="/oauth/verify"><label for="request">`+tr(langOf(r), "智能体给你的请求码")+`</label><input type="text" id="request" name="user_code" required pattern="[A-Za-z2-7]{4}-?[A-Za-z2-7]{4}-?[A-Za-z2-7]{4}" maxlength="14" style="font-size:16px;letter-spacing:.08em" placeholder="XXXX-XXXX-XXXX"><button>`+tr(langOf(r), "查看请求")+`</button></form>`)
 			return
 		}
 	case http.MethodPost:
 		raw, err := readBody(w, r, maxAuthorizeBody, a.bodyTimeout)
 		if err != nil {
-			devicePage(w, bodyErrorStatus(err), "无法读取请求", "请重试。")
+			devicePage(w, r, bodyErrorStatus(err), "无法读取请求", "请重试。")
 			return
 		}
 		form, err = url.ParseQuery(string(raw))
 		if err != nil {
-			devicePage(w, 400, "请求无效", "请重试。")
+			devicePage(w, r, 400, "请求无效", "请重试。")
 			return
 		}
 	default:
@@ -142,7 +148,7 @@ func (a *App) handleVerify(w http.ResponseWriter, r *http.Request) {
 		user = user[:4] + "-" + user[4:8] + "-" + user[8:]
 	}
 	invalid := func() {
-		devicePage(w, 400, "请求不可用", "请核对请求码，或在你的智能体里重新发起连接。")
+		devicePage(w, r, 400, "请求不可用", "请核对请求码，或在你的智能体里重新发起连接。")
 	}
 	a.mu.Lock()
 	a.expireDevicesLocked(a.now())
@@ -151,7 +157,7 @@ func (a *App) handleVerify(w http.ResponseWriter, r *http.Request) {
 	for k, g := range a.devices {
 		if g.userCode == user && !g.approved && !g.denied {
 			key = k
-			d = consentData{ClientID: g.clientID, ClientName: a.state.Clients[g.clientID].ClientName, Scope: g.scope, UserCode: g.userCode}
+			d = consentData{Lang: langOf(r), ClientID: g.clientID, ClientName: a.state.Clients[g.clientID].ClientName, Scope: g.scope, UserCode: g.userCode}
 			break
 		}
 	}
@@ -180,10 +186,10 @@ func (a *App) handleVerify(w http.ResponseWriter, r *http.Request) {
 	g.approved, g.denied = !deny, deny
 	a.mu.Unlock()
 	if deny {
-		devicePage(w, 200, "请求已拒绝", "你可以关闭此页面。")
+		devicePage(w, r, 200, "请求已拒绝", "你可以关闭此页面。")
 		return
 	}
-	devicePage(w, 200, "请求已批准", "请回到你的智能体确认连接。你可以关闭此页面。")
+	devicePage(w, r, 200, "请求已批准", "请回到你的智能体确认连接。你可以关闭此页面。")
 }
 
 func (a *App) exchangeDevice(w http.ResponseWriter, r *http.Request, form url.Values) {

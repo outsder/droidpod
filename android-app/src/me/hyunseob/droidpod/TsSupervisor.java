@@ -45,7 +45,7 @@ final class TsSupervisor {
                 try {
                     File bin = new File(svc.getApplicationInfo().nativeLibraryDir, "libtsfunnel.so");
                     if (!bin.exists()) {
-                        svc.updateStatus("找不到 libtsfunnel.so：" + bin.getAbsolutePath());
+                        svc.updateStatus(Lang.t("找不到 libtsfunnel.so：") + bin.getAbsolutePath());
                         BridgeService.sleepMs(5000);
                         continue;
                     }
@@ -66,6 +66,8 @@ final class TsSupervisor {
                     env.put("LOCAL_SECRET", BridgeService.localSecret);
                     env.put("LOCAL_CONTROL_ADDR", "127.0.0.1:" + BridgeService.LOCAL_CONTROL_PORT);
                     env.put("TS_MODE", mode);
+                    Lang.init(svc);
+                    env.put("DROIDPOD_LANG", Lang.code());
                     // The kill switch has to hold across every restart of the child.
                     if (Prefs.isPaused(svc)) env.put("DROIDPOD_PAUSED", "1");
                     else env.remove("DROIDPOD_PAUSED");
@@ -90,7 +92,7 @@ final class TsSupervisor {
                         bs.certProvisioning = false;
                         bs.certProvisioningSince = 0L;
                     });
-                    svc.updateStatus("正在以 \"" + hostname + "\" 启动 Tailscale…");
+                    svc.updateStatus(Lang.t("正在以 \"") + hostname + Lang.t("\" 启动 Tailscale…"));
                     Log.i(TAG, "Launching " + bin.getAbsolutePath() + " hostname=" + hostname + " mode=" + mode);
                     Process proc = pb.start();
                     tsProcess = proc;
@@ -115,11 +117,11 @@ final class TsSupervisor {
                         bs.certProvisioning = false;
                         bs.certProvisioningSince = 0L;
                     });
-                    svc.updateStatus("Tailscale 进程已停止（" + code + "），正在重启…");
+                    svc.updateStatus(Lang.t("Tailscale 进程已停止（") + code + Lang.t("），正在重启…"));
                 } catch (Exception e) {
                     BridgeState.update(bs -> bs.funnelReady = false);
                     Log.e(TAG, "tsfunnel supervisor error", e);
-                    svc.updateStatus("错误：" + e.getMessage());
+                    svc.updateStatus(Lang.t("错误：") + e.getMessage());
                 }
                 BridgeService.sleepMs(3000);
             }

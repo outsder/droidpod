@@ -5,6 +5,7 @@ final class MainUiTest {
     private static final long NOW = 1_765_500_000L;
 
     static void run() {
+        Lang.setChinese(true);
         banner();
         tailscaleStep();
         setup();

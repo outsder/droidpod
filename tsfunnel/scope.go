@@ -42,9 +42,9 @@ func scopeAllowsControl(stored string) bool {
 
 // scopeSummary says in plain words what a scope lets a client do, for the
 // consent page.
-func scopeSummary(scope string) string {
+func scopeSummary(scope, lang string) string {
 	if scopeAllowsControl(scope) {
-		return "它可以读取并控制屏幕，还能读取和回复通知"
+		return tr(lang, "它可以读取并控制屏幕，还能读取和回复通知")
 	}
-	return "它只能读取屏幕和通知，不能点按、输入、打开应用或回复通知"
+	return tr(lang, "它只能读取屏幕和通知，不能点按、输入、打开应用或回复通知")
 }

@@ -30,25 +30,25 @@ final class Alerts {
      */
     static Alert pick(BridgeState st, boolean setupDone, boolean batteryOk, long nowSeconds) {
         if (st.tsKeyExpired) {
-            return new Alert("key_expired", "Tailscale 密钥已过期",
-                    "请重新登录，并在 Tailscale 管理后台关闭密钥过期。");
+            return new Alert("key_expired", Lang.t("Tailscale 密钥已过期"),
+                    Lang.t("请重新登录，并在 Tailscale 管理后台关闭密钥过期。"));
         }
         if (setupDone && !st.funnelReady && !st.authUrl.isEmpty()) {
-            return new Alert("needs_login:" + st.authUrl, "需要登录 Tailscale",
-                    "打开 DroidPod，把这台手机重新连回你的 tailnet。");
+            return new Alert("needs_login:" + st.authUrl, Lang.t("需要登录 Tailscale"),
+                    Lang.t("打开 DroidPod，把这台手机重新连回你的 tailnet。"));
         }
         if (setupDone && !batteryOk) {
-            return new Alert("battery_opt", "电池优化还开着",
-                    "把 DroidPod 的电池用量设为「不限制」，免得被系统停掉。");
+            return new Alert("battery_opt", Lang.t("电池优化还开着"),
+                    Lang.t("把 DroidPod 的电池用量设为「不限制」，免得被系统停掉。"));
         }
         if (st.tsKeyExpiringSoon && st.tsKeyExpiryAt > 0L) {
             int days = daysUntilKeyExpiry(st.tsKeyExpiryAt, nowSeconds);
-            return new Alert("key_expiring:" + days, "Tailscale 密钥快过期了",
-                    (days <= 1 ? "24 小时内过期。" : "还有 " + days + " 天过期。")
-                            + "请在 Tailscale 管理后台关闭密钥过期。");
+            return new Alert("key_expiring:" + days, Lang.t("Tailscale 密钥快过期了"),
+                    (days <= 1 ? Lang.t("24 小时内过期。") : Lang.t("还有 ") + days + Lang.t(" 天过期。"))
+                            + Lang.t("请在 Tailscale 管理后台关闭密钥过期。"));
         }
         if (!st.recentBackgroundKillNotice.isEmpty()) {
-            return new Alert("bg_kill:" + st.recentBackgroundKillNotice, "DroidPod 被系统停掉了",
+            return new Alert("bg_kill:" + st.recentBackgroundKillNotice, Lang.t("DroidPod 被系统停掉了"),
                     st.recentBackgroundKillNotice);
         }
         return null;

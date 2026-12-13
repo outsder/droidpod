@@ -854,7 +854,7 @@ func TestFormatWait(t *testing.T) {
 		61 * time.Second:         "2 分钟",
 		15 * time.Minute:         "15 分钟",
 	} {
-		if got := formatWait(d); got != want {
+		if got := formatWait(d, "zh"); got != want {
 			t.Errorf("formatWait(%v) = %q, want %q", d, got, want)
 		}
 	}
